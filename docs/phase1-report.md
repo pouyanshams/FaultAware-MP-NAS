@@ -24,7 +24,7 @@ The existing read-only CPU research interpreter was used for executable tests be
 /Users/pouyanshams/miniconda3/envs/mlenv/bin/python -m unittest discover -s tests -v
 ```
 
-Actual result: **51 tests, 48 passed, 3 skipped, 0 failures**, in 6.387 seconds. Full output is in `test-output.txt`.
+Actual result: **51 tests, 48 passed, 3 skipped, 0 failures**, in 6.180 seconds. Full output is in `test-output.txt`.
 
 
 The passing tests include exact interrupted/uninterrupted equality of final model, optimizer and scheduler state with dropout and stochastic Python/NumPy/Torch input perturbations; safe mid-epoch sampler continuation; an actual subprocess SIGTERM and saved paused checkpoint; RNG round trips; nested autocast exclusion and FP32 gradients; independent split ordering; all five locked recipes/shapes/count metadata; optimizer decay scope/LR milestones; M5 training-class weights; atomic failure preservation; JSON logging; test-once and crash-ambiguity behavior; and ddof=1 cohort aggregation.

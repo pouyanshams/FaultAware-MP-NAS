@@ -27,13 +27,31 @@ def environment_info():
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
             packages[name] = None
+    cuda_available = torch.cuda.is_available()
+    cuda_devices = []
+    if cuda_available:
+        for index in range(torch.cuda.device_count()):
+            properties = torch.cuda.get_device_properties(index)
+            cuda_devices.append(
+                {
+                    "index": index,
+                    "name": properties.name,
+                    "capability": [properties.major, properties.minor],
+                    "total_memory_bytes": properties.total_memory,
+                }
+            )
     value = {
         "python": platform.python_version(),
         "platform": platform.platform(),
         "machine": platform.machine(),
         "packages": packages,
         "cuda_build": torch.version.cuda,
-        "cuda_available": torch.cuda.is_available(),
+        "cuda_available": cuda_available,
+        "cuda_devices": cuda_devices,
+        "gpu_model": torch.cuda.get_device_name(torch.cuda.current_device())
+        if cuda_available
+        else None,
+        "cudnn_version": torch.backends.cudnn.version() if cuda_available else None,
         "executable": sys.executable,
     }
     value["environment_id"] = hashlib.sha256(canonical_json(value).encode()).hexdigest()

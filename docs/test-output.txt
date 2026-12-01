@@ -51,6 +51,6 @@ test_test_metric_is_evaluated_once (test_tracking.TrackingTests.test_test_metric
 test_three_seed_protocol_and_no_mixing (test_tracking.TrackingTests.test_three_seed_protocol_and_no_mixing) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 6.387s
+Ran 51 tests in 6.180s
 
 OK (skipped=3)

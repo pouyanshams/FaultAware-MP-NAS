@@ -6,7 +6,7 @@
     "passed": 48,
     "skipped": 3,
     "failed": 0,
-    "seconds": 6.387
+    "seconds": 6.18
   },
   "skipped_tests": "Three real PyArrow/Parquet integration tests; missing dependency",
   "strict_verification": {
@@ -28,8 +28,11 @@
     },
     "cuda_build": null,
     "cuda_available": false,
+    "cuda_devices": [],
+    "gpu_model": null,
+    "cudnn_version": null,
     "executable": "/Users/pouyanshams/miniconda3/envs/mlenv/bin/python",
-    "environment_id": "ef29b37ed69b692b6243a7c59374b826cf916ca53063e8602779f69fc68a184d"
+    "environment_id": "c54ef82c5330c512d3be4a7b196628681b2978bccf8bab202ba1380eea799a1d"
   },
   "full_reference_runs": 0,
   "real_datasets_downloaded": 0,

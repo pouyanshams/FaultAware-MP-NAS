@@ -21,6 +21,7 @@ STRING_FIELDS = (
     "git_sha",
     "source_sha256",
     "environment_id",
+    "gpu_model",
     "device",
     "metadata_json",
 )

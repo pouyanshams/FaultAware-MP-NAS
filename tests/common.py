@@ -47,6 +47,7 @@ def record(seed=0, protocol="five", synthetic=False):
             "git_sha",
             "source_sha256",
             "environment_id",
+            "gpu_model",
             "device",
             "metadata_json",
         )
@@ -59,6 +60,7 @@ def record(seed=0, protocol="five", synthetic=False):
         model_id="M1",
         metric_name="accuracy",
         git_sha=None,
+        gpu_model=None,
         metadata_json=json.dumps({"test_fixture": True}),
         seed=seed,
         best_epoch=1,

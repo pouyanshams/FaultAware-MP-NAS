@@ -170,6 +170,9 @@ class TrainingSession:
             "model_id": self.config["model"]["id"],
             "dataset_version": self.config["dataset"]["version"],
             "metric_name": self.config["evaluation"]["metric"],
+            "gpu_model": self.environment["gpu_model"]
+            if self.device.type == "cuda"
+            else None,
             "config_sha256": self.identity["scientific_sha256"],
             "split_sha256": self.identity["split_sha256"],
             "preprocess_sha256": self.identity["preprocess_sha256"],
