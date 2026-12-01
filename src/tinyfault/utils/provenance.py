@@ -1,0 +1,85 @@
+"""Record actual code/environment identity without inventing a Git hash."""
+
+import hashlib
+import importlib.metadata
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+from .io import canonical_json
+
+
+def environment_info():
+    import torch
+
+    packages = {}
+    for name in (
+        "torch",
+        "numpy",
+        "PyYAML",
+        "pyarrow",
+        "filelock",
+        "torchvision",
+        "torchaudio",
+    ):
+        try:
+            packages[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            packages[name] = None
+    value = {
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "machine": platform.machine(),
+        "packages": packages,
+        "cuda_build": torch.version.cuda,
+        "cuda_available": torch.cuda.is_available(),
+        "executable": sys.executable,
+    }
+    value["environment_id"] = hashlib.sha256(canonical_json(value).encode()).hexdigest()
+    return value
+
+
+def code_info(root):
+    root = Path(root).resolve()
+
+    def git(*args):
+        try:
+            result = subprocess.run(
+                ["git", "-C", str(root), *args],
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+        except OSError:
+            return None
+        return result.stdout.strip() if result.returncode == 0 else None
+
+    digest = hashlib.sha256()
+    paths = [root / "train.py", root / "pyproject.toml"]
+    for directory, pattern in (
+        ("src", "*"),
+        ("configs", "*.yaml"),
+        ("requirements", "*.txt"),
+    ):
+        paths.extend(
+            p
+            for p in (root / directory).rglob(pattern)
+            if p.is_file()
+            and "__pycache__" not in p.parts
+            and not any(part.endswith(".egg-info") for part in p.parts)
+            and (directory != "src" or p.suffix in {".py", ".json"})
+        )
+    for name in ("week1-plan.md", "phase0-spec-v1.md"):
+        paths.append(root / "docs" / name)
+    for path in sorted(set(paths)):
+        if path.is_file():
+            digest.update(
+                str(path.relative_to(root)).encode() + b"\0" + path.read_bytes()
+            )
+    status = git("status", "--porcelain")
+    return {
+        "git_sha": git("rev-parse", "HEAD"),
+        "git_dirty": bool(status) if status is not None else None,
+        "source_sha256": digest.hexdigest(),
+    }

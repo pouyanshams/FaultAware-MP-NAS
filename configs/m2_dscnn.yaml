@@ -1,0 +1,141 @@
+# Source of truth: docs/week1-plan.md + docs/phase0-spec-v1.md
+extends: _base.yaml
+dataset:
+  name: speech_commands
+  version: v0.02
+  input_shape:
+  - 1
+  - 49
+  - 10
+  classes:
+  - 'yes'
+  - 'no'
+  - up
+  - down
+  - left
+  - right
+  - 'on'
+  - 'off'
+  - stop
+  - go
+  - unknown
+  - silence
+  split:
+    method: official_lists
+    validation_list: validation_list.txt
+    test_list: testing_list.txt
+    speaker_disjoint: true
+    unknown_count: ceil(target_word_count/10)
+    unknown_namespace: speech-unknown-<split>
+    silence_count: ceil(target_word_count/10)
+    background_namespace: speech-background-files
+    background_partition: first_validation_second_test_rest_train
+  preprocessing:
+    sample_rate: 16000
+    channels: 1
+    resample: false
+    clip_samples: 16000
+    short_clip: right_zero_pad
+    long_clip: first_16000
+    mfcc:
+      frame_length: 640
+      hop_length: 320
+      center: false
+      frame_before_fft_padding: true
+      window: periodic_hann
+      n_fft: 1024
+      power: 2.0
+      n_mels: 40
+      mel_scale: htk
+      mel_norm: null
+      f_min: 20.0
+      f_max: 4000.0
+      log: natural
+      log_clamp_min: 1.0e-10
+      dct_type: 2
+      dct_norm: ortho
+      n_mfcc: 10
+      include_c0: true
+    normalization: null
+    augmentation:
+      train_only: true
+      time_shift_samples:
+      - -1600
+      - 1600
+      time_shift_fill: zero
+      noise_probability: 0.8
+      noise_gain:
+      - 0.0
+      - 0.1
+      clamp:
+      - -1.0
+      - 1.0
+    silence:
+      train_gain:
+      - 0.0
+      - 0.1
+      evaluation_gain: 0.05
+      evaluation_offset: sha256_derived
+      disjoint_background_files: true
+model:
+  id: M2
+  name: dscnn
+  stem:
+    kernel:
+    - 10
+    - 4
+    stride:
+    - 2
+    - 2
+    channels: 64
+    padding_height:
+    - 4
+    - 5
+    padding_width:
+    - 1
+    - 1
+  blocks: 4
+  depthwise:
+    kernel:
+    - 3
+    - 3
+    groups: 64
+    depth_multiplier: 1
+  pointwise:
+    kernel:
+    - 1
+    - 1
+    channels: 64
+  stem_dropout: 0.2
+  pre_pool_dropout: 0.4
+  pool: global_average_25x5
+  output_features: 12
+  output_activation: linear
+  expected_folded_params: 22604
+  expected_macs: 2656768
+  expected_trainable_params: 23180
+training:
+  epochs: 36
+  batch_size: 100
+  optimizer:
+    name: adam
+    lr: 0.001
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.0
+    amsgrad: false
+  scheduler:
+    name: multistep
+    milestones:
+    - 20
+    - 30
+    gamma: 0.1
+  loss:
+    name: cross_entropy
+    reduction: mean
+    label_smoothing: 0.0
+evaluation:
+  metric: accuracy
+  validation_mean_target: 0.9

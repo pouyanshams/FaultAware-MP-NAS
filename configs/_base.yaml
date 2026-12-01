@@ -1,0 +1,69 @@
+# Infrastructure defaults; scientific values are contract checked.
+protocol_version: phase0-v1.0.0
+precision:
+  dtype: float32
+  amp: false
+  autocast: false
+  tf32: false
+reproducibility:
+  split_seed: 20261121
+  training_seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  reduced_training_seeds:
+  - 0
+  - 1
+  - 2
+  deterministic: true
+runtime:
+  device: cuda
+  num_workers: 0
+  data_root: data/raw
+  output_root: .
+checkpoint:
+  interval_seconds: 600
+  save_best: true
+  save_last: true
+  safe_boundary: after_optimizer_step
+tracking:
+  format: parquet
+  ddof: 1
+model:
+  padding: SAME_UPPER
+  dilation: 1
+  batch_norm:
+    eps: 0.001
+    momentum: 0.01
+    affine: true
+    track_running_stats: true
+  bias_before_bn: false
+  output_bias: true
+  initialization:
+    name: kaiming_normal
+    mode: fan_in
+    nonlinearity: relu
+    bias: 0.0
+    bn_gamma: 1.0
+    bn_beta: 0.0
+training:
+  drop_last: false
+  merge_last_singleton: true
+  shuffle: true
+  early_stopping: false
+  gradient_clipping: null
+  oversampling: false
+  scheduler_step: after_epoch
+evaluation:
+  direction: max
+  checkpoint_tie_break: earliest
+  every_n_epochs: 1
+  test_policy: once_after_best_validation_selection
+  score_range:
+  - 0.0
+  - 1.0
+  seed_std_limit_exclusive: 0.01
+  ddof: 1
+  augmentation: false

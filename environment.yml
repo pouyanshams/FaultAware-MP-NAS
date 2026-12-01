@@ -1,0 +1,7 @@
+name: tinyfault
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - pip=25.3
+# Install the platform-specific pip requirements after activation; see README.

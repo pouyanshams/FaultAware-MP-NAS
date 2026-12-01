@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "status": "implemented_cpu_core_verified_phase1_open",
+  "tests": {
+    "total": 51,
+    "passed": 48,
+    "skipped": 3,
+    "failed": 0,
+    "seconds": 6.387
+  },
+  "skipped_tests": "Three real PyArrow/Parquet integration tests; missing dependency",
+  "strict_verification": {
+    "exit_code": 2,
+    "reason": "pyarrow==22.0.0 unavailable"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.10.0",
+      "numpy": "2.3.4",
+      "PyYAML": "6.0.3",
+      "pyarrow": null,
+      "filelock": "3.21.2",
+      "torchvision": "0.25.0",
+      "torchaudio": "2.10.0"
+    },
+    "cuda_build": null,
+    "cuda_available": false,
+    "executable": "/Users/pouyanshams/miniconda3/envs/mlenv/bin/python",
+    "environment_id": "ef29b37ed69b692b6243a7c59374b826cf916ca53063e8602779f69fc68a184d"
+  },
+  "full_reference_runs": 0,
+  "real_datasets_downloaded": 0,
+  "gpu_execution_verified": false,
+  "package_install": {
+    "exit_code": 2,
+    "reason": "pypi.org DNS resolution failed"
+  },
+  "compileall_exit_code": 0,
+  "ruff_F_E9_exit_code": 0,
+  "wheel_build_exit_code": 0
+}

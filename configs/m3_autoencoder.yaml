@@ -1,0 +1,93 @@
+# Source of truth: docs/week1-plan.md + docs/phase0-spec-v1.md
+extends: _base.yaml
+dataset:
+  name: toycar
+  version: dcase2020-task2-development-1.0
+  input_shape:
+  - 640
+  machine_ids:
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  split:
+    method: clip_stratified_sha256
+    training: normal_train_folder_only
+    namespace: toycar-val
+    strata:
+    - machine_id
+    - label
+    validation_count: ceil(n/2)
+    test: remaining_test_folder_clips
+    split_before_windowing: true
+  preprocessing:
+    sample_rate: 16000
+    channels: 1
+    resample: false
+    clip_duration: unchanged
+    log_mel:
+      n_fft: 1024
+      win_length: 1024
+      hop_length: 512
+      window: periodic_hann
+      center: true
+      pad_mode: reflect
+      power: 2.0
+      n_mels: 128
+      mel_scale: slaney
+      mel_norm: slaney
+      f_min: 0.0
+      f_max: 8000.0
+      formula: 10*log10(mel_power + epsilon)
+      epsilon: 2.220446049250313e-16
+    concatenate_frames: 5
+    window_stride_frames: 1
+    flatten_order: frame_major_oldest_to_newest
+    normalization: null
+    augmentation: false
+    short_clip: error
+model:
+  id: M3
+  name: fc_autoencoder
+  dimensions:
+  - 640
+  - 128
+  - 128
+  - 128
+  - 128
+  - 8
+  - 128
+  - 128
+  - 128
+  - 128
+  - 640
+  hidden_order: dense_bn_relu_including_bottleneck
+  output_activation: linear
+  dropout: 0.0
+  shared_across_machine_ids: true
+  expected_folded_params: 265864
+  expected_macs: 264192
+  expected_trainable_params: 266896
+training:
+  epochs: 100
+  batch_size: 512
+  optimizer:
+    name: adam
+    lr: 0.001
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.0
+    amsgrad: false
+  scheduler:
+    name: constant
+  loss:
+    name: mse
+    reduction: mean
+evaluation:
+  metric: mean_machine_id_roc_auc
+  clip_score: mean_squared_reconstruction_error_over_windows_and_features
+  positive_label: anomaly
+  aggregation: arithmetic_mean_of_four_machine_id_aucs
+  validation_mean_target: 0.85

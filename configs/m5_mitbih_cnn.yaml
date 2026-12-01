@@ -1,0 +1,189 @@
+# Source of truth: docs/week1-plan.md + docs/phase0-spec-v1.md
+extends: _base.yaml
+dataset:
+  name: mitbih
+  version: 1.0.0
+  input_shape:
+  - 1
+  - 256
+  classes:
+  - N
+  - S
+  - V
+  - F
+  - Q
+  split:
+    method: dechazal-ds1-minus201
+    development_records:
+    - 101
+    - 106
+    - 108
+    - 109
+    - 112
+    - 114
+    - 115
+    - 116
+    - 118
+    - 119
+    - 122
+    - 124
+    - 203
+    - 205
+    - 207
+    - 208
+    - 209
+    - 215
+    - 220
+    - 223
+    - 230
+    test_records:
+    - 100
+    - 103
+    - 105
+    - 111
+    - 113
+    - 117
+    - 121
+    - 123
+    - 200
+    - 202
+    - 210
+    - 212
+    - 213
+    - 214
+    - 219
+    - 221
+    - 222
+    - 228
+    - 231
+    - 232
+    - 233
+    - 234
+    excluded_paced_records:
+    - 102
+    - 104
+    - 107
+    - 217
+    excluded_leakage_record: 201
+    patient_alias:
+      '202': '201'
+    validation_records: 4
+    namespace: mitbih-val-records
+    selection: first_sha256_ranked_sorted_4_record_combination_with_N_S_V_F_present_in_train_and_validation
+    combination_id: ascending_decimal_record_ids_joined_by_comma
+  preprocessing:
+    lead: MLII_by_header_name
+    sample_rate: 360
+    filter:
+      type: butterworth_bandpass
+      order: 4
+      low_hz: 0.5
+      high_hz: 40.0
+      representation: sos
+      application: sosfiltfilt_on_full_record
+      scipy_default_padding: true
+      causal: false
+    r_peaks: official_atr_annotations
+    beat_window:
+      start_offset: -90
+      end_offset_exclusive: 166
+      samples: 256
+      boundary_policy: drop
+    exclude_first_five_minutes: false
+    normalization:
+      method: per_beat_zscore
+      ddof: 0
+      eps: 1.0e-08
+    label_map:
+      N:
+      - N
+      - L
+      - R
+      - e
+      - j
+      S:
+      - A
+      - a
+      - J
+      - S
+      V:
+      - V
+      - E
+      F:
+      - F
+      Q:
+      - /
+      - f
+      - Q
+    unmapped_annotations: exclude_and_count
+    augmentation: false
+model:
+  id: M5
+  name: mitbih_cnn1d
+  convolutions:
+  - in: 1
+    out: 16
+    kernel: 7
+  - in: 16
+    out: 32
+    kernel: 5
+  - in: 32
+    out: 64
+    kernel: 5
+  - in: 64
+    out: 64
+    kernel: 3
+  maxpool_after_convolutions:
+  - 1
+  - 2
+  - 3
+  maxpool:
+    kernel: 2
+    stride: 2
+    padding: 0
+  pool: global_average
+  hidden_dense:
+    in: 64
+    out: 32
+    batch_norm: true
+    activation: relu
+  output_features: 5
+  output_activation: linear
+  expected_folded_params: 27621
+  expected_macs: 1407136
+  expected_trainable_params: 27829
+training:
+  epochs: 60
+  batch_size: 256
+  optimizer:
+    name: adam
+    lr: 0.001
+    betas:
+    - 0.9
+    - 0.999
+    eps: 1.0e-08
+    weight_decay: 0.0
+    amsgrad: false
+  scheduler:
+    name: cosine
+    eta_min: 0.0
+  loss:
+    name: weighted_cross_entropy
+    reduction: weighted_mean
+    class_weights: inverse_train_class_frequency_normalized_to_mean_one_over_present_classes
+    absent_class_weight: 0.0
+    required_training_classes:
+    - 0
+    - 1
+    - 2
+    - 3
+evaluation:
+  metric: macro_f1
+  labels:
+  - 0
+  - 1
+  - 2
+  - 3
+  zero_division: 0
+  include_all_five_class_predictions_in_fp_fn: true
+  validation_mean_target: null

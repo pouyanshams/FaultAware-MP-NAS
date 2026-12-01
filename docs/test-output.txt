@@ -1,0 +1,56 @@
+test_actual_sigterm_saves_a_safe_paused_checkpoint (test_checkpoint.CheckpointTests.test_actual_sigterm_saves_a_safe_paused_checkpoint) ... ok
+test_best_checkpoint_not_accepted_as_resume_state (test_checkpoint.CheckpointTests.test_best_checkpoint_not_accepted_as_resume_state) ... ok
+test_checkpoint_contains_config_git_hash_rng_and_position (test_checkpoint.CheckpointTests.test_checkpoint_contains_config_git_hash_rng_and_position) ... ok
+test_completed_resume_does_not_evaluate_test_again (test_checkpoint.CheckpointTests.test_completed_resume_does_not_evaluate_test_again) ... ok
+test_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler (test_checkpoint.CheckpointTests.test_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler) ... ok
+test_invalid_checkpoint_schema_rejected (test_checkpoint.CheckpointTests.test_invalid_checkpoint_schema_rejected) ... ok
+test_periodic_checkpoint_triggered_in_engine_with_injected_clock (test_checkpoint.CheckpointTests.test_periodic_checkpoint_triggered_in_engine_with_injected_clock) ... ok
+test_real_recipe_cannot_use_artificial_step_limit (test_checkpoint.CheckpointTests.test_real_recipe_cannot_use_artificial_step_limit) ... ok
+test_resume_rejects_seed_change (test_checkpoint.CheckpointTests.test_resume_rejects_seed_change) ... ok
+test_ten_minute_timer_without_sleep (test_checkpoint.CheckpointTests.test_ten_minute_timer_without_sleep) ... ok
+test_all_five_configs_match_locked_shapes_counts_recipes (test_config.ConfigTests.test_all_five_configs_match_locked_shapes_counts_recipes) ... ok
+test_build_metadata_does_not_change_source_fingerprint (test_config.ConfigTests.test_build_metadata_does_not_change_source_fingerprint) ... ok
+test_cli_dry_run_all_seeds_and_reduced_protocol (test_config.ConfigTests.test_cli_dry_run_all_seeds_and_reduced_protocol) ... ok
+test_contract_rejects_silent_architecture_change (test_config.ConfigTests.test_contract_rejects_silent_architecture_change) ... ok
+test_contract_rejects_silent_frontend_change (test_config.ConfigTests.test_contract_rejects_silent_frontend_change) ... ok
+test_contract_rejects_silent_training_recipe_change (test_config.ConfigTests.test_contract_rejects_silent_training_recipe_change) ... ok
+test_duplicate_keys_rejected (test_config.ConfigTests.test_duplicate_keys_rejected) ... ok
+test_exact_resume_rejects_prefetch_workers (test_config.ConfigTests.test_exact_resume_rejects_prefetch_workers) ... ok
+test_five_and_three_seed_protocols (test_config.ConfigTests.test_five_and_three_seed_protocols) ... ok
+test_fp32_policy_cannot_be_relaxed (test_config.ConfigTests.test_fp32_policy_cannot_be_relaxed) ... ok
+test_inheritance_cycle_rejected (test_config.ConfigTests.test_inheritance_cycle_rejected) ... ok
+test_mitbih_leakage_record_is_excluded_and_test_preserved (test_config.ConfigTests.test_mitbih_leakage_record_is_excluded_and_test_preserved) ... ok
+test_production_cli_fails_at_deferred_loader_without_creating_results (test_config.ConfigTests.test_production_cli_fails_at_deferred_loader_without_creating_results) ... ok
+test_source_documents_unchanged (test_config.ConfigTests.test_source_documents_unchanged) ... ok
+test_fp32_disables_tf32_and_outer_autocast (test_reproducibility.ReproducibilityTests.test_fp32_disables_tf32_and_outer_autocast) ... ok
+test_m2_lr_milestones_match_one_based_epochs (test_reproducibility.ReproducibilityTests.test_m2_lr_milestones_match_one_based_epochs) ... ok
+test_m5_class_weights_from_training_counts_only (test_reproducibility.ReproducibilityTests.test_m5_class_weights_from_training_counts_only) ... ok
+test_rejects_half_and_double_models (test_reproducibility.ReproducibilityTests.test_rejects_half_and_double_models) ... ok
+test_rejects_non_fp32_inputs (test_reproducibility.ReproducibilityTests.test_rejects_non_fp32_inputs) ... ok
+test_rejects_unavailable_cuda (test_reproducibility.ReproducibilityTests.test_rejects_unavailable_cuda) ... ok
+test_rng_capture_restore (test_reproducibility.ReproducibilityTests.test_rng_capture_restore) ... ok
+test_sampler_rejects_changed_dataset_and_unfinished_epoch (test_reproducibility.ReproducibilityTests.test_sampler_rejects_changed_dataset_and_unfinished_epoch) ... ok
+test_sgd_decay_excludes_bn_and_bias (test_reproducibility.ReproducibilityTests.test_sgd_decay_excludes_bn_and_bias) ... ok
+test_singleton_merge_and_exact_batch_resume (test_reproducibility.ReproducibilityTests.test_singleton_merge_and_exact_batch_resume) ... ok
+test_split_computation_does_not_consume_training_rng (test_reproducibility.ReproducibilityTests.test_split_computation_does_not_consume_training_rng) ... ok
+test_split_order_independent_of_training_seed_and_input_order (test_reproducibility.ReproducibilityTests.test_split_order_independent_of_training_seed_and_input_order) ... ok
+test_training_seeds_repeat_all_rng_streams (test_reproducibility.ReproducibilityTests.test_training_seeds_repeat_all_rng_streams) ... ok
+test_actual_five_seed_parquet_aggregation (test_tracking.ParquetIntegrationTests.test_actual_five_seed_parquet_aggregation) ... skipped 'PyArrow unavailable: real Parquet integration requires requirements/core.txt'
+test_actual_parquet_backed_session_pause_and_resume (test_tracking.ParquetIntegrationTests.test_actual_parquet_backed_session_pause_and_resume) ... skipped 'PyArrow unavailable: real Parquet integration requires requirements/core.txt'
+test_actual_parquet_round_trip_and_idempotent_upsert (test_tracking.ParquetIntegrationTests.test_actual_parquet_round_trip_and_idempotent_upsert) ... skipped 'PyArrow unavailable: real Parquet integration requires requirements/core.txt'
+test_atomic_write_failure_keeps_previous_file (test_tracking.TrackingTests.test_atomic_write_failure_keeps_previous_file) ... ok
+test_changed_preprocess_hash_cannot_be_pooled (test_tracking.TrackingTests.test_changed_preprocess_hash_cannot_be_pooled) ... ok
+test_completed_run_requires_both_metrics (test_tracking.TrackingTests.test_completed_run_requires_both_metrics) ... ok
+test_interrupted_test_is_not_silently_repeated (test_tracking.TrackingTests.test_interrupted_test_is_not_silently_repeated) ... ok
+test_json_event_log_contains_actual_event (test_tracking.TrackingTests.test_json_event_log_contains_actual_event) ... ok
+test_missing_and_duplicate_seeds_rejected (test_tracking.TrackingTests.test_missing_and_duplicate_seeds_rejected) ... ok
+test_nonfinite_and_out_of_range_metrics_rejected (test_tracking.TrackingTests.test_nonfinite_and_out_of_range_metrics_rejected) ... ok
+test_sample_variance_and_std_ddof_one (test_tracking.TrackingTests.test_sample_variance_and_std_ddof_one) ... ok
+test_synthetic_and_failed_runs_never_aggregate (test_tracking.TrackingTests.test_synthetic_and_failed_runs_never_aggregate) ... ok
+test_test_metric_is_evaluated_once (test_tracking.TrackingTests.test_test_metric_is_evaluated_once) ... ok
+test_three_seed_protocol_and_no_mixing (test_tracking.TrackingTests.test_three_seed_protocol_and_no_mixing) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 6.387s
+
+OK (skipped=3)

@@ -1,0 +1,14 @@
+{
+  "models": {
+    "M1": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+    "M2": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+    "M3": "ed65ade7b9988ad01df04b57160ce4b7ad4e2da7a6d7a6f1b5b9fa3167d47bc1",
+    "M4": "8d917d79c287b4caa5363c38c8b7d3b69afabcbb94aead6bbdb03d2340633f01",
+    "M5": "5d23e7e615b8323ed545a770b7eb5eef0e922f7b39524d243204080155a0c9d5"
+  },
+  "protocol_version": "phase0-v1.0.0",
+  "sources": {
+    "phase0-spec-v1.md": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724",
+    "week1-plan.md": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721"
+  }
+}

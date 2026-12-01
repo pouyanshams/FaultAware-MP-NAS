@@ -1,0 +1,107 @@
+# Source of truth: docs/week1-plan.md + docs/phase0-spec-v1.md
+extends: _base.yaml
+dataset:
+  name: cifar10
+  version: official-python
+  input_shape:
+  - 3
+  - 32
+  - 32
+  classes:
+  - airplane
+  - automobile
+  - bird
+  - cat
+  - deer
+  - dog
+  - frog
+  - horse
+  - ship
+  - truck
+  split:
+    method: class_stratified_sha256
+    namespace: cifar10-val
+    validation_per_class: 500
+    training_per_class: 4500
+    test: official_10000
+    sample_id: official_global_train_index
+  preprocessing:
+    pixel_scale: 0.00392156862745098
+    normalization:
+      method: per_channel
+      fit_split: train
+      ddof: 0
+      eps: 1.0e-08
+    augmentation:
+      train_only: true
+      zero_padding_pixels: 4
+      uniform_crop:
+      - 32
+      - 32
+      horizontal_flip_probability: 0.5
+      order:
+      - scale
+      - pad
+      - crop
+      - flip
+      - normalize
+model:
+  id: M1
+  name: resnet8
+  stem:
+    kernel:
+    - 3
+    - 3
+    in_channels: 3
+    out_channels: 16
+    stride: 1
+  residual_blocks:
+  - channels: 16
+    convolutions: 2
+    kernel:
+    - 3
+    - 3
+    first_stride: 1
+    shortcut: identity
+  - channels: 32
+    convolutions: 2
+    kernel:
+    - 3
+    - 3
+    first_stride: 2
+    shortcut: conv1x1_stride2_no_bn_bias_true
+  - channels: 64
+    convolutions: 2
+    kernel:
+    - 3
+    - 3
+    first_stride: 2
+    shortcut: conv1x1_stride2_no_bn_bias_true
+  activation_order: conv_bn_relu_conv_bn_add_relu
+  pool: global_average
+  output_features: 10
+  output_activation: linear
+  expected_folded_params: 77706
+  expected_macs: 12501632
+  expected_trainable_params: 77946
+training:
+  epochs: 200
+  batch_size: 128
+  optimizer:
+    name: sgd
+    lr: 0.1
+    momentum: 0.9
+    weight_decay: 0.0005
+    weight_decay_scope: conv_dense_kernels_only
+    dampening: 0.0
+    nesterov: false
+  scheduler:
+    name: cosine
+    eta_min: 0.0
+  loss:
+    name: cross_entropy
+    reduction: mean
+    label_smoothing: 0.0
+evaluation:
+  metric: accuracy
+  validation_mean_target: 0.85

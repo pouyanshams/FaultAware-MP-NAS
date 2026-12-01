@@ -1,0 +1,6 @@
+# Direct runtime pins. Capture transitive wheels with scripts/capture_environment.py.
+-c constraints.txt
+numpy==2.3.4
+PyYAML==6.0.3
+pyarrow==22.0.0
+filelock==3.21.2
