@@ -1,0 +1,29 @@
+# No syntax frontend download: use the already cached official Python image.
+ARG PYTHON_BASE=python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+FROM ${PYTHON_BASE}
+ARG TINYFAULT_GIT_SHA
+ARG TINYFAULT_GIT_DIRTY
+LABEL org.opencontainers.image.revision="${TINYFAULT_GIT_SHA}" \
+      org.opencontainers.image.source-dirty="${TINYFAULT_GIT_DIRTY}"
+ENV TINYFAULT_GIT_SHA=${TINYFAULT_GIT_SHA} \
+    TINYFAULT_GIT_DIRTY=${TINYFAULT_GIT_DIRTY}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PYTHONHASHSEED=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+# Source provenance is supplied by the host build orchestrator; Git is not
+# needed in the runtime image.
+RUN test "$(uname -m)" = aarch64
+COPY requirements/ /app/requirements/
+RUN python -m pip install --no-cache-dir pip==25.3 setuptools==80.9.0 wheel==0.45.1 \
+    && python -m pip install --no-cache-dir --only-binary=:all: \
+       torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 \
+       --index-url https://download.pytorch.org/whl/cpu -c requirements/constraints.txt \
+    && python -m pip install --no-cache-dir --only-binary=:all: -r requirements/core.txt
+COPY . /app/
+RUN python -m pip install --no-deps --no-build-isolation -e . \
+    && python -m pip check \
+    && python -c "import platform, torch, pyarrow; assert platform.python_version() == '3.12.12'; assert torch.version.cuda is None; assert pyarrow.__version__ == '22.0.0'" \
+    && python -m pip freeze --all > /opt/tinyfault-installed-freeze.txt \
+    && dpkg-query -W > /opt/tinyfault-dpkg.txt
+CMD ["python", "scripts/preflight.py", "--device", "cpu"]

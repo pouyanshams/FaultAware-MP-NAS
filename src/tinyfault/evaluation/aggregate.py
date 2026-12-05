@@ -1,6 +1,7 @@
 """Aggregate complete, comparable cohorts; never pool three/five-seed protocols."""
 
 import math
+import json
 import statistics
 from collections import defaultdict
 
@@ -28,6 +29,8 @@ def aggregate_records(records):
     for record in records:
         validate_record(record)
         if record["is_synthetic"] or record["status"] != "complete":
+            continue
+        if json.loads(record['metadata_json']).get('identity', {}).get('diagnostic', False):
             continue
         groups[tuple(record[k] for k in GROUP_FIELDS)].append(record)
     results = []

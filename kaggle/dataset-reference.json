@@ -1,0 +1,219 @@
+{
+  "M1": {
+    "dataset": "cifar10",
+    "files": {
+      "cifar10/manifest.json": {
+        "sha256": "13515901370f0009edb33b4799c0ce165ef5d3ac2e2cb70bd39d5ddd1b9cf18b",
+        "bytes": 1230271
+      },
+      "cifar10/test.json": {
+        "sha256": "f39c53b70f435c02418c44d9d3d7275b715ce680ac937e2e305108473eaa4f85",
+        "bytes": 148893
+      },
+      "cifar10/train.json": {
+        "sha256": "b1eb47488aa29047b35d3a01e1b5fae386b13dcbf100ed801e3f01de1571ab9d",
+        "bytes": 754971
+      },
+      "cifar10/validation.json": {
+        "sha256": "36edb48c8d8fc7cf644cac627c286f494d700a8b9a0c53291a28c701d0d08e7c",
+        "bytes": 83925
+      }
+    },
+    "counts": {
+      "test": 10000,
+      "train": 45000,
+      "validation": 5000
+    },
+    "class_counts": {
+      "test": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "train": [
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500
+      ],
+      "validation": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+    "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+    "archive_crc_verified": null
+  },
+  "M3": {
+    "dataset": "toycar",
+    "files": {
+      "toycar/manifest.json": {
+        "sha256": "e00cbfcd934ca8057ed3df9a65635fc1df0ebbe121995f554d23365b4b2aec88",
+        "bytes": 1644509
+      },
+      "toycar/test.json": {
+        "sha256": "9d93e065b09800623c6095e736e53062fe351da2ae908c6400b8bb0df73e2902",
+        "bytes": 44739
+      },
+      "toycar/train.json": {
+        "sha256": "f9408eb5eaa5ec2e8b9a830ebf5707ef2afc1e6c7423edc984d5ad45c573010f",
+        "bytes": 148003
+      },
+      "toycar/validation.json": {
+        "sha256": "e065eb58c7128c65509a241f84f0c63070a57e49739b02d1749c5acc4a0d8c4e",
+        "bytes": 44850
+      }
+    },
+    "counts": {
+      "test": 1228,
+      "train": 4000,
+      "validation": 1231
+    },
+    "class_counts": {
+      "test": [
+        700,
+        528
+      ],
+      "train": [
+        4000,
+        0
+      ],
+      "validation": [
+        700,
+        531
+      ]
+    },
+    "split_sha256": "e42bae8a51f9ddea98234ac5f753a227f25200d408ae03858fa8f5c205912c72",
+    "preprocess_sha256": "c1abb592256612cca16e2b0dd876a1aa3293ba92f556fa7a37b45e0768ec32f1",
+    "archive_crc_verified": true
+  },
+  "M4": {
+    "dataset": "uci_har",
+    "files": {
+      "uci_har/manifest.json": {
+        "sha256": "fcec3175e83cbc1a6d2bb09c303926c2454b862af55db58e8059a4c1a8cf77a6",
+        "bytes": 317267
+      },
+      "uci_har/test.json": {
+        "sha256": "cbd8bbcf6c96bb8d94c6bc2e2ee4fe6bff0962bf311dad400ffe39129afb74fe",
+        "bytes": 74608
+      },
+      "uci_har/train.json": {
+        "sha256": "540163035b5965fc516eeed56f9d3b1fe33702777e902adc24556b5541ad97fb",
+        "bytes": 157066
+      },
+      "uci_har/validation.json": {
+        "sha256": "195eca66354754623032b0a77bc47ac60a36c7cb9da9033f8d9c82e74157b012",
+        "bytes": 38430
+      }
+    },
+    "counts": {
+      "test": 2947,
+      "train": 5899,
+      "validation": 1453
+    },
+    "class_counts": {
+      "test": [
+        496,
+        471,
+        420,
+        491,
+        532,
+        537
+      ],
+      "train": [
+        966,
+        868,
+        800,
+        1029,
+        1106,
+        1130
+      ],
+      "validation": [
+        260,
+        205,
+        186,
+        257,
+        268,
+        277
+      ]
+    },
+    "split_sha256": "6df7a81e5cafd8a1adbc025e2b46542ef75e35d9ba3c39d60160019eec2edbb9",
+    "preprocess_sha256": "a5b22f37bd52491a3227bddc825fda8ed27e6c474e5ebf8b78caa0b6612c5811",
+    "archive_crc_verified": true
+  },
+  "M5": {
+    "dataset": "mitbih",
+    "files": {
+      "mitbih/manifest.json": {
+        "sha256": "944fab27923934227369fef4652ce4ecf2a6378c0615c58a377a1b73ed49c484",
+        "bytes": 1998502
+      },
+      "mitbih/test.json": {
+        "sha256": "2163a756be3cc186fc0dcb4fe00410c9e2f2402c80c809fee33bc60f29248310",
+        "bytes": 786678
+      },
+      "mitbih/train.json": {
+        "sha256": "23d57b6fcecd599b0f0a8ebf1b82474e907b843946a0e52fba5b1a09e30f8cfe",
+        "bytes": 622664
+      },
+      "mitbih/validation.json": {
+        "sha256": "3ac7dc8b4b58dd6c57c8cd0394b106feea1e1e82c5ad700d639e36345aeb8367",
+        "bytes": 153640
+      }
+    },
+    "counts": {
+      "test": 49692,
+      "train": 39330,
+      "validation": 9709
+    },
+    "class_counts": {
+      "test": [
+        44240,
+        1837,
+        3220,
+        388,
+        7
+      ],
+      "train": [
+        34717,
+        810,
+        3388,
+        409,
+        6
+      ],
+      "validation": [
+        9496,
+        6,
+        202,
+        3,
+        2
+      ]
+    },
+    "split_sha256": "3d12daf4b41d5297ad3b17bc4b9b046a1e7377aa088e13d3c7542a7d3c28d328",
+    "preprocess_sha256": "84e15b0ead2c73c6706b17e5eeadefe189da3bc69f9039dfab95c0f5f6dab2f4",
+    "archive_crc_verified": null
+  }
+}

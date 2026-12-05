@@ -1,0 +1,14 @@
+{
+  "dataset": "ToyCar",
+  "source": "https://zenodo.org/records/3678171/files/dev_data_ToyCar.zip?download=1",
+  "downloaded_utc": "2026-12-05T11:34:33.367914+00:00",
+  "archive": "dev_data_ToyCar.zip",
+  "archive_bytes": 1816443231,
+  "archive_sha256": "f9ba027260be6daad6203d3d2491949cd0b78c9cb20ca52529ef955377536617",
+  "reference_sha256_verified": true,
+  "train_wav_files": 4000,
+  "test_wav_files": 2459,
+  "train_bytes": 1408176000,
+  "test_bytes": 865676196,
+  "status": "PASS"
+}

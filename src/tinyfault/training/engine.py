@@ -60,6 +60,7 @@ class TrainingSession:
         tracker=None,
         is_synthetic=False,
         smoke_epochs=2,
+        diagnostic_epochs=None,
         clock=time.monotonic,
     ):
         self.config = copy.deepcopy(validate_config(config))
@@ -94,6 +95,10 @@ class TrainingSession:
         self.max_epochs = (
             smoke_epochs if is_synthetic else self.config["training"]["epochs"]
         )
+        if diagnostic_epochs is not None:
+            if type(diagnostic_epochs) is not int or not 1 <= diagnostic_epochs <= self.max_epochs:
+                raise ValueError('Diagnostic epoch budget must be positive and within the frozen recipe')
+            self.max_epochs = diagnostic_epochs
         if self.max_epochs < 1:
             raise ValueError("Epoch budget must be positive")
         self.identity = {
@@ -111,6 +116,8 @@ class TrainingSession:
         }
         if not components.split_sha256 or not components.preprocess_sha256:
             raise ValueError("Components must provide split/preprocessing fingerprints")
+        if diagnostic_epochs is not None:
+            self.identity['diagnostic'] = True
         self.state = {
             "epoch": 0,
             "global_step": 0,
@@ -225,7 +232,7 @@ class TrainingSession:
             self.model.train()
 
     def run(self, *, stop_after_steps=None, install_signal_handlers=True):
-        if stop_after_steps is not None and not self.identity["is_synthetic"]:
+        if stop_after_steps is not None and not (self.identity["is_synthetic"] or self.identity.get('diagnostic')):
             raise ValueError(
                 "Artificial step limits are restricted to explicitly synthetic infrastructure tests"
             )

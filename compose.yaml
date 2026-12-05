@@ -1,0 +1,37 @@
+services:
+  cpu:
+    image: tinyfault:phase1b-cpu
+    platform: linux/arm64
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+      pull: false
+    working_dir: /app
+    init: true
+    environment:
+      PYTHONHASHSEED: "0"
+      CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+    volumes:
+      # Actual source and Git provenance; no container writes to the checkout.
+      - .:/app:ro
+      - ./results/docker-phase1b:/output
+  gpu:
+    profiles: [gpu]
+    image: tinyfault:phase1b-gpu
+    platform: linux/amd64
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+      pull: false
+    working_dir: /app
+    init: true
+    gpus: all
+    shm_size: 2gb
+    environment:
+      PYTHONHASHSEED: "0"
+      CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+    volumes:
+      - .:/app:ro
+      - ./results/docker-phase1b:/output

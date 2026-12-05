@@ -1,0 +1,61 @@
+{
+  "project": "TinyFault",
+  "created_utc": "2026-12-05T12:25:19.824060+00:00",
+  "dataset_count": 5,
+  "datasets": {
+    "CIFAR10": {
+      "manifest": "cifar10-manifest.json",
+      "status": "PASS",
+      "manifest_sha256": "8e1ff340994fc51bea154b50e11179e6b5f145c967931ff053cc4329e2ee0fa4"
+    },
+    "ToyCar": {
+      "manifest": "toycar-manifest.json",
+      "status": "PASS",
+      "manifest_sha256": "9773e738a02b76b5ef2fc0249f4b6be3ecad4c267c1a0852e414a9ec8eef40a1"
+    },
+    "UCI_HAR": {
+      "manifest": "uci_har-manifest.json",
+      "status": "PASS",
+      "manifest_sha256": "eed8a41559d6b6211272a09cf15190f5942b678c4e639650fe868fd1c05c1ff3"
+    },
+    "MIT_BIH": {
+      "manifest": "mitbih-manifest.json",
+      "status": "PASS",
+      "manifest_sha256": "bece2e9ff4f1034fb58f66f912dfa7d2a0ff78e4ace178b32ef9df5deed0fd86"
+    },
+    "Speech_Commands_V2": {
+      "manifest": "speech_commands_v2-manifest.json",
+      "status": "PASS",
+      "manifest_sha256": "71ff9f6d3522b53d480262d1d8fac3e73247aa8c63e60372be912f2d9ed67b56"
+    }
+  },
+  "checks": {
+    "CIFAR10 manifest exists": true,
+    "CIFAR10 manifest status": true,
+    "ToyCar manifest exists": true,
+    "ToyCar manifest status": true,
+    "UCI_HAR manifest exists": true,
+    "UCI_HAR manifest status": true,
+    "MIT_BIH manifest exists": true,
+    "MIT_BIH manifest status": true,
+    "Speech_Commands_V2 manifest exists": true,
+    "Speech_Commands_V2 manifest status": true,
+    "CIFAR10 extracted files": true,
+    "ToyCar train count": true,
+    "ToyCar test count": true,
+    "UCI HAR core files": true,
+    "UCI HAR 18 inertial signal files": true,
+    "MIT-BIH dat files": true,
+    "MIT-BIH hea files": true,
+    "MIT-BIH atr files": true,
+    "MIT-BIH records 201 and 202": true,
+    "Speech Commands 35 classes": true,
+    "Speech Commands audio count": true,
+    "Speech Commands split files": true,
+    "No incomplete temporary files": true
+  },
+  "total_files": 112498,
+  "total_bytes": 10794316070,
+  "free_disk_bytes": 10046652416,
+  "status": "PASS"
+}

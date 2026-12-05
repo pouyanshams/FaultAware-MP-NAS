@@ -1,0 +1,26 @@
+# Cloud Linux x86_64 only. Never build/verify this image on the ARM64 Mac.
+# CUDA/cuDNN libraries come from the pinned official cu126 PyTorch wheels;
+# the NVIDIA host driver and Container Toolkit must be provided by the cloud host.
+ARG PYTHON_BASE=python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+FROM ${PYTHON_BASE}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PYTHONHASHSEED=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+    OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /app
+RUN test "$(uname -m)" = x86_64 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* \
+    && git config --system --add safe.directory /app
+COPY requirements/ /app/requirements/
+RUN python -m pip install --no-cache-dir pip==25.3 setuptools==80.9.0 wheel==0.45.1 \
+    && python -m pip install --no-cache-dir --only-binary=:all: -r requirements/cloud-cu126.txt \
+    && python -m pip install --no-cache-dir --only-binary=:all: -r requirements/core.txt
+COPY . /app/
+RUN python -m pip install --no-deps --no-build-isolation -e . \
+    && python -m pip check \
+    && python -c "import platform, torch, pyarrow; assert platform.python_version() == '3.12.12'; assert torch.version.cuda == '12.6'; assert pyarrow.__version__ == '22.0.0'" \
+    && python -m pip freeze --all > /opt/tinyfault-installed-freeze.txt \
+    && dpkg-query -W > /opt/tinyfault-dpkg.txt
+# This build-time CUDA version assertion does NOT verify GPU hardware execution.
+CMD ["python", "scripts/preflight.py", "--device", "cuda"]

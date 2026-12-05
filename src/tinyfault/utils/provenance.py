@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.metadata
+import os
 import platform
 import subprocess
 import sys
@@ -95,9 +96,25 @@ def code_info(root):
             digest.update(
                 str(path.relative_to(root)).encode() + b"\0" + path.read_bytes()
             )
-    status = git("status", "--porcelain")
+    # Docker images receive provenance from the host, where the real checkout
+    # metadata is available. Keep Git as a fallback for local development.
+    env_sha = os.environ.get("TINYFAULT_GIT_SHA", "").strip()
+    env_dirty = os.environ.get("TINYFAULT_GIT_DIRTY", "").strip().lower()
+    if env_sha and env_sha.lower() != "unknown":
+        git_sha = env_sha
+        if env_dirty in {"1", "true", "yes"}:
+            git_dirty = True
+        elif env_dirty in {"0", "false", "no"}:
+            git_dirty = False
+        else:
+            git_dirty = None
+    else:
+        status = git("status", "--porcelain")
+        git_sha = git("rev-parse", "HEAD")
+        git_dirty = bool(status) if status is not None else None
+
     return {
-        "git_sha": git("rev-parse", "HEAD"),
-        "git_dirty": bool(status) if status is not None else None,
+        "git_sha": git_sha,
+        "git_dirty": git_dirty,
         "source_sha256": digest.hexdigest(),
     }

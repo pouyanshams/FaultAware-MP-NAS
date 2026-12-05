@@ -1,0 +1,2005 @@
+{
+  "audit_date": "2026-12-04",
+  "audit_generated_utc": "2026-12-04T13:25:07.564837+00:00",
+  "scope": "Existing ARM64 CPU evidence only; no training or dependency installation performed by audit",
+  "cpu_existing_acceptance": "PASS",
+  "full_checkpoint_rng_equality": "FAIL: private loader_rng differs",
+  "overall_phase1": "OPEN: NVIDIA cloud GPU verification NOT VERIFIED",
+  "root": "/Users/pouyanshams/Desktop/tinyfault",
+  "head": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+  "original_evidence": {
+    "path": "results/docker-phase1b/host-evidence-cpu.json",
+    "sha256": "b47dcec563725fcd4bfa45caa4981553d18ef9ab2bdbc4a63df251a998c8ee7b",
+    "content": {
+      "started_utc": "2026-12-04T13:12:53.207367+00:00",
+      "root": "/Users/pouyanshams/Desktop/tinyfault",
+      "device": "cpu",
+      "passed": true,
+      "gpu_verified": false,
+      "commands": [
+        {
+          "argv": [
+            "git",
+            "rev-parse",
+            "--show-toplevel"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-01.log"
+        },
+        {
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-02.log"
+        },
+        {
+          "argv": [
+            "git",
+            "status",
+            "--porcelain"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-03.log"
+        },
+        {
+          "argv": [
+            "git",
+            "log",
+            "-1",
+            "--oneline"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-04.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "version"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-05.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "version"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-06.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "config",
+            "--quiet"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-07.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "image",
+            "inspect",
+            "python:3.12.12-slim"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-08.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "build",
+            "--pull=false",
+            "--platform",
+            "linux/arm64",
+            "--file",
+            "Dockerfile.cpu",
+            "--tag",
+            "tinyfault:phase1b-cpu",
+            "--build-arg",
+            "PYTHON_BASE=python:3.12.12-slim",
+            "--build-arg",
+            "TINYFAULT_GIT_SHA=81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+            "--build-arg",
+            "TINYFAULT_GIT_DIRTY=true",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-09.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "image",
+            "inspect",
+            "tinyfault:phase1b-cpu"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-10.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "-m",
+            "pip",
+            "check"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-11.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "-m",
+            "pip",
+            "freeze",
+            "--all"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-12.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "scripts/capture_environment.py",
+            "--output",
+            "/output/environment.json"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-13.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-14.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "scripts/verify_phase1.py",
+            "--device",
+            "cpu"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-15.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "train.py",
+            "--config",
+            "configs/m1_resnet8.yaml",
+            "--seed",
+            "0",
+            "--device",
+            "cpu",
+            "--smoke-test",
+            "--output-root",
+            "/output/baseline"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-16.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "train.py",
+            "--config",
+            "configs/m1_resnet8.yaml",
+            "--seed",
+            "0",
+            "--device",
+            "cpu",
+            "--smoke-test",
+            "--output-root",
+            "/output/resumed",
+            "--stop-after-steps",
+            "1"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-17.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "scripts/docker_resume_check.py",
+            "paused"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-18.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "train.py",
+            "--config",
+            "configs/m1_resnet8.yaml",
+            "--seed",
+            "0",
+            "--device",
+            "cpu",
+            "--smoke-test",
+            "--output-root",
+            "/output/resumed",
+            "--resume",
+            "/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-19.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "scripts/docker_resume_check.py",
+            "complete"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-20.log"
+        },
+        {
+          "argv": [
+            "docker",
+            "compose",
+            "--profile",
+            "gpu",
+            "run",
+            "--rm",
+            "--no-deps",
+            "cpu",
+            "python",
+            "-X",
+            "pycache_prefix=/tmp/tinyfault-pycache",
+            "-m",
+            "compileall",
+            "-q",
+            "src",
+            "scripts",
+            "tests",
+            "train.py"
+          ],
+          "exit_code": 0,
+          "log": "results/docker-phase1b/cpu-21.log"
+        }
+      ],
+      "source_provenance": {
+        "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+        "git_dirty": true
+      },
+      "source_checksums": {
+        "phase0-spec-v1.md": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724",
+        "week1-plan.md": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721"
+      },
+      "finished_utc": "2026-12-04T13:19:24.778883+00:00"
+    }
+  },
+  "execution_logs": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-01.log",
+      "sha256": "a2588c23ebafa04d920678049f412ff4f055ab977f512b661e4d7592dfc21856",
+      "bytes": 37,
+      "content": "/Users/pouyanshams/Desktop/tinyfault\n"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-02.log",
+      "sha256": "a0fcba6466bebfd4ddbe38cb6a8500111cef226f4532c7f2e075732b8e08dc36",
+      "bytes": 41,
+      "content": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-03.log",
+      "sha256": "11fe1a88c47e2fac2c012dcce6de7921b7fef3fcb68448d6317c32ed45b36dd8",
+      "bytes": 296,
+      "content": " M README.md\n M docs/phase1-report.md\n M src/tinyfault/utils/provenance.py\n?? .dockerignore\n?? Dockerfile.cpu\n?? Dockerfile.gpu\n?? compose.yaml\n?? docs/phase1b-command-log.txt\n?? docs/phase1b-host-test-output.txt\n?? phase1-report.md\n?? scripts/docker_phase1b.py\n?? scripts/docker_resume_check.py\n"
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--oneline"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-04.log",
+      "sha256": "4b64c420f2f3c8c65741684cfea45b5c600a337f27aa0438fd0145b664956dc3",
+      "bytes": 71,
+      "content": "81a25f5 Record GPU hardware provenance and final verification evidence\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-05.log",
+      "sha256": "29a10e5df7b37c94f5d056bfcfe6fc051b300347e724442c6a30757e1627dc9a",
+      "bytes": 755,
+      "content": "Client:\n Version:           29.4.3\n API version:       1.54\n Go version:        go1.26.2\n Git commit:        055a478\n Built:             Wed May  6 17:06:34 2026\n OS/Arch:           darwin/arm64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.73.0 (226246)\n Engine:\n  Version:          29.4.3\n  API version:      1.54 (minimum version 1.40)\n  Go version:       go1.26.2\n  Git commit:       56be731\n  Built:            Wed May  6 17:09:05 2026\n  OS/Arch:          linux/arm64\n  Experimental:     false\n containerd:\n  Version:          v2.2.3\n  GitCommit:        77c84241c7cbdd9b4eca2591793e3d4f4317c590\n runc:\n  Version:          1.3.5\n  GitCommit:        v1.3.5-0-g488fc13e\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-06.log",
+      "sha256": "172008eb4b1a1f68dfd5712df453412ef72c1d8731b3c14992aa0b1f4897e006",
+      "bytes": 30,
+      "content": "Docker Compose version v5.1.3\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "config",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-07.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "content": ""
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "python:3.12.12-slim"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-08.log",
+      "sha256": "83e1ae06aa4ea7c51afc08cf214b9f4d18cb4c59e2416752a47eb4972aff024b",
+      "bytes": 2317,
+      "content": "[\n    {\n        \"Id\": \"sha256:2e632a587c426fd1044cd2f5caac653d6586a9ead8022d37da43e53dc767b3f8\",\n        \"RepoTags\": [\n            \"python:3.12.12-slim\"\n        ],\n        \"RepoDigests\": [\n            \"python@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c\"\n        ],\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-02-24T19:56:01.452936932Z\",\n        \"Config\": {\n            \"Env\": [\n                \"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305\",\n                \"PYTHON_VERSION=3.12.12\",\n                \"PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4\"\n            ],\n            \"Cmd\": [\n                \"python3\"\n            ]\n        },\n        \"Architecture\": \"arm64\",\n        \"Variant\": \"v8\",\n        \"Os\": \"linux\",\n        \"Size\": 144383574,\n        \"GraphDriver\": {\n            \"Data\": {\n                \"LowerDir\": \"/var/lib/docker/overlay2/b2d2f15121115042d1247ad8672e63e92eaebb9a04c3515c0b00c4a6c8e64665/diff:/var/lib/docker/overlay2/628f4ca5cc51cee415fc2719a29cab7876cb3a95a59862c1893e7fdaf432b3cd/diff:/var/lib/docker/overlay2/bb2bce74c58dedf85a9daec3ec52aebf422f89da383e4a9c2395001a109f8dd2/diff\",\n                \"MergedDir\": \"/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/merged\",\n                \"UpperDir\": \"/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/diff\",\n                \"WorkDir\": \"/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/work\"\n            },\n            \"Name\": \"overlay2\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:92c4615992c3683ccd14763ed9c3820e97913e6bd7c6a1842df46225103a52ac\",\n                \"sha256:d8aa2ee9edb4249ae9098bb8463e03235a5eda74e9b8114b258d607be11ebb33\",\n                \"sha256:3e054e22efbae2875febb385cb918a3da447ef2d87797e5344639a8cb8007b75\",\n                \"sha256:d7fe50e9b72a98f69c3ed6be088cfa259e0ab7944da2afae13d3491d9ad4510a\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"0001-01-01T00:00:00Z\"\n        }\n    }\n]\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "build",
+        "--pull=false",
+        "--platform",
+        "linux/arm64",
+        "--file",
+        "Dockerfile.cpu",
+        "--tag",
+        "tinyfault:phase1b-cpu",
+        "--build-arg",
+        "PYTHON_BASE=python:3.12.12-slim",
+        "--build-arg",
+        "TINYFAULT_GIT_SHA=81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+        "--build-arg",
+        "TINYFAULT_GIT_DIRTY=true",
+        "."
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-09.log",
+      "sha256": "1ff55468207eb81cf949809f5d2cff46f09083359a18ea6d715f67ebf22ca308",
+      "bytes": 12880,
+      "content": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile.cpu\n#1 transferring dockerfile: 1.74kB done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python:3.12.12-slim\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 301B done\n#3 DONE 0.0s\n\n#4 [1/7] FROM docker.io/library/python:3.12.12-slim\n#4 DONE 0.0s\n\n#5 [2/7] WORKDIR /app\n#5 CACHED\n\n#6 [internal] load build context\n#6 transferring context: 17.98kB done\n#6 DONE 0.0s\n\n#7 [3/7] RUN test \"$(uname -m)\" = aarch64\n#7 DONE 0.1s\n\n#8 [4/7] COPY requirements/ /app/requirements/\n#8 DONE 0.0s\n\n#9 [5/7] RUN python -m pip install --no-cache-dir pip==25.3 setuptools==80.9.0 wheel==0.45.1     && python -m pip install --no-cache-dir --only-binary=:all:        torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0        --index-url https://download.pytorch.org/whl/cpu -c requirements/constraints.txt     && python -m pip install --no-cache-dir --only-binary=:all: -r requirements/core.txt\n#9 1.840 Collecting pip==25.3\n#9 2.296   Downloading pip-25.3-py3-none-any.whl.metadata (4.7 kB)\n#9 2.686 Collecting setuptools==80.9.0\n#9 2.858   Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)\n#9 3.014 Collecting wheel==0.45.1\n#9 3.136   Downloading wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)\n#9 3.252 Downloading pip-25.3-py3-none-any.whl (1.8 MB)\n#9 5.888    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.8/1.8 MB 737.4 kB/s eta 0:00:00\n#9 5.993 Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)\n#9 7.295    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.2/1.2 MB 862.1 kB/s eta 0:00:00\n#9 7.465 Downloading wheel-0.45.1-py3-none-any.whl (72 kB)\n#9 7.531 Installing collected packages: wheel, setuptools, pip\n#9 8.171   Attempting uninstall: pip\n#9 8.172     Found existing installation: pip 25.0.1\n#9 8.196     Uninstalling pip-25.0.1:\n#9 8.273       Successfully uninstalled pip-25.0.1\n#9 8.947 Successfully installed pip-25.3 setuptools-80.9.0 wheel-0.45.1\n#9 8.947 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n#9 9.656 Looking in indexes: https://download.pytorch.org/whl/cpu\n#9 11.50 Collecting torch==2.10.0\n#9 13.01   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (29 kB)\n#9 13.84 Collecting torchvision==0.25.0\n#9 13.97   Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.25.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (5.4 kB)\n#9 14.32 Collecting torchaudio==2.10.0\n#9 14.55   Downloading https://download-r2.pytorch.org/whl/cpu/torchaudio-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (6.9 kB)\n#9 14.87 Collecting filelock (from torch==2.10.0)\n#9 15.27   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)\n#9 15.47 Collecting typing-extensions>=4.10.0 (from torch==2.10.0)\n#9 15.58   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)\n#9 15.58 Requirement already satisfied: setuptools in /usr/local/lib/python3.12/site-packages (from torch==2.10.0) (80.9.0)\n#9 15.89 Collecting sympy>=1.13.3 (from torch==2.10.0)\n#9 16.01   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)\n#9 16.25 Collecting networkx>=2.5.1 (from torch==2.10.0)\n#9 16.38   Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)\n#9 16.58 Collecting jinja2 (from torch==2.10.0)\n#9 16.73   Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)\n#9 16.94 Collecting fsspec>=0.8.5 (from torch==2.10.0)\n#9 17.07   Downloading fsspec-2026.2.0-py3-none-any.whl.metadata (10 kB)\n#9 18.52 Collecting numpy (from torchvision==0.25.0)\n#9 18.63   Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)\n#9 20.57 Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.25.0)\n#9 20.71   Downloading pillow-12.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (8.8 kB)\n#9 20.90 Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.10.0)\n#9 21.08   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)\n#9 21.31 Collecting MarkupSafe>=2.0 (from jinja2->torch==2.10.0)\n#9 21.50   Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)\n#9 21.68 Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl (146.5 MB)\n#9 116.2    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 146.5/146.5 MB 1.6 MB/s  0:01:34\n#9 116.5 Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.25.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl (2.3 MB)\n#9 117.6    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.3/2.3 MB 2.1 MB/s  0:00:01\n#9 117.9 Downloading https://download-r2.pytorch.org/whl/cpu/torchaudio-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl (393 kB)\n#9 118.2 Downloading fsspec-2026.2.0-py3-none-any.whl (202 kB)\n#9 118.7 Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)\n#9 119.7    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.1/2.1 MB 2.2 MB/s  0:00:00\n#9 119.8 Downloading pillow-12.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.3 MB)\n#9 124.4    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.3/6.3 MB 1.3 MB/s  0:00:04\n#9 124.6 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n#9 135.4    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6.3/6.3 MB 592.3 kB/s  0:00:10\n#9 135.5 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n#9 136.4    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 536.2/536.2 kB 533.6 kB/s  0:00:00\n#9 136.6 Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)\n#9 136.7 Downloading filelock-4.2.4-py3-none-any.whl (162 kB)\n#9 137.2 Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)\n#9 137.5 Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)\n#9 137.6 Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.7 MB)\n#9 174.7    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 15.7/15.7 MB 410.2 kB/s  0:00:37\n#9 175.1 Installing collected packages: mpmath, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision, torchaudio\n#9 194.2 \n#9 194.2 Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.2.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 numpy-2.5.4 pillow-12.0.0 sympy-1.14.0 torch-2.10.0+cpu torchaudio-2.10.0+cpu torchvision-0.25.0+cpu typing-extensions-4.15.0\n#9 194.2 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n#9 196.0 Collecting numpy==2.3.4 (from -r requirements/core.txt (line 3))\n#9 196.4   Downloading numpy-2.3.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)\n#9 196.8 Collecting PyYAML==6.0.3 (from -r requirements/core.txt (line 4))\n#9 196.9   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.4 kB)\n#9 197.2 Collecting pyarrow==22.0.0 (from -r requirements/core.txt (line 5))\n#9 197.3   Downloading pyarrow-22.0.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.2 kB)\n#9 197.5 Collecting filelock==3.21.2 (from -r requirements/core.txt (line 6))\n#9 197.6   Downloading filelock-3.21.2-py3-none-any.whl.metadata (2.0 kB)\n#9 197.7 Downloading numpy-2.3.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (14.3 MB)\n#9 215.4    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 14.3/14.3 MB 802.0 kB/s  0:00:17\n#9 215.5 Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (775 kB)\n#9 216.9    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 775.1/775.1 kB 509.7 kB/s  0:00:01\n#9 217.0 Downloading pyarrow-22.0.0-cp312-cp312-manylinux_2_28_aarch64.whl (45.0 MB)\n#9 312.0    \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 45.0/45.0 MB 378.8 kB/s  0:01:34\n#9 312.1 Downloading filelock-3.21.2-py3-none-any.whl (21 kB)\n#9 312.3 Installing collected packages: PyYAML, pyarrow, numpy, filelock\n#9 313.5   Attempting uninstall: numpy\n#9 313.5     Found existing installation: numpy 2.5.4\n#9 313.5     Uninstalling numpy-2.5.4:\n#9 313.5       Successfully uninstalled numpy-2.5.4\n#9 315.3   Attempting uninstall: filelock\n#9 315.3     Found existing installation: filelock 4.2.4\n#9 315.3     Uninstalling filelock-4.2.4:\n#9 315.3       Successfully uninstalled filelock-4.2.4\n#9 315.3 \n#9 315.3 Successfully installed PyYAML-6.0.3 filelock-3.21.2 numpy-2.3.4 pyarrow-22.0.0\n#9 315.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n#9 DONE 315.8s\n\n#10 [6/7] COPY . /app/\n#10 DONE 0.0s\n\n#11 [7/7] RUN python -m pip install --no-deps --no-build-isolation -e .     && python -m pip check     && python -c \"import platform, torch, pyarrow; assert platform.python_version() == '3.12.12'; assert torch.version.cuda is None; assert pyarrow.__version__ == '22.0.0'\"     && python -m pip freeze --all > /opt/tinyfault-installed-freeze.txt     && dpkg-query -W > /opt/tinyfault-dpkg.txt\n#11 0.766 Obtaining file:///app\n#11 0.767   Checking if build backend supports build_editable: started\n#11 1.229   Checking if build backend supports build_editable: finished with status 'done'\n#11 1.230   Preparing editable metadata (pyproject.toml): started\n#11 1.754   Preparing editable metadata (pyproject.toml): finished with status 'done'\n#11 1.757 Building wheels for collected packages: tinyfault\n#11 1.758   Building editable for tinyfault (pyproject.toml): started\n#11 2.296   Building editable for tinyfault (pyproject.toml): finished with status 'done'\n#11 2.297   Created wheel for tinyfault: filename=tinyfault-0.1.0-0.editable-py3-none-any.whl size=1304 sha256=fc956c6da1069e41db59ba00d64bd83169b990e4bcf4384e9110dfb7a21984f7\n#11 2.297   Stored in directory: /tmp/pip-ephem-wheel-cache-ym5jt4r_/wheels/54/1b/b7/aa63e25c8f14f4f2ae7b04e6097bdecb770e455c5c1ee0a600\n#11 2.301 Successfully built tinyfault\n#11 2.301 Installing collected packages: tinyfault\n#11 2.310 Successfully installed tinyfault-0.1.0\n#11 2.311 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n#11 2.931 No broken requirements found.\n#11 DONE 5.3s\n\n#12 exporting to image\n#12 exporting layers\n#12 exporting layers 3.0s done\n#12 writing image sha256:b8e7107a013b66f04d64bac84decbdbd991b46e9852220ff8f367afca80fce8f\n#12 writing image sha256:b8e7107a013b66f04d64bac84decbdbd991b46e9852220ff8f367afca80fce8f done\n#12 naming to docker.io/library/tinyfault:phase1b-cpu done\n#12 DONE 3.0s\n\nView build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lo2j8u95if3aulmys7azsm2qc\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "tinyfault:phase1b-cpu"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-10.log",
+      "sha256": "651bc704922ba26a9166adfbf652a21a7cacfb47dff281a406a6b162a7e14efd",
+      "bytes": 3781,
+      "content": "[\n    {\n        \"Id\": \"sha256:b8e7107a013b66f04d64bac84decbdbd991b46e9852220ff8f367afca80fce8f\",\n        \"RepoTags\": [\n            \"tinyfault:phase1b-cpu\"\n        ],\n        \"RepoDigests\": [],\n        \"Comment\": \"buildkit.dockerfile.v0\",\n        \"Created\": \"2026-12-04T13:18:15.321570504Z\",\n        \"Config\": {\n            \"Env\": [\n                \"PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\",\n                \"LANG=C.UTF-8\",\n                \"GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305\",\n                \"PYTHON_VERSION=3.12.12\",\n                \"PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4\",\n                \"TINYFAULT_GIT_SHA=81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393\",\n                \"TINYFAULT_GIT_DIRTY=true\",\n                \"PYTHONDONTWRITEBYTECODE=1\",\n                \"PYTHONUNBUFFERED=1\",\n                \"PYTHONHASHSEED=0\",\n                \"CUBLAS_WORKSPACE_CONFIG=:4096:8\",\n                \"OMP_NUM_THREADS=1\",\n                \"MKL_NUM_THREADS=1\",\n                \"PIP_DISABLE_PIP_VERSION_CHECK=1\"\n            ],\n            \"Cmd\": [\n                \"python\",\n                \"scripts/preflight.py\",\n                \"--device\",\n                \"cpu\"\n            ],\n            \"WorkingDir\": \"/app\",\n            \"Labels\": {\n                \"org.opencontainers.image.revision\": \"81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393\",\n                \"org.opencontainers.image.source-dirty\": \"true\"\n            },\n            \"ArgsEscaped\": true\n        },\n        \"Architecture\": \"arm64\",\n        \"Os\": \"linux\",\n        \"Size\": 1110704351,\n        \"GraphDriver\": {\n            \"Data\": {\n                \"LowerDir\": \"/var/lib/docker/overlay2/acifmdxe3jk2669bgvpnbt6f7/diff:/var/lib/docker/overlay2/tld83t6c8gc8wqac2qqdbvhrb/diff:/var/lib/docker/overlay2/6jc14vfme94x12hieaboml4mh/diff:/var/lib/docker/overlay2/ak6hh06o5i5qykg4kxojbadmz/diff:/var/lib/docker/overlay2/zwa2s9q34wnyg88v9z51g4es0/diff:/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/diff:/var/lib/docker/overlay2/b2d2f15121115042d1247ad8672e63e92eaebb9a04c3515c0b00c4a6c8e64665/diff:/var/lib/docker/overlay2/628f4ca5cc51cee415fc2719a29cab7876cb3a95a59862c1893e7fdaf432b3cd/diff:/var/lib/docker/overlay2/bb2bce74c58dedf85a9daec3ec52aebf422f89da383e4a9c2395001a109f8dd2/diff\",\n                \"MergedDir\": \"/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/merged\",\n                \"UpperDir\": \"/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/diff\",\n                \"WorkDir\": \"/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/work\"\n            },\n            \"Name\": \"overlay2\"\n        },\n        \"RootFS\": {\n            \"Type\": \"layers\",\n            \"Layers\": [\n                \"sha256:92c4615992c3683ccd14763ed9c3820e97913e6bd7c6a1842df46225103a52ac\",\n                \"sha256:d8aa2ee9edb4249ae9098bb8463e03235a5eda74e9b8114b258d607be11ebb33\",\n                \"sha256:3e054e22efbae2875febb385cb918a3da447ef2d87797e5344639a8cb8007b75\",\n                \"sha256:d7fe50e9b72a98f69c3ed6be088cfa259e0ab7944da2afae13d3491d9ad4510a\",\n                \"sha256:0c39e96b3c214df9186a49e0467f7c1851cce58c88ca75d7b683e770ad330ce3\",\n                \"sha256:f3080dbe6bfbb46c318f2efbca009a0ef36d5ea94749ea4cd74359cfc1cba12d\",\n                \"sha256:c4a86b32223c7556b6a47b9ee0e785d634b7a8ba717e70169d4309be44c958ba\",\n                \"sha256:0a76a31848f5276c2a81fe3abb49f9ad67be86b7b0624bd7aaac60419b15a5b2\",\n                \"sha256:8bda8d6013ace66164824bf7a5a0fe24c0d09880aabfd8ed173c1395f1b43e2a\",\n                \"sha256:a3c0c4f635c299b5b3066053b5080ade90a8723ea58bdd59b77d5c134f41c1d3\"\n            ]\n        },\n        \"Metadata\": {\n            \"LastTagTime\": \"2026-12-04T13:18:18.330415422Z\"\n        }\n    }\n]\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-11.log",
+      "sha256": "937acf8731203f8b6c1e66e32f7620c02383438e62688a1fb3992b15a28146ad",
+      "bytes": 206,
+      "content": " Network tinyfault_default Creating \n Network tinyfault_default Created \n Container tinyfault-cpu-run-77d8bf47cb14 Creating \n Container tinyfault-cpu-run-77d8bf47cb14 Created \nNo broken requirements found.\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-12.log",
+      "sha256": "5f11d0526f05431dcf965b920196744bcaa1e59e3bf1f1dc0294719560417bf1",
+      "bytes": 628,
+      "content": " Container tinyfault-cpu-run-bc1214085335 Creating \n Container tinyfault-cpu-run-bc1214085335 Created \nERROR: Error [Errno 2] No such file or directory: 'git' while executing command git config --get-regexp 'remote\\..*\\.url'\nWARNING: cannot determine version of editable source in /app (git command not found in path)\nfilelock==3.21.2\nfsspec==2026.2.0\nJinja2==3.1.6\nMarkupSafe==3.0.3\nmpmath==1.3.0\nnetworkx==3.6.1\nnumpy==2.3.4\npillow==12.0.0\npip==25.3\npyarrow==22.0.0\nPyYAML==6.0.3\nsetuptools==80.9.0\nsympy==1.14.0\n-e /app\ntorch==2.10.0+cpu\ntorchaudio==2.10.0+cpu\ntorchvision==0.25.0+cpu\ntyping_extensions==4.15.0\nwheel==0.45.1\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "scripts/capture_environment.py",
+        "--output",
+        "/output/environment.json"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-13.log",
+      "sha256": "11933f4c8e82f34a238d64c9f0334e1525ef9a45e7ad2c9ea9cb54cca32bf374",
+      "bytes": 128,
+      "content": " Container tinyfault-cpu-run-6dd8990652f1 Creating \n Container tinyfault-cpu-run-6dd8990652f1 Created \n/output/environment.json\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-14.log",
+      "sha256": "b7e89e68f76cec3ea5831ff2ec3115d95d61684574def992fbc9c776c3dec1a2",
+      "bytes": 6927,
+      "content": " Container tinyfault-cpu-run-35f33fb8a522 Creating \n Container tinyfault-cpu-run-35f33fb8a522 Created \ntest_actual_sigterm_saves_a_safe_paused_checkpoint (test_checkpoint.CheckpointTests.test_actual_sigterm_saves_a_safe_paused_checkpoint) ... ok\ntest_best_checkpoint_not_accepted_as_resume_state (test_checkpoint.CheckpointTests.test_best_checkpoint_not_accepted_as_resume_state) ... ok\ntest_checkpoint_contains_config_git_hash_rng_and_position (test_checkpoint.CheckpointTests.test_checkpoint_contains_config_git_hash_rng_and_position) ... ok\ntest_completed_resume_does_not_evaluate_test_again (test_checkpoint.CheckpointTests.test_completed_resume_does_not_evaluate_test_again) ... ok\ntest_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler (test_checkpoint.CheckpointTests.test_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler) ... ok\ntest_invalid_checkpoint_schema_rejected (test_checkpoint.CheckpointTests.test_invalid_checkpoint_schema_rejected) ... ok\ntest_periodic_checkpoint_triggered_in_engine_with_injected_clock (test_checkpoint.CheckpointTests.test_periodic_checkpoint_triggered_in_engine_with_injected_clock) ... ok\ntest_real_recipe_cannot_use_artificial_step_limit (test_checkpoint.CheckpointTests.test_real_recipe_cannot_use_artificial_step_limit) ... ok\ntest_resume_rejects_seed_change (test_checkpoint.CheckpointTests.test_resume_rejects_seed_change) ... ok\ntest_ten_minute_timer_without_sleep (test_checkpoint.CheckpointTests.test_ten_minute_timer_without_sleep) ... ok\ntest_all_five_configs_match_locked_shapes_counts_recipes (test_config.ConfigTests.test_all_five_configs_match_locked_shapes_counts_recipes) ... ok\ntest_build_metadata_does_not_change_source_fingerprint (test_config.ConfigTests.test_build_metadata_does_not_change_source_fingerprint) ... ok\ntest_cli_dry_run_all_seeds_and_reduced_protocol (test_config.ConfigTests.test_cli_dry_run_all_seeds_and_reduced_protocol) ... ok\ntest_contract_rejects_silent_architecture_change (test_config.ConfigTests.test_contract_rejects_silent_architecture_change) ... ok\ntest_contract_rejects_silent_frontend_change (test_config.ConfigTests.test_contract_rejects_silent_frontend_change) ... ok\ntest_contract_rejects_silent_training_recipe_change (test_config.ConfigTests.test_contract_rejects_silent_training_recipe_change) ... ok\ntest_duplicate_keys_rejected (test_config.ConfigTests.test_duplicate_keys_rejected) ... ok\ntest_exact_resume_rejects_prefetch_workers (test_config.ConfigTests.test_exact_resume_rejects_prefetch_workers) ... ok\ntest_five_and_three_seed_protocols (test_config.ConfigTests.test_five_and_three_seed_protocols) ... ok\ntest_fp32_policy_cannot_be_relaxed (test_config.ConfigTests.test_fp32_policy_cannot_be_relaxed) ... ok\ntest_inheritance_cycle_rejected (test_config.ConfigTests.test_inheritance_cycle_rejected) ... ok\ntest_mitbih_leakage_record_is_excluded_and_test_preserved (test_config.ConfigTests.test_mitbih_leakage_record_is_excluded_and_test_preserved) ... ok\ntest_production_cli_fails_at_deferred_loader_without_creating_results (test_config.ConfigTests.test_production_cli_fails_at_deferred_loader_without_creating_results) ... ok\ntest_source_documents_unchanged (test_config.ConfigTests.test_source_documents_unchanged) ... ok\ntest_fp32_disables_tf32_and_outer_autocast (test_reproducibility.ReproducibilityTests.test_fp32_disables_tf32_and_outer_autocast) ... ok\ntest_m2_lr_milestones_match_one_based_epochs (test_reproducibility.ReproducibilityTests.test_m2_lr_milestones_match_one_based_epochs) ... ok\ntest_m5_class_weights_from_training_counts_only (test_reproducibility.ReproducibilityTests.test_m5_class_weights_from_training_counts_only) ... ok\ntest_rejects_half_and_double_models (test_reproducibility.ReproducibilityTests.test_rejects_half_and_double_models) ... ok\ntest_rejects_non_fp32_inputs (test_reproducibility.ReproducibilityTests.test_rejects_non_fp32_inputs) ... ok\ntest_rejects_unavailable_cuda (test_reproducibility.ReproducibilityTests.test_rejects_unavailable_cuda) ... ok\ntest_rng_capture_restore (test_reproducibility.ReproducibilityTests.test_rng_capture_restore) ... ok\ntest_sampler_rejects_changed_dataset_and_unfinished_epoch (test_reproducibility.ReproducibilityTests.test_sampler_rejects_changed_dataset_and_unfinished_epoch) ... ok\ntest_sgd_decay_excludes_bn_and_bias (test_reproducibility.ReproducibilityTests.test_sgd_decay_excludes_bn_and_bias) ... ok\ntest_singleton_merge_and_exact_batch_resume (test_reproducibility.ReproducibilityTests.test_singleton_merge_and_exact_batch_resume) ... ok\ntest_split_computation_does_not_consume_training_rng (test_reproducibility.ReproducibilityTests.test_split_computation_does_not_consume_training_rng) ... ok\ntest_split_order_independent_of_training_seed_and_input_order (test_reproducibility.ReproducibilityTests.test_split_order_independent_of_training_seed_and_input_order) ... ok\ntest_training_seeds_repeat_all_rng_streams (test_reproducibility.ReproducibilityTests.test_training_seeds_repeat_all_rng_streams) ... ok\ntest_actual_five_seed_parquet_aggregation (test_tracking.ParquetIntegrationTests.test_actual_five_seed_parquet_aggregation) ... ok\ntest_actual_parquet_backed_session_pause_and_resume (test_tracking.ParquetIntegrationTests.test_actual_parquet_backed_session_pause_and_resume) ... ok\ntest_actual_parquet_round_trip_and_idempotent_upsert (test_tracking.ParquetIntegrationTests.test_actual_parquet_round_trip_and_idempotent_upsert) ... ok\ntest_atomic_write_failure_keeps_previous_file (test_tracking.TrackingTests.test_atomic_write_failure_keeps_previous_file) ... ok\ntest_changed_preprocess_hash_cannot_be_pooled (test_tracking.TrackingTests.test_changed_preprocess_hash_cannot_be_pooled) ... ok\ntest_completed_run_requires_both_metrics (test_tracking.TrackingTests.test_completed_run_requires_both_metrics) ... ok\ntest_interrupted_test_is_not_silently_repeated (test_tracking.TrackingTests.test_interrupted_test_is_not_silently_repeated) ... ok\ntest_json_event_log_contains_actual_event (test_tracking.TrackingTests.test_json_event_log_contains_actual_event) ... ok\ntest_missing_and_duplicate_seeds_rejected (test_tracking.TrackingTests.test_missing_and_duplicate_seeds_rejected) ... ok\ntest_nonfinite_and_out_of_range_metrics_rejected (test_tracking.TrackingTests.test_nonfinite_and_out_of_range_metrics_rejected) ... ok\ntest_sample_variance_and_std_ddof_one (test_tracking.TrackingTests.test_sample_variance_and_std_ddof_one) ... ok\ntest_synthetic_and_failed_runs_never_aggregate (test_tracking.TrackingTests.test_synthetic_and_failed_runs_never_aggregate) ... ok\ntest_test_metric_is_evaluated_once (test_tracking.TrackingTests.test_test_metric_is_evaluated_once) ... ok\ntest_three_seed_protocol_and_no_mixing (test_tracking.TrackingTests.test_three_seed_protocol_and_no_mixing) ... ok\n\n----------------------------------------------------------------------\nRan 51 tests in 6.551s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "scripts/verify_phase1.py",
+        "--device",
+        "cpu"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-15.log",
+      "sha256": "989b086ebf9105dc9f75254f666e22971c22f751382db1243786fe62acbcf9b0",
+      "bytes": 7660,
+      "content": " Container tinyfault-cpu-run-3e4adc142263 Creating \n Container tinyfault-cpu-run-3e4adc142263 Created \n{\n  \"passed\": true,\n  \"operation\": \"FP32 matmul and backward\",\n  \"device\": \"cpu\",\n  \"gpu_verified\": false,\n  \"environment\": {\n    \"python\": \"3.12.12\",\n    \"platform\": \"Linux-6.12.76-linuxkit-aarch64-with-glibc2.41\",\n    \"machine\": \"aarch64\",\n    \"packages\": {\n      \"torch\": \"2.10.0+cpu\",\n      \"numpy\": \"2.3.4\",\n      \"PyYAML\": \"6.0.3\",\n      \"pyarrow\": \"22.0.0\",\n      \"filelock\": \"3.21.2\",\n      \"torchvision\": \"0.25.0+cpu\",\n      \"torchaudio\": \"2.10.0+cpu\"\n    },\n    \"cuda_build\": null,\n    \"cuda_available\": false,\n    \"cuda_devices\": [],\n    \"gpu_model\": null,\n    \"cudnn_version\": null,\n    \"executable\": \"/usr/local/bin/python\",\n    \"environment_id\": \"ed133186da3ed87f396cccb3fccc18816121443110b03d2361ec293ee0479f18\"\n  }\n}\ntest_actual_sigterm_saves_a_safe_paused_checkpoint (test_checkpoint.CheckpointTests.test_actual_sigterm_saves_a_safe_paused_checkpoint) ... ok\ntest_best_checkpoint_not_accepted_as_resume_state (test_checkpoint.CheckpointTests.test_best_checkpoint_not_accepted_as_resume_state) ... ok\ntest_checkpoint_contains_config_git_hash_rng_and_position (test_checkpoint.CheckpointTests.test_checkpoint_contains_config_git_hash_rng_and_position) ... ok\ntest_completed_resume_does_not_evaluate_test_again (test_checkpoint.CheckpointTests.test_completed_resume_does_not_evaluate_test_again) ... ok\ntest_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler (test_checkpoint.CheckpointTests.test_interrupted_mid_epoch_matches_uninterrupted_weights_optimizer_scheduler) ... ok\ntest_invalid_checkpoint_schema_rejected (test_checkpoint.CheckpointTests.test_invalid_checkpoint_schema_rejected) ... ok\ntest_periodic_checkpoint_triggered_in_engine_with_injected_clock (test_checkpoint.CheckpointTests.test_periodic_checkpoint_triggered_in_engine_with_injected_clock) ... ok\ntest_real_recipe_cannot_use_artificial_step_limit (test_checkpoint.CheckpointTests.test_real_recipe_cannot_use_artificial_step_limit) ... ok\ntest_resume_rejects_seed_change (test_checkpoint.CheckpointTests.test_resume_rejects_seed_change) ... ok\ntest_ten_minute_timer_without_sleep (test_checkpoint.CheckpointTests.test_ten_minute_timer_without_sleep) ... ok\ntest_all_five_configs_match_locked_shapes_counts_recipes (test_config.ConfigTests.test_all_five_configs_match_locked_shapes_counts_recipes) ... ok\ntest_build_metadata_does_not_change_source_fingerprint (test_config.ConfigTests.test_build_metadata_does_not_change_source_fingerprint) ... ok\ntest_cli_dry_run_all_seeds_and_reduced_protocol (test_config.ConfigTests.test_cli_dry_run_all_seeds_and_reduced_protocol) ... ok\ntest_contract_rejects_silent_architecture_change (test_config.ConfigTests.test_contract_rejects_silent_architecture_change) ... ok\ntest_contract_rejects_silent_frontend_change (test_config.ConfigTests.test_contract_rejects_silent_frontend_change) ... ok\ntest_contract_rejects_silent_training_recipe_change (test_config.ConfigTests.test_contract_rejects_silent_training_recipe_change) ... ok\ntest_duplicate_keys_rejected (test_config.ConfigTests.test_duplicate_keys_rejected) ... ok\ntest_exact_resume_rejects_prefetch_workers (test_config.ConfigTests.test_exact_resume_rejects_prefetch_workers) ... ok\ntest_five_and_three_seed_protocols (test_config.ConfigTests.test_five_and_three_seed_protocols) ... ok\ntest_fp32_policy_cannot_be_relaxed (test_config.ConfigTests.test_fp32_policy_cannot_be_relaxed) ... ok\ntest_inheritance_cycle_rejected (test_config.ConfigTests.test_inheritance_cycle_rejected) ... ok\ntest_mitbih_leakage_record_is_excluded_and_test_preserved (test_config.ConfigTests.test_mitbih_leakage_record_is_excluded_and_test_preserved) ... ok\ntest_production_cli_fails_at_deferred_loader_without_creating_results (test_config.ConfigTests.test_production_cli_fails_at_deferred_loader_without_creating_results) ... ok\ntest_source_documents_unchanged (test_config.ConfigTests.test_source_documents_unchanged) ... ok\ntest_fp32_disables_tf32_and_outer_autocast (test_reproducibility.ReproducibilityTests.test_fp32_disables_tf32_and_outer_autocast) ... ok\ntest_m2_lr_milestones_match_one_based_epochs (test_reproducibility.ReproducibilityTests.test_m2_lr_milestones_match_one_based_epochs) ... ok\ntest_m5_class_weights_from_training_counts_only (test_reproducibility.ReproducibilityTests.test_m5_class_weights_from_training_counts_only) ... ok\ntest_rejects_half_and_double_models (test_reproducibility.ReproducibilityTests.test_rejects_half_and_double_models) ... ok\ntest_rejects_non_fp32_inputs (test_reproducibility.ReproducibilityTests.test_rejects_non_fp32_inputs) ... ok\ntest_rejects_unavailable_cuda (test_reproducibility.ReproducibilityTests.test_rejects_unavailable_cuda) ... ok\ntest_rng_capture_restore (test_reproducibility.ReproducibilityTests.test_rng_capture_restore) ... ok\ntest_sampler_rejects_changed_dataset_and_unfinished_epoch (test_reproducibility.ReproducibilityTests.test_sampler_rejects_changed_dataset_and_unfinished_epoch) ... ok\ntest_sgd_decay_excludes_bn_and_bias (test_reproducibility.ReproducibilityTests.test_sgd_decay_excludes_bn_and_bias) ... ok\ntest_singleton_merge_and_exact_batch_resume (test_reproducibility.ReproducibilityTests.test_singleton_merge_and_exact_batch_resume) ... ok\ntest_split_computation_does_not_consume_training_rng (test_reproducibility.ReproducibilityTests.test_split_computation_does_not_consume_training_rng) ... ok\ntest_split_order_independent_of_training_seed_and_input_order (test_reproducibility.ReproducibilityTests.test_split_order_independent_of_training_seed_and_input_order) ... ok\ntest_training_seeds_repeat_all_rng_streams (test_reproducibility.ReproducibilityTests.test_training_seeds_repeat_all_rng_streams) ... ok\ntest_actual_five_seed_parquet_aggregation (test_tracking.ParquetIntegrationTests.test_actual_five_seed_parquet_aggregation) ... ok\ntest_actual_parquet_backed_session_pause_and_resume (test_tracking.ParquetIntegrationTests.test_actual_parquet_backed_session_pause_and_resume) ... ok\ntest_actual_parquet_round_trip_and_idempotent_upsert (test_tracking.ParquetIntegrationTests.test_actual_parquet_round_trip_and_idempotent_upsert) ... ok\ntest_atomic_write_failure_keeps_previous_file (test_tracking.TrackingTests.test_atomic_write_failure_keeps_previous_file) ... ok\ntest_changed_preprocess_hash_cannot_be_pooled (test_tracking.TrackingTests.test_changed_preprocess_hash_cannot_be_pooled) ... ok\ntest_completed_run_requires_both_metrics (test_tracking.TrackingTests.test_completed_run_requires_both_metrics) ... ok\ntest_interrupted_test_is_not_silently_repeated (test_tracking.TrackingTests.test_interrupted_test_is_not_silently_repeated) ... ok\ntest_json_event_log_contains_actual_event (test_tracking.TrackingTests.test_json_event_log_contains_actual_event) ... ok\ntest_missing_and_duplicate_seeds_rejected (test_tracking.TrackingTests.test_missing_and_duplicate_seeds_rejected) ... ok\ntest_nonfinite_and_out_of_range_metrics_rejected (test_tracking.TrackingTests.test_nonfinite_and_out_of_range_metrics_rejected) ... ok\ntest_sample_variance_and_std_ddof_one (test_tracking.TrackingTests.test_sample_variance_and_std_ddof_one) ... ok\ntest_synthetic_and_failed_runs_never_aggregate (test_tracking.TrackingTests.test_synthetic_and_failed_runs_never_aggregate) ... ok\ntest_test_metric_is_evaluated_once (test_tracking.TrackingTests.test_test_metric_is_evaluated_once) ... ok\ntest_three_seed_protocol_and_no_mixing (test_tracking.TrackingTests.test_three_seed_protocol_and_no_mixing) ... ok\n\n----------------------------------------------------------------------\nRan 51 tests in 6.411s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "train.py",
+        "--config",
+        "configs/m1_resnet8.yaml",
+        "--seed",
+        "0",
+        "--device",
+        "cpu",
+        "--smoke-test",
+        "--output-root",
+        "/output/baseline"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-16.log",
+      "sha256": "47f7327e7e4570dfaf3c0117f94308de8e996470f8d9e9e313c869fe7e79a3bc",
+      "bytes": 263,
+      "content": " Container tinyfault-cpu-run-4b6bbdc88b2c Creating \n Container tinyfault-cpu-run-4b6bbdc88b2c Created \n{\n  \"run_id\": \"M1-s0-87a8c0bd20c4\",\n  \"status\": \"complete\",\n  \"is_synthetic\": true,\n  \"checkpoint\": \"/output/baseline/checkpoints/M1-s0-87a8c0bd20c4/last.pt\"\n}\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "train.py",
+        "--config",
+        "configs/m1_resnet8.yaml",
+        "--seed",
+        "0",
+        "--device",
+        "cpu",
+        "--smoke-test",
+        "--output-root",
+        "/output/resumed",
+        "--stop-after-steps",
+        "1"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-17.log",
+      "sha256": "4224cb95eed300aa8238308ce4c8b51a165b95c1696f83773246fcf3da22e3d3",
+      "bytes": 260,
+      "content": " Container tinyfault-cpu-run-1ba1e5439605 Creating \n Container tinyfault-cpu-run-1ba1e5439605 Created \n{\n  \"run_id\": \"M1-s0-22bc503c9ae1\",\n  \"status\": \"paused\",\n  \"is_synthetic\": true,\n  \"checkpoint\": \"/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt\"\n}\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "scripts/docker_resume_check.py",
+        "paused"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-18.log",
+      "sha256": "613553833afada0927ba8efa2655e82ea9f631d4a314a8a8bb0fc40fdcf9d827",
+      "bytes": 322,
+      "content": " Container tinyfault-cpu-run-aacb739d4f9c Creating \n Container tinyfault-cpu-run-aacb739d4f9c Created \n{\n  \"stage\": \"paused\",\n  \"passed\": true,\n  \"checkpoint\": \"/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt\",\n  \"git_sha\": \"81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393\",\n  \"status\": \"paused\",\n  \"is_synthetic\": true\n}\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "train.py",
+        "--config",
+        "configs/m1_resnet8.yaml",
+        "--seed",
+        "0",
+        "--device",
+        "cpu",
+        "--smoke-test",
+        "--output-root",
+        "/output/resumed",
+        "--resume",
+        "/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-19.log",
+      "sha256": "6e0ff3d43d41a12a00daee726b56c58714c90e905b2052d0c718a6b716c06296",
+      "bytes": 262,
+      "content": " Container tinyfault-cpu-run-9c39712204b0 Creating \n Container tinyfault-cpu-run-9c39712204b0 Created \n{\n  \"run_id\": \"M1-s0-22bc503c9ae1\",\n  \"status\": \"complete\",\n  \"is_synthetic\": true,\n  \"checkpoint\": \"/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt\"\n}\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "scripts/docker_resume_check.py",
+        "complete"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-20.log",
+      "sha256": "3736b904b6305af064b2878c00ac66e9bb47dd971bd4587fb4a666f818fd9688",
+      "bytes": 326,
+      "content": " Container tinyfault-cpu-run-dd52ff80b7c0 Creating \n Container tinyfault-cpu-run-dd52ff80b7c0 Created \n{\n  \"stage\": \"complete\",\n  \"passed\": true,\n  \"checkpoint\": \"/output/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt\",\n  \"git_sha\": \"81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393\",\n  \"status\": \"complete\",\n  \"is_synthetic\": true\n}\n"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "gpu",
+        "run",
+        "--rm",
+        "--no-deps",
+        "cpu",
+        "python",
+        "-X",
+        "pycache_prefix=/tmp/tinyfault-pycache",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "scripts",
+        "tests",
+        "train.py"
+      ],
+      "exit_code": 0,
+      "log": "results/docker-phase1b/cpu-21.log",
+      "sha256": "8af34254cb03613019dabfad487ea0d8451241dd1ec7df6861c8f5f2cd24dfe8",
+      "bytes": 103,
+      "content": " Container tinyfault-cpu-run-3a6870e99054 Creating \n Container tinyfault-cpu-run-3a6870e99054 Created \n"
+    }
+  ],
+  "environment": {
+    "cuda_available": false,
+    "cuda_build": null,
+    "cuda_devices": [],
+    "cudnn_version": null,
+    "environment_id": "ed133186da3ed87f396cccb3fccc18816121443110b03d2361ec293ee0479f18",
+    "executable": "/usr/local/bin/python",
+    "gpu_model": null,
+    "machine": "aarch64",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "filelock": "3.21.2",
+      "numpy": "2.3.4",
+      "pyarrow": "22.0.0",
+      "torch": "2.10.0+cpu",
+      "torchaudio": "2.10.0+cpu",
+      "torchvision": "0.25.0+cpu"
+    },
+    "pip_freeze": [
+      "filelock==3.21.2",
+      "fsspec==2026.2.0",
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.3",
+      "mpmath==1.3.0",
+      "networkx==3.6.1",
+      "numpy==2.3.4",
+      "pillow==12.0.0",
+      "pip==25.3",
+      "pyarrow==22.0.0",
+      "PyYAML==6.0.3",
+      "setuptools==80.9.0",
+      "sympy==1.14.0",
+      "-e /app",
+      "torch==2.10.0+cpu",
+      "torchaudio==2.10.0+cpu",
+      "torchvision==0.25.0+cpu",
+      "typing_extensions==4.15.0",
+      "wheel==0.45.1"
+    ],
+    "pip_freeze_error": null,
+    "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.41",
+    "python": "3.12.12"
+  },
+  "dependency_pins": {
+    "numpy": {
+      "required": "2.3.4",
+      "installed": "2.3.4",
+      "status": "PASS"
+    },
+    "PyYAML": {
+      "required": "6.0.3",
+      "installed": "6.0.3",
+      "status": "PASS"
+    },
+    "pyarrow": {
+      "required": "22.0.0",
+      "installed": "22.0.0",
+      "status": "PASS"
+    },
+    "filelock": {
+      "required": "3.21.2",
+      "installed": "3.21.2",
+      "status": "PASS"
+    },
+    "typing_extensions": {
+      "required": "4.15.0",
+      "installed": "4.15.0",
+      "status": "PASS"
+    },
+    "fsspec": {
+      "required": "2026.2.0",
+      "installed": "2026.2.0",
+      "status": "PASS"
+    },
+    "Jinja2": {
+      "required": "3.1.6",
+      "installed": "3.1.6",
+      "status": "PASS"
+    },
+    "networkx": {
+      "required": "3.6.1",
+      "installed": "3.6.1",
+      "status": "PASS"
+    },
+    "sympy": {
+      "required": "1.14.0",
+      "installed": "1.14.0",
+      "status": "PASS"
+    },
+    "mpmath": {
+      "required": "1.3.0",
+      "installed": "1.3.0",
+      "status": "PASS"
+    },
+    "MarkupSafe": {
+      "required": "3.0.3",
+      "installed": "3.0.3",
+      "status": "PASS"
+    },
+    "pillow": {
+      "required": "12.0.0",
+      "installed": "12.0.0",
+      "status": "PASS"
+    },
+    "setuptools": {
+      "required": "80.9.0",
+      "installed": "80.9.0",
+      "status": "PASS"
+    },
+    "wheel": {
+      "required": "0.45.1",
+      "installed": "0.45.1",
+      "status": "PASS"
+    },
+    "torch": {
+      "required": "2.10.0",
+      "installed": "2.10.0+cpu",
+      "status": "PASS"
+    },
+    "torchvision": {
+      "required": "0.25.0",
+      "installed": "0.25.0+cpu",
+      "status": "PASS"
+    },
+    "torchaudio": {
+      "required": "2.10.0",
+      "installed": "2.10.0+cpu",
+      "status": "PASS"
+    }
+  },
+  "base_image": {
+    "Id": "sha256:2e632a587c426fd1044cd2f5caac653d6586a9ead8022d37da43e53dc767b3f8",
+    "RepoTags": [
+      "python:3.12.12-slim"
+    ],
+    "RepoDigests": [
+      "python@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c"
+    ],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-02-24T19:56:01.452936932Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+        "PYTHON_VERSION=3.12.12",
+        "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+      ],
+      "Cmd": [
+        "python3"
+      ]
+    },
+    "Architecture": "arm64",
+    "Variant": "v8",
+    "Os": "linux",
+    "Size": 144383574,
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/b2d2f15121115042d1247ad8672e63e92eaebb9a04c3515c0b00c4a6c8e64665/diff:/var/lib/docker/overlay2/628f4ca5cc51cee415fc2719a29cab7876cb3a95a59862c1893e7fdaf432b3cd/diff:/var/lib/docker/overlay2/bb2bce74c58dedf85a9daec3ec52aebf422f89da383e4a9c2395001a109f8dd2/diff",
+        "MergedDir": "/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/merged",
+        "UpperDir": "/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/diff",
+        "WorkDir": "/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/work"
+      },
+      "Name": "overlay2"
+    },
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:92c4615992c3683ccd14763ed9c3820e97913e6bd7c6a1842df46225103a52ac",
+        "sha256:d8aa2ee9edb4249ae9098bb8463e03235a5eda74e9b8114b258d607be11ebb33",
+        "sha256:3e054e22efbae2875febb385cb918a3da447ef2d87797e5344639a8cb8007b75",
+        "sha256:d7fe50e9b72a98f69c3ed6be088cfa259e0ab7944da2afae13d3491d9ad4510a"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "0001-01-01T00:00:00Z"
+    }
+  },
+  "cpu_image": {
+    "Id": "sha256:b8e7107a013b66f04d64bac84decbdbd991b46e9852220ff8f367afca80fce8f",
+    "RepoTags": [
+      "tinyfault:phase1b-cpu"
+    ],
+    "RepoDigests": [],
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-12-04T13:18:15.321570504Z",
+    "Config": {
+      "Env": [
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+        "PYTHON_VERSION=3.12.12",
+        "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4",
+        "TINYFAULT_GIT_SHA=81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+        "TINYFAULT_GIT_DIRTY=true",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "PYTHONHASHSEED=0",
+        "CUBLAS_WORKSPACE_CONFIG=:4096:8",
+        "OMP_NUM_THREADS=1",
+        "MKL_NUM_THREADS=1",
+        "PIP_DISABLE_PIP_VERSION_CHECK=1"
+      ],
+      "Cmd": [
+        "python",
+        "scripts/preflight.py",
+        "--device",
+        "cpu"
+      ],
+      "WorkingDir": "/app",
+      "Labels": {
+        "org.opencontainers.image.revision": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+        "org.opencontainers.image.source-dirty": "true"
+      },
+      "ArgsEscaped": true
+    },
+    "Architecture": "arm64",
+    "Os": "linux",
+    "Size": 1110704351,
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/acifmdxe3jk2669bgvpnbt6f7/diff:/var/lib/docker/overlay2/tld83t6c8gc8wqac2qqdbvhrb/diff:/var/lib/docker/overlay2/6jc14vfme94x12hieaboml4mh/diff:/var/lib/docker/overlay2/ak6hh06o5i5qykg4kxojbadmz/diff:/var/lib/docker/overlay2/zwa2s9q34wnyg88v9z51g4es0/diff:/var/lib/docker/overlay2/035afd4f9bb45479f2c5b942c7a0b95c57607eb7406645ddd895d2bd925941a6/diff:/var/lib/docker/overlay2/b2d2f15121115042d1247ad8672e63e92eaebb9a04c3515c0b00c4a6c8e64665/diff:/var/lib/docker/overlay2/628f4ca5cc51cee415fc2719a29cab7876cb3a95a59862c1893e7fdaf432b3cd/diff:/var/lib/docker/overlay2/bb2bce74c58dedf85a9daec3ec52aebf422f89da383e4a9c2395001a109f8dd2/diff",
+        "MergedDir": "/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/merged",
+        "UpperDir": "/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/diff",
+        "WorkDir": "/var/lib/docker/overlay2/mkfpoesj1n7p7wckbgpcmk9qr/work"
+      },
+      "Name": "overlay2"
+    },
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:92c4615992c3683ccd14763ed9c3820e97913e6bd7c6a1842df46225103a52ac",
+        "sha256:d8aa2ee9edb4249ae9098bb8463e03235a5eda74e9b8114b258d607be11ebb33",
+        "sha256:3e054e22efbae2875febb385cb918a3da447ef2d87797e5344639a8cb8007b75",
+        "sha256:d7fe50e9b72a98f69c3ed6be088cfa259e0ab7944da2afae13d3491d9ad4510a",
+        "sha256:0c39e96b3c214df9186a49e0467f7c1851cce58c88ca75d7b683e770ad330ce3",
+        "sha256:f3080dbe6bfbb46c318f2efbca009a0ef36d5ea94749ea4cd74359cfc1cba12d",
+        "sha256:c4a86b32223c7556b6a47b9ee0e785d634b7a8ba717e70169d4309be44c958ba",
+        "sha256:0a76a31848f5276c2a81fe3abb49f9ad67be86b7b0624bd7aaac60419b15a5b2",
+        "sha256:8bda8d6013ace66164824bf7a5a0fe24c0d09880aabfd8ed173c1395f1b43e2a",
+        "sha256:a3c0c4f635c299b5b3066053b5080ade90a8723ea58bdd59b77d5c134f41c1d3"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "2026-12-04T13:18:18.330415422Z"
+    }
+  },
+  "tests": {
+    "cpu-14.log": {
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 6.551
+    },
+    "cpu-15.log": {
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 6.411
+    }
+  },
+  "checkpoint_comparison": {
+    "host_reader_python": "3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:07:49) [Clang 20.1.8 ]",
+    "host_reader_torch": "2.10.0",
+    "paths": {
+      "baseline": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/last.pt",
+      "resumed": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt"
+    },
+    "top_level_exact_equality": {
+      "run_id": false,
+      "identity": true,
+      "config": true,
+      "git_sha": true,
+      "state": false,
+      "model": true,
+      "optimizer": true,
+      "scheduler": true,
+      "sampler": true,
+      "loader_rng": false,
+      "rng": true,
+      "checkpoint_version": true
+    },
+    "training_rng_exact_equality": {
+      "python": true,
+      "numpy": true,
+      "torch_cpu": true,
+      "torch_cuda": true
+    },
+    "state_field_exact_equality": {
+      "epoch": true,
+      "global_step": true,
+      "best_metric": true,
+      "best_epoch": true,
+      "train_seconds": false,
+      "status": true,
+      "test_metric": true
+    },
+    "private_loader_rng_extra_base_seed_draw_matches": true,
+    "baseline_state": {
+      "epoch": 2,
+      "global_step": 4,
+      "best_metric": 0.6666666865348816,
+      "best_epoch": 2,
+      "train_seconds": 0.16950312500000564,
+      "status": "complete",
+      "test_metric": 0.699999988079071
+    },
+    "resumed_state": {
+      "epoch": 2,
+      "global_step": 4,
+      "best_metric": 0.6666666865348816,
+      "best_epoch": 2,
+      "train_seconds": 0.1854001670000116,
+      "status": "complete",
+      "test_metric": 0.699999988079071
+    },
+    "identity": {
+      "seed": 0,
+      "seed_protocol": "five",
+      "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+      "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+      "is_synthetic": true,
+      "effective_epochs": 2,
+      "device": "cpu",
+      "environment_id": "ed133186da3ed87f396cccb3fccc18816121443110b03d2361ec293ee0479f18",
+      "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+      "git_dirty": true,
+      "source_sha256": "bf11067bcd2c7f385213c900332c40ff26aa2edebb4c98c5b8ef59ddaf6a9d25",
+      "split_sha256": "91a57812b24190d8fafef21e82e6fc1f941871d0e71598a462c977a7b9a8d50c",
+      "preprocess_sha256": "91a57812b24190d8fafef21e82e6fc1f941871d0e71598a462c977a7b9a8d50c"
+    },
+    "floating_tensors": [
+      {
+        "path": "baseline/model/0.weight",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/model/0.bias",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/model/3.weight",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/model/3.bias",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/optimizer/state/0/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/optimizer/state/1/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/optimizer/state/2/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "baseline/optimizer/state/3/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/model/0.weight",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/model/0.bias",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/model/3.weight",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/model/3.bias",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/optimizer/state/0/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/optimizer/state/1/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/optimizer/state/2/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      {
+        "path": "resumed/optimizer/state/3/momentum_buffer",
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    ],
+    "step_and_epoch_traces_equal": true,
+    "cuda_rng_note": "Both empty; no CUDA execution evidence"
+  },
+  "current_code": {
+    "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+    "git_dirty": true,
+    "source_sha256": "bf11067bcd2c7f385213c900332c40ff26aa2edebb4c98c5b8ef59ddaf6a9d25"
+  },
+  "specification_checksums": {
+    "phase0-spec-v1.md": {
+      "expected": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724",
+      "actual": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724"
+    },
+    "week1-plan.md": {
+      "expected": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721",
+      "actual": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721"
+    }
+  },
+  "parquet": {
+    "baseline": {
+      "path": "results/docker-phase1b/baseline/results/experiments.parquet",
+      "sha256": "4a46c74e47b16d5e78e6d7166260e29e53639a0ac132f6896fe2b766b3b8a64f",
+      "bytes": 26011,
+      "magic_header_and_footer": "PAR1",
+      "footer_bytes": 13024,
+      "fresh_full_decode": "NOT VERIFIED: host has no PyArrow; Docker API denied",
+      "recorded_reader_verification": "PASS: cpu-18/cpu-20 and three Parquet integration tests"
+    },
+    "resumed": {
+      "path": "results/docker-phase1b/resumed/results/experiments.parquet",
+      "sha256": "3e21a061f3cf98f9842b3c60920296056ce19792774d1a6c4db938e4aa936b33",
+      "bytes": 26011,
+      "magic_header_and_footer": "PAR1",
+      "footer_bytes": 13024,
+      "fresh_full_decode": "NOT VERIFIED: host has no PyArrow; Docker API denied",
+      "recorded_reader_verification": "PASS: cpu-18/cpu-20 and three Parquet integration tests"
+    }
+  },
+  "event_records": {
+    "baseline": [
+      {
+        "event": "started",
+        "is_synthetic": true,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "timestamp_utc": "2026-12-04T13:19:14.194363+00:00"
+      },
+      {
+        "epoch": 0,
+        "event": "step",
+        "loss": 0.6593303084373474,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "step": 1,
+        "timestamp_utc": "2026-12-04T13:19:14.209220+00:00"
+      },
+      {
+        "epoch": 0,
+        "event": "step",
+        "loss": 0.6466100811958313,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "step": 2,
+        "timestamp_utc": "2026-12-04T13:19:14.210528+00:00"
+      },
+      {
+        "best_metric": 0.2222222238779068,
+        "epoch": 1,
+        "event": "epoch",
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "timestamp_utc": "2026-12-04T13:19:14.338658+00:00",
+        "validation_metric": 0.2222222238779068
+      },
+      {
+        "epoch": 1,
+        "event": "step",
+        "loss": 0.6252718567848206,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "step": 3,
+        "timestamp_utc": "2026-12-04T13:19:14.340574+00:00"
+      },
+      {
+        "epoch": 1,
+        "event": "step",
+        "loss": 0.6049361228942871,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "step": 4,
+        "timestamp_utc": "2026-12-04T13:19:14.341732+00:00"
+      },
+      {
+        "best_metric": 0.6666666865348816,
+        "epoch": 2,
+        "event": "epoch",
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "timestamp_utc": "2026-12-04T13:19:14.354258+00:00",
+        "validation_metric": 0.6666666865348816
+      },
+      {
+        "event": "complete",
+        "is_synthetic": true,
+        "run_id": "M1-s0-87a8c0bd20c4",
+        "timestamp_utc": "2026-12-04T13:19:14.367727+00:00"
+      }
+    ],
+    "resumed": [
+      {
+        "event": "started",
+        "is_synthetic": true,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "timestamp_utc": "2026-12-04T13:19:16.998117+00:00"
+      },
+      {
+        "epoch": 0,
+        "event": "step",
+        "loss": 0.6593303084373474,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "step": 1,
+        "timestamp_utc": "2026-12-04T13:19:17.014072+00:00"
+      },
+      {
+        "event": "paused",
+        "run_id": "M1-s0-22bc503c9ae1",
+        "step": 1,
+        "timestamp_utc": "2026-12-04T13:19:17.137495+00:00"
+      },
+      {
+        "event": "resumed",
+        "is_synthetic": true,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "timestamp_utc": "2026-12-04T13:19:21.750691+00:00"
+      },
+      {
+        "epoch": 0,
+        "event": "step",
+        "loss": 0.6466100811958313,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "step": 2,
+        "timestamp_utc": "2026-12-04T13:19:21.880789+00:00"
+      },
+      {
+        "best_metric": 0.2222222238779068,
+        "epoch": 1,
+        "event": "epoch",
+        "run_id": "M1-s0-22bc503c9ae1",
+        "timestamp_utc": "2026-12-04T13:19:21.892949+00:00",
+        "validation_metric": 0.2222222238779068
+      },
+      {
+        "epoch": 1,
+        "event": "step",
+        "loss": 0.6252718567848206,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "step": 3,
+        "timestamp_utc": "2026-12-04T13:19:21.894692+00:00"
+      },
+      {
+        "epoch": 1,
+        "event": "step",
+        "loss": 0.6049361228942871,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "step": 4,
+        "timestamp_utc": "2026-12-04T13:19:21.896168+00:00"
+      },
+      {
+        "best_metric": 0.6666666865348816,
+        "epoch": 2,
+        "event": "epoch",
+        "run_id": "M1-s0-22bc503c9ae1",
+        "timestamp_utc": "2026-12-04T13:19:21.907488+00:00",
+        "validation_metric": 0.6666666865348816
+      },
+      {
+        "event": "complete",
+        "is_synthetic": true,
+        "run_id": "M1-s0-22bc503c9ae1",
+        "timestamp_utc": "2026-12-04T13:19:21.920402+00:00"
+      }
+    ]
+  },
+  "source_inventory_before_documentation_edit": [
+    {
+      "path": ".gitignore",
+      "sha256": "3229d65b8a7bb75b8234531541aca9192d1ff5301edb6a32b3de28ce4064b2ba",
+      "bytes": 329,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": ".python-version",
+      "sha256": "f01d748a75eb195e6fd73201279bfb23f09036ddd360eb3e9ff40ef042acbc8a",
+      "bytes": 8,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "README.md",
+      "sha256": "708a96a31fcfa1ae969a831fa5e6e09efc1976929b33d8bb915ecb4e70ddd5fd",
+      "bytes": 17841,
+      "git_state": "MODIFIED"
+    },
+    {
+      "path": "checkpoints/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/_base.yaml",
+      "sha256": "10e5a968a3e55843ebee68a73affc9f0ddebf074eb3a42099a64dc6f38f95957",
+      "bytes": 1274,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/m1_resnet8.yaml",
+      "sha256": "258ad5d005dd1e0e28dbd874d4696b0ca1257982242b3fe3359964203f5b3d9f",
+      "bytes": 1993,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/m2_dscnn.yaml",
+      "sha256": "e9ac420caabc6dd9084540e64e1a3f082af44c57e76668cb37258796c6282097",
+      "bytes": 2598,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/m3_autoencoder.yaml",
+      "sha256": "d80363ff55fd4438134c6d7235d0c6610ea7fe646fe19e2ee23e9dff2877e142",
+      "bytes": 1943,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/m4_har_cnn.yaml",
+      "sha256": "0627b6531e03884b6fc9c82ec6c460d3081e2d09762f059de72dc7f7ab1d3680",
+      "bytes": 1763,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "configs/m5_mitbih_cnn.yaml",
+      "sha256": "46d259210541ad93312868c4cdc0b5524cbd8c5ad6ce0ab9578ea1e45cb30a1a",
+      "bytes": 3120,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "data/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "docs/phase0-spec-v1.md",
+      "sha256": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724",
+      "bytes": 34885,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "docs/phase1-report.md",
+      "sha256": "49a5dccb2057912821b4fbd4b4f7b2ff79a7451bc0166ebb45295e0572fb121d",
+      "bytes": 20775,
+      "git_state": "MODIFIED"
+    },
+    {
+      "path": "docs/specification-issues.md",
+      "sha256": "265de2b698cbfd0664ac05c873b838e78d37ec3886f93eb37de7c5b9caadf973",
+      "bytes": 4782,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "docs/test-output.txt",
+      "sha256": "9679b0cd9ce74840a6ca3f9520b2dd299de56b518eca641466dbb209ca9f8d6e",
+      "bytes": 7088,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "docs/validation.json",
+      "sha256": "34b5d6b83c6ea9cef99d3f182775e2928050b4d2390d8aaa9696135119f46e63",
+      "bytes": 1273,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "docs/week1-plan.md",
+      "sha256": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721",
+      "bytes": 8366,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "environment.yml",
+      "sha256": "e799017218490769e66fbda2a72a12f6ec502cc496227906c4a785edddaae334",
+      "bytes": 167,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "a2970e7312f52c2c74511cd6dac63893724328fba52ffa6ba1a45958f8938483",
+      "bytes": 489,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/cloud-cu126.txt",
+      "sha256": "4d924d2a34a4d6fb08d807878e0fdca55ade965797c5f91544a88cca32e6d121",
+      "bytes": 123,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/constraints.txt",
+      "sha256": "529c2170427d4d7f3fa543400940b75a1e9a64f6e96d8c2e25100a210a72fcad",
+      "bytes": 257,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/core.txt",
+      "sha256": "a02fda9ec9a53a800928272d912865dbf219006956f15199e00d83af2fcda0d5",
+      "bytes": 165,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/data-phase2.txt",
+      "sha256": "ffde7566dd7f25f616e13ffed2c37f2eb4d7b83164f90e0be4006c1ea984d9ef",
+      "bytes": 146,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/dev.txt",
+      "sha256": "a5477d5567c3bd16ee2d7912181795cc5adaca9d5711816fe491152d80363fee",
+      "bytes": 27,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "requirements/local.txt",
+      "sha256": "7f32566f9f81848b9e0e14d067970e16a5274321d239b0c66873a58175daf6e0",
+      "bytes": 65,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "results/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "scripts/_bootstrap.py",
+      "sha256": "282645891e5e2e175d5aae94e06944815c0ec8ec98cbf6fb26b3741754c2dda7",
+      "bytes": 188,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "scripts/aggregate.py",
+      "sha256": "2aaa5af24e2b1dbe277f84387e590738887113933351677e0c8b4906b0ffdde9",
+      "bytes": 1053,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "scripts/capture_environment.py",
+      "sha256": "752265f7a7184f82d9cf4c764bbccb5e7352c6a36ae0d2b47e3d5841df0831eb",
+      "bytes": 865,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "scripts/preflight.py",
+      "sha256": "a21f410febfdc528dee36d126e2de8c67b28f229fa614fee9b4dcd7f48bc18f8",
+      "bytes": 2363,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "scripts/verify_phase1.py",
+      "sha256": "b1d5ba494bb874228eba0e877392361e027c2e02e4f4428e3aa43c2abd8a8c1f",
+      "bytes": 787,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/__init__.py",
+      "sha256": "d1b046e21faa13d80aaecac37858343553148fcb02882b7659cd78ed9b3609b2",
+      "bytes": 108,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/cli.py",
+      "sha256": "be5ebd3bd1f18b6b39828ed00104eb4fdd4e7d7fd0c92a8c868aa3ccd7856363",
+      "bytes": 4624,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/config.py",
+      "sha256": "cd8b082a853fd7d3c5ba4fe2caf8cd0374c4040c2f16953e087ed91d0f148545",
+      "bytes": 5264,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/datasets/__init__.py",
+      "sha256": "5779828bf0838779484ed18a59d0121563012d7114130e4c7592953d1df5742c",
+      "bytes": 266,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/evaluation/__init__.py",
+      "sha256": "352afd8107a3d515417465087dcde4f49269e24e1892b923a710d8d5bf10d134",
+      "bytes": 86,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/evaluation/aggregate.py",
+      "sha256": "c0588214623729b54aea5f932662f1e592dbddd91144f13530d12f18bf2b32c7",
+      "bytes": 1930,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/evaluation/once.py",
+      "sha256": "50d0853f0373c0c31d48040852134e35a275ea1d9fa3768fff785b42a40e2707",
+      "bytes": 1083,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/models/__init__.py",
+      "sha256": "aa0a540fb6a8b632b8d8d88988fdb13bf970bd8f4c04fe6afc905b9dbbdfe52d",
+      "bytes": 259,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/spec_contract.json",
+      "sha256": "3703b72fdb629c5763771539609979b06b0b43b46976db01ee7de4364a20ea32",
+      "bytes": 651,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/tracking/__init__.py",
+      "sha256": "f98256adc58f4e9b045c73512a4b2d7abe2a2b467d41cb073a305efbd5de0916",
+      "bytes": 58,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/tracking/events.py",
+      "sha256": "6d75fe9f98a0678744496f90bc9f2584fe752aa9d3ba7e2936396144848ade28",
+      "bytes": 973,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/tracking/parquet.py",
+      "sha256": "9ac5f62013550610e948f11fbdca118d3d2bd9d613d3f1277c095740e339b816",
+      "bytes": 4275,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/__init__.py",
+      "sha256": "cd676219c71d5feb2ea1277e19b380842c7e55488180a6b5867ae1b01f099b35",
+      "bytes": 56,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/checkpoint.py",
+      "sha256": "e746e0554a461bed9ec25d2da78e139f5881bd61e35274481960980dfc58b0b9",
+      "bytes": 1074,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/engine.py",
+      "sha256": "c02248babf8baf65e247ed8c3be0776bd145b4d01b7229a27ff68aff41682433",
+      "bytes": 15947,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/optim.py",
+      "sha256": "3758a35f8df1609e4da1d0ed73e92a5cd807361c1551d5d2bccc79ec713823e9",
+      "bytes": 2985,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/sampler.py",
+      "sha256": "486f609f566b6620adf123458d637ad90e6c43a4aebbe14466e9692a4d203f1e",
+      "bytes": 2241,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/training/smoke.py",
+      "sha256": "358b8c73a657d1c7f487fa11066d330f654ae767105c6d3404289b9fbbd412fb",
+      "bytes": 1194,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/utils/__init__.py",
+      "sha256": "242fc273a96c9270bc3664128b5fee555db4075a12db7542f46251c256e1ad46",
+      "bytes": 71,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/utils/io.py",
+      "sha256": "8a0438fabb4d0a074081e7a21304457576a6a348bebaf079a181f5ae1badfe65",
+      "bytes": 935,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/utils/precision.py",
+      "sha256": "94ea767093dcdc2b63b9835863551407a7cd5dc50ad9cc345259174aee7ab1df",
+      "bytes": 1787,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "src/tinyfault/utils/provenance.py",
+      "sha256": "345040c303351869289595ec028dee9d7d23779ae740d42697d8d614b44e27bd",
+      "bytes": 3846,
+      "git_state": "MODIFIED"
+    },
+    {
+      "path": "src/tinyfault/utils/seeds.py",
+      "sha256": "39fc6d0fe4e03d7bfc6358e3ef6fb129de9b023ad89d59b1f221e1dd179b2b58",
+      "bytes": 1618,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/common.py",
+      "sha256": "9d8d73e5e0117052a0cfc4d8ee934fffa8944fb9745eea852442658948ad6066",
+      "bytes": 2376,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/fixtures/interrupt_worker.py",
+      "sha256": "7d206ee143890d6220ee6cb7fdf1ca0d31c3ef892226ee386d345d39f1cbf038",
+      "bytes": 994,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/test_checkpoint.py",
+      "sha256": "e06036403cf240cb91a838a6ce3e6847e1c1a700960b828d61b6b7a2e3be7973",
+      "bytes": 8195,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/test_config.py",
+      "sha256": "8f97fab0d685cd69b8f8d3cc0099553c58b8d008697c9bb24266f28e55483ba6",
+      "bytes": 6169,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/test_reproducibility.py",
+      "sha256": "c67a126db75a38d76c30b7b6e2395a6bc4461ccfb0c756e4356f6cd769d2498c",
+      "bytes": 5562,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "tests/test_tracking.py",
+      "sha256": "56a41ac32a3445891a13d09c20539333dfb427a866fd5304ef17ef245e4363fe",
+      "bytes": 6829,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": "train.py",
+      "sha256": "5b646d698f8a2dacdc06afb93c89d519843a319e168433d7ef737a706176b473",
+      "bytes": 331,
+      "git_state": "UNCHANGED"
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "efcfbad622c9c14b419b55f7dff30c32ff4a69d372004214cab8d0e012273793",
+      "bytes": 259,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "Dockerfile.cpu",
+      "sha256": "8a7c4b766c6093f312f02c2a2678aaa3d492e323caed5561cb474dfec0754357",
+      "bytes": 1698,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "Dockerfile.gpu",
+      "sha256": "c43a06e9c77339f6f434a411ae5eeab7b2b7a574a15c2ed0fd1775699e11e917",
+      "bytes": 1611,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "d23eb762c3da6130484d4ef028a646b3ea3be493f731a47b7fc49a6293a4f6d8",
+      "bytes": 863,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "docs/phase1b-command-log.txt",
+      "sha256": "11573d2190585d975d1329bdf81e75d61b0cda4c42f7f296720549370dbf8b2e",
+      "bytes": 1492,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "docs/phase1b-host-test-output.txt",
+      "sha256": "c71a2f4087f0b70409b298901a920a0ab772c50602f35f0991d4fc736ec86645",
+      "bytes": 7188,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "phase1-report.md",
+      "sha256": "49a5dccb2057912821b4fbd4b4f7b2ff79a7451bc0166ebb45295e0572fb121d",
+      "bytes": 20775,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "scripts/docker_phase1b.py",
+      "sha256": "04cbb2bb1c9301cd0119e1b94726b6241f062a042a5aa2319ae7306aad0d3b67",
+      "bytes": 6274,
+      "git_state": "UNTRACKED"
+    },
+    {
+      "path": "scripts/docker_resume_check.py",
+      "sha256": "90d869b4d0c41b394d9db06eb02aa5bf1b6d8288810ac51f1b1df21a1c5da6d7",
+      "bytes": 2531,
+      "git_state": "UNTRACKED"
+    }
+  ],
+  "duplicate_report": {
+    "byte_equal_before_audit": true,
+    "sha256_before_audit": "49a5dccb2057912821b4fbd4b4f7b2ff79a7451bc0166ebb45295e0572fb121d",
+    "official": "docs/phase1-report.md",
+    "retained_unchanged_untracked": "phase1-report.md"
+  },
+  "artifact_manifest": [
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/best.pt",
+      "sha256": "b299feb1e0825ddc8ae2101f94037b08dcae00b658b7bb0da27cd7753b99c674",
+      "bytes": 28245
+    },
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/config.json",
+      "sha256": "be90ceb9c923a8f436d34baa2a630665904c7500245840d4cb728b2bbdceea71",
+      "bytes": 4282
+    },
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/environment.json",
+      "sha256": "c44019f04bc8e061374bf538b7ab2a2e51c7bbbd30b9a32491926357b64648c4",
+      "bytes": 567
+    },
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/identity.json",
+      "sha256": "4195f59ec4cfd8b407da5e8ecf0793224e24003612245d27d135445c6db765e2",
+      "bytes": 719
+    },
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/last.pt",
+      "sha256": "0a4086be3d9be0ea0efabf4086cd854f06386ee155877c972d3475522da385f7",
+      "bytes": 28245
+    },
+    {
+      "path": "results/docker-phase1b/baseline/checkpoints/M1-s0-87a8c0bd20c4/test_evaluation.json",
+      "sha256": "93b209e31c3f16e4d728258cc0201adaf91b14f67a73bc1a84d44ee1d8e20abe",
+      "bytes": 224
+    },
+    {
+      "path": "results/docker-phase1b/baseline/logs/M1-s0-87a8c0bd20c4/events.jsonl",
+      "sha256": "eb882e126762928fe18cd487ffce7d004a065f0f08da954f8f3cfed4b31f05ee",
+      "bytes": 1257
+    },
+    {
+      "path": "results/docker-phase1b/baseline/results/experiments.parquet",
+      "sha256": "4a46c74e47b16d5e78e6d7166260e29e53639a0ac132f6896fe2b766b3b8a64f",
+      "bytes": 26011
+    },
+    {
+      "path": "results/docker-phase1b/cpu-01.log",
+      "sha256": "a2588c23ebafa04d920678049f412ff4f055ab977f512b661e4d7592dfc21856",
+      "bytes": 37
+    },
+    {
+      "path": "results/docker-phase1b/cpu-02.log",
+      "sha256": "a0fcba6466bebfd4ddbe38cb6a8500111cef226f4532c7f2e075732b8e08dc36",
+      "bytes": 41
+    },
+    {
+      "path": "results/docker-phase1b/cpu-03.log",
+      "sha256": "11fe1a88c47e2fac2c012dcce6de7921b7fef3fcb68448d6317c32ed45b36dd8",
+      "bytes": 296
+    },
+    {
+      "path": "results/docker-phase1b/cpu-04.log",
+      "sha256": "4b64c420f2f3c8c65741684cfea45b5c600a337f27aa0438fd0145b664956dc3",
+      "bytes": 71
+    },
+    {
+      "path": "results/docker-phase1b/cpu-05.log",
+      "sha256": "29a10e5df7b37c94f5d056bfcfe6fc051b300347e724442c6a30757e1627dc9a",
+      "bytes": 755
+    },
+    {
+      "path": "results/docker-phase1b/cpu-06.log",
+      "sha256": "172008eb4b1a1f68dfd5712df453412ef72c1d8731b3c14992aa0b1f4897e006",
+      "bytes": 30
+    },
+    {
+      "path": "results/docker-phase1b/cpu-07.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "results/docker-phase1b/cpu-08.log",
+      "sha256": "83e1ae06aa4ea7c51afc08cf214b9f4d18cb4c59e2416752a47eb4972aff024b",
+      "bytes": 2317
+    },
+    {
+      "path": "results/docker-phase1b/cpu-09.log",
+      "sha256": "1ff55468207eb81cf949809f5d2cff46f09083359a18ea6d715f67ebf22ca308",
+      "bytes": 12880
+    },
+    {
+      "path": "results/docker-phase1b/cpu-10.log",
+      "sha256": "651bc704922ba26a9166adfbf652a21a7cacfb47dff281a406a6b162a7e14efd",
+      "bytes": 3781
+    },
+    {
+      "path": "results/docker-phase1b/cpu-11.log",
+      "sha256": "937acf8731203f8b6c1e66e32f7620c02383438e62688a1fb3992b15a28146ad",
+      "bytes": 206
+    },
+    {
+      "path": "results/docker-phase1b/cpu-12.log",
+      "sha256": "5f11d0526f05431dcf965b920196744bcaa1e59e3bf1f1dc0294719560417bf1",
+      "bytes": 628
+    },
+    {
+      "path": "results/docker-phase1b/cpu-13.log",
+      "sha256": "11933f4c8e82f34a238d64c9f0334e1525ef9a45e7ad2c9ea9cb54cca32bf374",
+      "bytes": 128
+    },
+    {
+      "path": "results/docker-phase1b/cpu-14.log",
+      "sha256": "b7e89e68f76cec3ea5831ff2ec3115d95d61684574def992fbc9c776c3dec1a2",
+      "bytes": 6927
+    },
+    {
+      "path": "results/docker-phase1b/cpu-15.log",
+      "sha256": "989b086ebf9105dc9f75254f666e22971c22f751382db1243786fe62acbcf9b0",
+      "bytes": 7660
+    },
+    {
+      "path": "results/docker-phase1b/cpu-16.log",
+      "sha256": "47f7327e7e4570dfaf3c0117f94308de8e996470f8d9e9e313c869fe7e79a3bc",
+      "bytes": 263
+    },
+    {
+      "path": "results/docker-phase1b/cpu-17.log",
+      "sha256": "4224cb95eed300aa8238308ce4c8b51a165b95c1696f83773246fcf3da22e3d3",
+      "bytes": 260
+    },
+    {
+      "path": "results/docker-phase1b/cpu-18.log",
+      "sha256": "613553833afada0927ba8efa2655e82ea9f631d4a314a8a8bb0fc40fdcf9d827",
+      "bytes": 322
+    },
+    {
+      "path": "results/docker-phase1b/cpu-19.log",
+      "sha256": "6e0ff3d43d41a12a00daee726b56c58714c90e905b2052d0c718a6b716c06296",
+      "bytes": 262
+    },
+    {
+      "path": "results/docker-phase1b/cpu-20.log",
+      "sha256": "3736b904b6305af064b2878c00ac66e9bb47dd971bd4587fb4a666f818fd9688",
+      "bytes": 326
+    },
+    {
+      "path": "results/docker-phase1b/cpu-21.log",
+      "sha256": "8af34254cb03613019dabfad487ea0d8451241dd1ec7df6861c8f5f2cd24dfe8",
+      "bytes": 103
+    },
+    {
+      "path": "results/docker-phase1b/environment.json",
+      "sha256": "2c02968ef5e4b63ae256bf327bf6dd1e715b2c1ee5eee2788154474bf952ec48",
+      "bytes": 1060
+    },
+    {
+      "path": "results/docker-phase1b/host-evidence-cpu.json",
+      "sha256": "b47dcec563725fcd4bfa45caa4981553d18ef9ab2bdbc4a63df251a998c8ee7b",
+      "bytes": 7074
+    },
+    {
+      "path": "results/docker-phase1b/resume-path.txt",
+      "sha256": "0786b8f1e36ed38acf504e0d2f5981ae42cf92a29a02ea8ca45f52ec1113550a",
+      "bytes": 54
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/best.pt",
+      "sha256": "8c755a89bd8314569bab423e301af9990139e2d16a6a5f3a37bfba2f3fd346c8",
+      "bytes": 28245
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/config.json",
+      "sha256": "be90ceb9c923a8f436d34baa2a630665904c7500245840d4cb728b2bbdceea71",
+      "bytes": 4282
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/environment.json",
+      "sha256": "c44019f04bc8e061374bf538b7ab2a2e51c7bbbd30b9a32491926357b64648c4",
+      "bytes": 567
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/identity.json",
+      "sha256": "4195f59ec4cfd8b407da5e8ecf0793224e24003612245d27d135445c6db765e2",
+      "bytes": 719
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/last.pt",
+      "sha256": "36540a062804cce66e8a1971fc01c881a309fa94f48ec5fd6601be362df8d181",
+      "bytes": 28245
+    },
+    {
+      "path": "results/docker-phase1b/resumed/checkpoints/M1-s0-22bc503c9ae1/test_evaluation.json",
+      "sha256": "895a714e602bc2f8495905cf7cc523f21b8294d43b2075abaea4527552d2c567",
+      "bytes": 224
+    },
+    {
+      "path": "results/docker-phase1b/resumed/logs/M1-s0-22bc503c9ae1/events.jsonl",
+      "sha256": "26487149d9c547d7f6e25cbdd42c50768de70b2f731850edb90f6c8df60d0394",
+      "bytes": 1501
+    },
+    {
+      "path": "results/docker-phase1b/resumed/results/experiments.parquet",
+      "sha256": "3e21a061f3cf98f9842b3c60920296056ce19792774d1a6c4db938e4aa936b33",
+      "bytes": 26011
+    }
+  ],
+  "limitations": [
+    "Live docker image inspect was attempted and exited 1: Docker API socket permission denied.",
+    "Final image has no registry RepoDigest; recorded local image ID is available.",
+    "No fresh Parquet full decode in audit interpreter; original actual PyArrow readers passed.",
+    "Paused last.pt was replaced normally by completed last.pt; paused state has original passing log evidence.",
+    "Existing source digest covers train.py, pyproject.toml, src Python/JSON, configs YAML, requirements TXT and frozen documents; excludes scripts, tests and Docker files.",
+    "Each original container is recorded by generated name; no per-container image inspect was retained.",
+    "pip freeze exited 0 but emitted editable-source Git discovery warning/error to stderr; package pins were still listed.",
+    "Environment capture discards freeze stderr on exit 0; pip_freeze_error=null does not mean no warnings.",
+    "No new source, configuration, dependency, checkpoint, result or Git index modification during audit."
+  ]
+}

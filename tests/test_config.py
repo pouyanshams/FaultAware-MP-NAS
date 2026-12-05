@@ -129,7 +129,7 @@ class ConfigTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(p.returncode, 2, p.stderr)
-            self.assertIn("deferred to Phase 2", p.stderr)
+            self.assertIn("explicit raw_root", p.stderr)
             self.assertEqual(list(Path(d).iterdir()), [])
 
     def test_cli_dry_run_all_seeds_and_reduced_protocol(self):

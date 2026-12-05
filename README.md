@@ -2,11 +2,44 @@
 
 Phase 1 implements a modular experiment foundation for five small reference networks. The scientific source of truth is the unchanged pair [`docs/week1-plan.md`](docs/week1-plan.md) and [`docs/phase0-spec-v1.md`](docs/phase0-spec-v1.md). See [`docs/specification-issues.md`](docs/specification-issues.md) for explicit restrictions and unresolved details, and [`docs/phase1-report.md`](docs/phase1-report.md) for the actual verification results and complete file inventory.
 
-**Status: infrastructure implemented and CPU core tested; Phase 1 is not accepted as complete.** PyArrow installation/Parquet integration and cloud GPU execution remain unverified. No real dataset was downloaded, no reference architecture was implemented and no full training, quantization or fault injection was performed. Synthetic tests do not supply benchmark results.
+**Status: Phase 1B ARM64 CPU workflow PASS under the existing acceptance criteria; Phase 1 remains OPEN pending NVIDIA cloud GPU verification.** The recorded Docker run passed all 51 tests without skips, strict CPU verification and separate-container synthetic pause/resume. A direct checkpoint audit confirms model/optimizer/scheduler/sampler, metrics and global training RNG equality, but finds different private DataLoader generator states; whole-checkpoint RNG equality is not claimed. See the [official acceptance audit](docs/phase1-report.md) and [full execution evidence snapshot](docs/phase1b-cpu-acceptance.json). No real dataset was downloaded, no reference architecture was implemented and no full training, quantization or fault injection was performed. Synthetic tests do not supply benchmark results.
 
 ## Environment setup
 
-The supported pinned interpreter is **Python 3.12.12**. Use an isolated environment; do not install into a system or unrelated research environment. The existing environment used for CPU verification is documented in the report. An exact clean installation could not be completed here because outbound package-index DNS failed.
+The supported pinned interpreter is **Python 3.12.12**. Use an isolated environment; do not install into a system or unrelated research environment. The earlier native host run (48 passing, three PyArrow skips) is historical. The later Docker environment has PyArrow 22.0.0 and passed 51/51 tests without skips; the report distinguishes both runs.
+
+### Docker Phase 1B (preferred ARM64 CPU path)
+
+The successful run is already retained in `results/docker-phase1b`; do not rerun it over existing smoke artifacts. For a future independent verification, preserve the existing evidence first and run from the exact checkout using a terminal with Docker Desktop socket access:
+
+```bash
+cd /Users/pouyanshams/Desktop/tinyfault
+python3 scripts/docker_phase1b.py --device cpu
+```
+
+This workflow checks the scientific document hashes, actual Git HEAD, cached `python:3.12.12-slim` RepoDigest and ARM64 architecture before building `Dockerfile.cpu`. The required base digest is `sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c`. The Dockerfile defaults to that digest; the workflow verifies the downloaded tag against it and supplies the cached tag with `--pull=false`. BuildKit can still request registry metadata; a 403 is an explicit build failure, never permission to substitute a base or dependency version.
+
+The image keeps Python 3.12.12, pip 25.3 and all existing scientific pins, including **PyArrow 22.0.0**, and installs official PyTorch CPU wheels. `compose.yaml` binds this checkout read-only at `/app`, with outputs at `results/docker-phase1b` mounted as `/output`. The CPU image does not install Git or run apt-get. The host workflow supplies its actual Git SHA and dirty status through build arguments, image labels and environment variables; runtime source SHA-256 is computed from the executed checkout. Ordinary local execution retains the Git fallback. No data loaders, datasets or reference training are added.
+
+After a successful build, the workflow records `pip check`, a full installed freeze, image inspection and environment metadata, executes every existing test and strict CPU verification, and runs an uninterrupted synthetic baseline plus one-step pause and resume in separate disposable containers. It checks Parquet magic/status, saved sampler position, non-null actual Git SHA, exclusion from benchmark aggregation and exact final model/optimizer/scheduler/sampler equality. The existing suite also exercises an actual SIGTERM. Each command, output and exit code is retained under `results/docker-phase1b`; any failure stops the workflow with `passed=false`. Archive that output directory before a fresh run if smoke artifacts already exist.
+
+The Docker recipes pin the Python base and scientific packages; they are not a complete hash-locked offline distribution. Retain the resulting image ID, image archive if needed, freeze and OS package inventory (`/opt/tinyfault-installed-freeze.txt`, `/opt/tinyfault-dpkg.txt`) for long-term reproduction. The verified local CPU image has no registry RepoDigest; its actual image ID is recorded in the report. Standalone CPU image runs inherit build-time Git metadata; bind-mounted source must still match that metadata. Builds invoked outside the host workflow must supply the Git build arguments to retain nonempty provenance. The existing source fingerprint does not cover scripts, tests or Docker definitions; its scope is documented in the audit.
+
+**Audited CPU outcome, 4 December 2026:** all 21 recorded commands exit 0; CPU image `sha256:b8e7107a013b66f04d64bac84decbdbd991b46e9852220ff8f367afca80fce8f` is Linux/arm64. Both unittest and strict verification pass 51/51 with no skips, including all three real Parquet integration tests. Model/optimizer/scheduler/sampler and global training RNG states match in the existing final checkpoints. Private `loader_rng` differs by one extra DataLoader base-seed draw, outside the existing equality assertions. Live Docker re-inspection by the audit task remains socket-denied; original successful build/inspection logs are retained in the [evidence snapshot](docs/phase1b-cpu-acceptance.json). `pip freeze` exits 0 but warns that editable-source Git discovery is unavailable; pinned versions are still recorded. The [earlier command log](docs/phase1b-command-log.txt) is historical evidence of a separate blocked attempt. The untracked root `phase1-report.md` is retained as a historical duplicate; `docs/phase1-report.md` is authoritative.
+
+### Cloud NVIDIA Docker path (pending; never build on this Mac)
+
+On the intended Linux x86_64 NVIDIA host, with a compatible CUDA 12.6 driver, NVIDIA Container Toolkit, Docker Compose GPU support, a checkout and persistent project storage:
+
+```bash
+# Cloud host only: ensure its amd64 Python base is present and matches the digest.
+docker pull python:3.12.12-slim@sha256:f3fa41d74a768c2fce8016b98c191ae8c1bacd8f1152870a3f9f87d350920b7c
+python3 scripts/docker_phase1b.py --device cuda
+```
+
+`Dockerfile.gpu` targets Linux amd64 and the existing `requirements/cloud-cu126.txt` pins. CUDA/cuDNN libraries come from the official cu126 wheels; the cloud supplies the NVIDIA driver. Compose’s `gpu` profile requests all GPUs. The workflow refuses CUDA verification on macOS, captures host/container `nvidia-smi`, then requires actual CUDA FP32 execution and Parquet-backed synthetic resume. Its success would verify that host only; Phase 1 acceptance must remain open until the required cloud evidence is reviewed. Neither GPU build nor execution was attempted here.
+
+### Alternative native environments
 
 With Conda installed, run from this repository's root:
 

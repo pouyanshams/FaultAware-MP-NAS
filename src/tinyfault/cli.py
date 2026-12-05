@@ -14,7 +14,7 @@ from .config import (
 
 def parser():
     value = argparse.ArgumentParser(
-        description="FP32 reference training infrastructure (real loaders/models deferred)"
+        description="Frozen FP32 reference models and explicitly separate synthetic smoke tests"
     )
     value.add_argument("--config", required=True, type=Path)
     value.add_argument(
@@ -25,6 +25,8 @@ def parser():
     value.add_argument("--seed-protocol", choices=("five", "three"), default="five")
     value.add_argument("--device", choices=("cpu", "cuda"))
     value.add_argument("--output-root", type=Path)
+    value.add_argument("--data-root", type=Path, help="External raw dataset root (or TINYFAULT_DATA_ROOT)")
+    value.add_argument("--manifest-root", type=Path, help="Generated dataset metadata destination")
     value.add_argument(
         "--resume", type=Path, help="Trusted local checkpoints/<run_id>/last.pt only"
     )
@@ -87,18 +89,20 @@ def main(argv=None):
         from .utils.seeds import seed_everything
 
         configure_fp32()
-        # Fail at the named integration boundary before creating a fake result.
+        resolve_device(device)
+        bundle = None
         if not args.smoke_test:
             from .datasets import build_dataset_bundle
 
-            build_dataset_bundle(config)
+            bundle = build_dataset_bundle(config,raw_root=args.data_root,manifest_root=args.manifest_root)
         from .training.engine import TrainingSession
         from .training.smoke import synthetic_components
+        from .training.reference import reference_components
 
         resolve_device(device)
         for seed in seeds:
             seed_everything(seed)
-            components = synthetic_components(seed)
+            components = synthetic_components(seed) if args.smoke_test else reference_components(config,bundle)
             session = TrainingSession(
                 config,
                 components,
@@ -108,7 +112,7 @@ def main(argv=None):
                 seed_protocol=args.seed_protocol,
                 device=device,
                 resume=args.resume,
-                is_synthetic=True,
+                is_synthetic=args.smoke_test,
             )
             result = session.run(stop_after_steps=args.stop_after_steps)
             print(
@@ -116,7 +120,7 @@ def main(argv=None):
                     {
                         "run_id": result["run_id"],
                         "status": result["status"],
-                        "is_synthetic": True,
+                        "is_synthetic": args.smoke_test,
                         "checkpoint": str(session.last_path),
                     },
                     indent=2,
