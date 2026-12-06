@@ -12,7 +12,7 @@ from source_transfer import included as legacy_included, source_files as legacy_
 from package_colab import storage_plan
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = {'kaggle-migration.md', 'kaggle-migration-report.md', 'phase2-report.md'}
+DOCS = {'kaggle-migration-report.md', 'phase2-report.md'}
 ARCHIVE = 'tinyfault-kaggle-source.tar.gz'
 
 

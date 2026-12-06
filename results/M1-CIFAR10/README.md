@@ -22,7 +22,7 @@ The original project aggregator reproduced the summary from the five completed P
 
 ## Protocol and provenance
 
-The workflow entry point is the [dedicated M1 Kaggle notebook](../../kaggle/tinyfault_m1_cifar10_training.ipynb). The recipe follows the [frozen Phase 0 specification](../../docs/phase0-spec-v1.md), [Week 1 plan](../../docs/week1-plan.md), and [M1 configuration](../../configs/m1_resnet8.yaml).
+The workflow entry point is the [dedicated M1 Kaggle notebook](../../kaggle/tinyfault_training.ipynb). The recipe follows the [frozen Phase 0 specification](../../docs/phase0-spec-v1.md), [Week 1 plan](../../docs/week1-plan.md), and [M1 configuration](../../configs/m1_resnet8.yaml).
 
 - **Model and training.** TinyFault `phase0-v1.0.0`, ResNet8 with 77,946 trainable parameters. The frozen M1 run used batch size 128, cross-entropy with zero label smoothing, SGD at initial learning rate 0.1 with momentum 0.9 and kernel-only weight decay 0.0005, and a 200-epoch cosine schedule with `eta_min=0`.
 - **Data.** Official CIFAR-10 Python batches, with 45,000 train, 5,000 validation, and 10,000 test images. The validation split was stratified with split seed `20261121`. Normalization statistics came from the training split, and augmentation was train-only in the campaign.

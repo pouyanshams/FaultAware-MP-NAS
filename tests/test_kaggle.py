@@ -26,8 +26,9 @@ class KaggleTests(unittest.TestCase):
             'src/tinyfault/a.py':{'bytes':path.stat().st_size,'sha256':transfer.digest(path)}}}
 
     def test_source_inventory_includes_kaggle_and_excludes_raw_outputs(self):
-        for name in ('kaggle/tinyfault_kaggle_preflight.ipynb','kaggle/dataset-reference.json',
-                     'docs/kaggle-migration.md','src/tinyfault/datasets/cifar10.py'):
+        for name in ('kaggle/tinyfault_training.ipynb','kaggle/tinyfault_kaggle_preflight.ipynb',
+                     'kaggle/dataset-reference.json','docs/kaggle-migration-report.md',
+                     'src/tinyfault/datasets/cifar10.py'):
             self.assertTrue(transfer.allowed(name),name)
         for name in ('kaggle/../x.json','/kaggle/x.json','kaggle/results/x.json',
                      'kaggle/datasets/x.json','results/checkpoint.pt','raw/signal.dat'):

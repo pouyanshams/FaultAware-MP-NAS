@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 DIRECTORIES = {'src', 'configs', 'requirements', 'scripts', 'tests', 'colab'}
 TOP_FILES = {'train.py', 'pyproject.toml', 'README.md', '.python-version', 'environment.yml'}
 DOCS = {'week1-plan.md', 'phase0-spec-v1.md', 'specification-issues.md',
-        'phase3-report.md', 'phase4-report.md', 'colab-preflight.md'}
+        'phase3-report.md', 'phase4-report.md'}
 SUFFIXES = {'.py', '.json', '.yaml', '.yml', '.txt', '.ipynb'}
 
 
