@@ -1,0 +1,26 @@
+{
+  "resolved_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+  "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+  "model_yaml_sha256": "258ad5d005dd1e0e28dbd874d4696b0ca1257982242b3fe3359964203f5b3d9f",
+  "base_yaml_sha256": "10e5a968a3e55843ebee68a73affc9f0ddebf074eb3a42099a64dc6f38f95957",
+  "source_manifest_sha256": "8aae7df2c3376d972707d81e622325aab4a37d4e0a52bcc30dc0e16042889105",
+  "source_git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+  "seed_protocol": "five",
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split_seed": 20261121,
+  "epochs_per_seed": 200,
+  "batch_size": 128,
+  "checkpoint_interval_seconds": 600,
+  "precision": {
+    "dtype": "float32",
+    "amp": false,
+    "autocast": false,
+    "tf32": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "dataset": "pouyanshaams/tinyfault-datasets",
+  "mount": "/kaggle/input/datasets/pouyanshaams/tinyfault-datasets",
+  "read_only": true,
+  "loader_raw_root": "/kaggle/input/datasets/pouyanshaams/tinyfault-datasets/raw_datasets/cifar10",
+  "official_batches": "/kaggle/input/datasets/pouyanshaams/tinyfault-datasets/raw_datasets/cifar10/cifar-10-batches-py"
+}

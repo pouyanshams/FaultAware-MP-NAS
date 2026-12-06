@@ -1,0 +1,78 @@
+{
+  "required": {
+    "numpy": "2.3.4",
+    "PyYAML": "6.0.3",
+    "pyarrow": "22.0.0",
+    "filelock": "3.21.2"
+  },
+  "stock": {
+    "packages": {
+      "PyYAML": "6.0.3",
+      "filelock": "4.2.4",
+      "numpy": "2.1.3",
+      "pyarrow": "23.0.1",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "triton": "3.6.0"
+    },
+    "torch": "/usr/local/lib/python3.13/dist-packages/torch/__init__.py"
+  },
+  "overlay_needed": {
+    "numpy": "2.3.4",
+    "pyarrow": "22.0.0",
+    "filelock": "3.21.2"
+  },
+  "wheels": {
+    "filelock": {
+      "file": "filelock-3.21.2-py3-none-any.whl",
+      "version": "3.21.2",
+      "sha256": "d6cd4dbef3e1bb63bc16500fc5aa100f16e405bbff3fb4231711851be50c1560",
+      "requires_dist": []
+    },
+    "numpy": {
+      "file": "numpy-2.3.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "2.3.4",
+      "sha256": "fc8a63918b04b8571789688b2780ab2b4a33ab44bfe8ccea36d3eba51228c953",
+      "requires_dist": []
+    },
+    "pyarrow": {
+      "file": "pyarrow-22.0.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "version": "22.0.0",
+      "sha256": "e0a15757fccb38c410947df156f9749ae4a3c89b2393741a50521f39a8cf202a",
+      "requires_dist": []
+    }
+  },
+  "status": "PASS",
+  "tests": {
+    "numpy_torch_bridge": "PASS",
+    "parquet_zstd_and_lock": "PASS",
+    "m1_source_imports": "PASS"
+  },
+  "imported": {
+    "numpy": {
+      "version": "2.3.4",
+      "origin": "/kaggle/working/TinyFault/M1_CIFAR10/runtime/m1-deps-17gw8j1i/site/numpy/__init__.py"
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "origin": "/usr/local/lib/python3.13/dist-packages/yaml/__init__.py"
+    },
+    "filelock": {
+      "version": "3.21.2",
+      "origin": "/kaggle/working/TinyFault/M1_CIFAR10/runtime/m1-deps-17gw8j1i/site/filelock/__init__.py"
+    },
+    "pyarrow": {
+      "version": "22.0.0",
+      "origin": "/kaggle/working/TinyFault/M1_CIFAR10/runtime/m1-deps-17gw8j1i/site/pyarrow/__init__.py"
+    },
+    "torch": {
+      "version": "2.11.0+cu130",
+      "origin": "/usr/local/lib/python3.13/dist-packages/torch/__init__.py"
+    }
+  },
+  "arrow_optional_pandas": {
+    "version": "2.3.3",
+    "origin": "/usr/local/lib/python3.13/dist-packages/pandas/__init__.py"
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "status": "COMPLETE",
+  "expected_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "completed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "remaining_seeds": [],
+  "per_seed": [
+    {
+      "seed": 0,
+      "run_id": "M1-s0-0b010565f967",
+      "status": "complete",
+      "parquet_status": "complete",
+      "best_epoch": 194,
+      "validation_accuracy": 0.8962,
+      "test_accuracy": 0.8906,
+      "train_seconds": 2921.2663805049997,
+      "test_ledger": {
+        "identity": {
+          "best_epoch": 194,
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "run_id": "M1-s0-0b010565f967"
+        },
+        "metric": 0.8906,
+        "status": "complete"
+      },
+      "last_checkpoint": {
+        "path": "checkpoints/M1-s0-0b010565f967/last.pt",
+        "sha256": "4dd82e5ef660a54b5260701bf2190d8a534f57b9b2f9865999d9119c5ed81c87",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s0-0b010565f967",
+        "identity": {
+          "seed": 0,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 0,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.8962,
+          "best_epoch": 194,
+          "train_seconds": 2921.2663805049997,
+          "status": "complete",
+          "test_metric": 0.8906
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      },
+      "best_checkpoint": {
+        "path": "checkpoints/M1-s0-0b010565f967/best.pt",
+        "sha256": "be8a4bd394dd1290587fdce30ead2c5fc7811bb1f54e360685ed39b1c9dcee5a",
+        "bytes": 676619,
+        "checkpoint_version": 1,
+        "run_id": "M1-s0-0b010565f967",
+        "identity": {
+          "seed": 0,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 0,
+          "epoch": 194,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 194,
+          "global_step": 68288,
+          "best_metric": 0.8962,
+          "best_epoch": 194,
+          "train_seconds": 2833.3704475940003,
+          "status": "running",
+          "test_metric": null
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "run_id": "M1-s1-3cfd86029f10",
+      "status": "complete",
+      "parquet_status": "complete",
+      "best_epoch": 192,
+      "validation_accuracy": 0.8932,
+      "test_accuracy": 0.8868,
+      "train_seconds": 3007.8850896960003,
+      "test_ledger": {
+        "identity": {
+          "best_epoch": 192,
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "run_id": "M1-s1-3cfd86029f10"
+        },
+        "metric": 0.8868,
+        "status": "complete"
+      },
+      "last_checkpoint": {
+        "path": "checkpoints/M1-s1-3cfd86029f10/last.pt",
+        "sha256": "55e66a0e989b6caf19dab3654412be143250372a517e22a90018b5512db96cd1",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s1-3cfd86029f10",
+        "identity": {
+          "seed": 1,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 1,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.8932,
+          "best_epoch": 192,
+          "train_seconds": 3007.8850896960003,
+          "status": "complete",
+          "test_metric": 0.8868
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      },
+      "best_checkpoint": {
+        "path": "checkpoints/M1-s1-3cfd86029f10/best.pt",
+        "sha256": "720fbb4a5f0ca4707eb3592ffd136f4e69afabf747f29509a40a2983b005ed9d",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s1-3cfd86029f10",
+        "identity": {
+          "seed": 1,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 1,
+          "epoch": 192,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 192,
+          "global_step": 67584,
+          "best_metric": 0.8932,
+          "best_epoch": 192,
+          "train_seconds": 2889.114085601,
+          "status": "running",
+          "test_metric": null
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "run_id": "M1-s2-d02a13c4f5a3",
+      "status": "complete",
+      "parquet_status": "complete",
+      "best_epoch": 199,
+      "validation_accuracy": 0.899,
+      "test_accuracy": 0.8921,
+      "train_seconds": 3014.584886664,
+      "test_ledger": {
+        "identity": {
+          "best_epoch": 199,
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "run_id": "M1-s2-d02a13c4f5a3"
+        },
+        "metric": 0.8921,
+        "status": "complete"
+      },
+      "last_checkpoint": {
+        "path": "checkpoints/M1-s2-d02a13c4f5a3/last.pt",
+        "sha256": "cd445657fd13e7c0f6bf87c70d1d6f0f0cf93cb5acdfe417a745dcc5fa220e35",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s2-d02a13c4f5a3",
+        "identity": {
+          "seed": 2,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 2,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.899,
+          "best_epoch": 199,
+          "train_seconds": 3014.584886664,
+          "status": "complete",
+          "test_metric": 0.8921
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      },
+      "best_checkpoint": {
+        "path": "checkpoints/M1-s2-d02a13c4f5a3/best.pt",
+        "sha256": "76b37f0da229b9338b925d5a17121821839d682880bc11a1caaf77ba7af09d6b",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s2-d02a13c4f5a3",
+        "identity": {
+          "seed": 2,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 2,
+          "epoch": 199,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 199,
+          "global_step": 70048,
+          "best_metric": 0.899,
+          "best_epoch": 199,
+          "train_seconds": 2998.370218631,
+          "status": "running",
+          "test_metric": null
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "run_id": "M1-s3-a666a2c9d872",
+      "status": "complete",
+      "parquet_status": "complete",
+      "best_epoch": 199,
+      "validation_accuracy": 0.895,
+      "test_accuracy": 0.8893,
+      "train_seconds": 3015.959135737,
+      "test_ledger": {
+        "identity": {
+          "best_epoch": 199,
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "run_id": "M1-s3-a666a2c9d872"
+        },
+        "metric": 0.8893,
+        "status": "complete"
+      },
+      "last_checkpoint": {
+        "path": "checkpoints/M1-s3-a666a2c9d872/last.pt",
+        "sha256": "90820a2c32b1cdefacc292fef5deb99368d0d70fae599cf48828fdf6f4bba25e",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s3-a666a2c9d872",
+        "identity": {
+          "seed": 3,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 3,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.895,
+          "best_epoch": 199,
+          "train_seconds": 3015.959135737,
+          "status": "complete",
+          "test_metric": 0.8893
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      },
+      "best_checkpoint": {
+        "path": "checkpoints/M1-s3-a666a2c9d872/best.pt",
+        "sha256": "f48620c3e6d6ef0a3efb66c3b6aea716bc67ad5f7107c9dcbccbf2f5b5fc61d9",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s3-a666a2c9d872",
+        "identity": {
+          "seed": 3,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 3,
+          "epoch": 199,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 199,
+          "global_step": 70048,
+          "best_metric": 0.895,
+          "best_epoch": 199,
+          "train_seconds": 2999.783708631,
+          "status": "running",
+          "test_metric": null
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "run_id": "M1-s4-dd3b5bfc5f0d",
+      "status": "complete",
+      "parquet_status": "complete",
+      "best_epoch": 200,
+      "validation_accuracy": 0.8894,
+      "test_accuracy": 0.8857,
+      "train_seconds": 3012.8516036329984,
+      "test_ledger": {
+        "identity": {
+          "best_epoch": 200,
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "run_id": "M1-s4-dd3b5bfc5f0d"
+        },
+        "metric": 0.8857,
+        "status": "complete"
+      },
+      "last_checkpoint": {
+        "path": "checkpoints/M1-s4-dd3b5bfc5f0d/last.pt",
+        "sha256": "7675e350a76545bea51f9d46621d06b2a20983c5250c762144003c91faf35313",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s4-dd3b5bfc5f0d",
+        "identity": {
+          "seed": 4,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 4,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.8894,
+          "best_epoch": 200,
+          "train_seconds": 3012.8516036329984,
+          "status": "complete",
+          "test_metric": 0.8857
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      },
+      "best_checkpoint": {
+        "path": "checkpoints/M1-s4-dd3b5bfc5f0d/best.pt",
+        "sha256": "f287307868da6009b177d30e819cc6ff9ba702d4dd9ff47e2f2cfed32d9d47e0",
+        "bytes": 676683,
+        "checkpoint_version": 1,
+        "run_id": "M1-s4-dd3b5bfc5f0d",
+        "identity": {
+          "seed": 4,
+          "seed_protocol": "five",
+          "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+          "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+          "is_synthetic": false,
+          "effective_epochs": 200,
+          "device": "cuda",
+          "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+          "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+          "git_dirty": true,
+          "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+          "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+          "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2"
+        },
+        "sampler": {
+          "size": 45000,
+          "batch_size": 128,
+          "seed": 4,
+          "epoch": 200,
+          "cursor": 0
+        },
+        "state": {
+          "epoch": 200,
+          "global_step": 70400,
+          "best_metric": 0.8894,
+          "best_epoch": 200,
+          "train_seconds": 3011.766503507999,
+          "status": "running",
+          "test_metric": null
+        },
+        "checkpoint_keys": [
+          "checkpoint_version",
+          "config",
+          "git_sha",
+          "identity",
+          "loader_rng",
+          "model",
+          "optimizer",
+          "rng",
+          "run_id",
+          "sampler",
+          "scheduler",
+          "state"
+        ]
+      }
+    }
+  ],
+  "aggregates": [
+    {
+      "protocol_version": "phase0-v1.0.0",
+      "seed_protocol": "five",
+      "model_id": "M1",
+      "dataset_version": "official-python",
+      "metric_name": "accuracy",
+      "config_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+      "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+      "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+      "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+      "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+      "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+      "device": "cuda",
+      "n": 5,
+      "ddof": 1,
+      "validation_mean": 0.89456,
+      "validation_sample_variance": 1.2768000000000134e-05,
+      "validation_sample_std": 0.003573233829460386,
+      "test_mean": 0.8889,
+      "test_sample_variance": 6.984999999999854e-06,
+      "test_sample_std": 0.0026429150572804747,
+      "validation_seed_std_below_0_01": true
+    }
+  ],
+  "parquet": "/kaggle/working/TinyFault/M1_CIFAR10/metrics/experiments.parquet",
+  "campaign_identity": {
+    "model": "M1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seed_protocol": "five",
+    "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+    "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+    "source": {
+      "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+      "git_dirty": true,
+      "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1"
+    },
+    "source_manifest_sha256": "8aae7df2c3376d972707d81e622325aab4a37d4e0a52bcc30dc0e16042889105",
+    "cifar10_manifest_sha256": "8e1ff340994fc51bea154b50e11179e6b5f145c967931ff053cc4329e2ee0fa4",
+    "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+    "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+    "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+    "checkpoint_interval_seconds": 600,
+    "device": "cuda",
+    "device_index": 0
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "downloader_manifest_sha256": "8e1ff340994fc51bea154b50e11179e6b5f145c967931ff053cc4329e2ee0fa4",
+  "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+  "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+  "loader_manifest_sha256": {
+    "cifar10/manifest.json": "13515901370f0009edb33b4799c0ce165ef5d3ac2e2cb70bd39d5ddd1b9cf18b",
+    "cifar10/test.json": "f39c53b70f435c02418c44d9d3d7275b715ce680ac937e2e305108473eaa4f85",
+    "cifar10/train.json": "b1eb47488aa29047b35d3a01e1b5fae386b13dcbf100ed801e3f01de1571ab9d",
+    "cifar10/validation.json": "36edb48c8d8fc7cf644cac627c286f494d700a8b9a0c53291a28c701d0d08e7c"
+  },
+  "counts": {
+    "train": 45000,
+    "validation": 5000,
+    "test": 10000
+  },
+  "class_counts": {
+    "train": [
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500
+    ],
+    "validation": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "test": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "normalization": {
+    "mean": [
+      0.4910013064236111,
+      0.48183845392497276,
+      0.446341273999183
+    ],
+    "std": [
+      0.24705247453054868,
+      0.24352984198452393,
+      0.2614912122298743
+    ],
+    "ddof": 0,
+    "fit_split": "train",
+    "positions_per_channel": 46080000,
+    "eps": 1e-08
+  },
+  "batch_shapes": {
+    "train": {
+      "features": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "labels": [
+        128
+      ],
+      "feature_dtype": "torch.float32",
+      "label_dtype": "torch.int64"
+    },
+    "validation": {
+      "features": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "labels": [
+        128
+      ],
+      "feature_dtype": "torch.float32",
+      "label_dtype": "torch.int64"
+    },
+    "test": {
+      "features": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "labels": [
+        128
+      ],
+      "feature_dtype": "torch.float32",
+      "label_dtype": "torch.int64"
+    }
+  },
+  "same_seed_batches_equal": true,
+  "diagnostic_seed": 0
+}

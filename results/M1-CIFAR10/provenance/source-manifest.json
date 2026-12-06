@@ -1,0 +1,371 @@
+{
+  "platform": "kaggle",
+  "created_utc": "2026-12-04T20:08:40.958131+00:00",
+  "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+  "git_branch": "main",
+  "git_status": " M README.md\n M docs/phase1-report.md\n M src/tinyfault/cli.py\n M src/tinyfault/datasets/__init__.py\n M src/tinyfault/evaluation/aggregate.py\n M src/tinyfault/models/__init__.py\n M src/tinyfault/training/engine.py\n M src/tinyfault/utils/provenance.py\n M tests/test_config.py\n?? .dockerignore\n?? Dockerfile.cpu\n?? Dockerfile.gpu\n?? colab/\n?? compose.yaml\n?? docs/colab-phase4.md\n?? docs/colab-preflight.md\n?? docs/kaggle-migration-report.md\n?? docs/kaggle-migration.md\n?? docs/phase1b-command-log.txt\n?? docs/phase1b-cpu-acceptance.json\n?? docs/phase1b-host-test-output.txt\n?? docs/phase2-report.md\n?? docs/phase3-report.md\n?? docs/phase4-report.md\n?? kaggle/\n?? manifests/\n?? phase1-report.md\n?? scripts/colab_preflight.py\n?? scripts/docker_phase1b.py\n?? scripts/docker_resume_check.py\n?? scripts/kaggle_diagnostic.py\n?? scripts/kaggle_export.py\n?? scripts/kaggle_preflight.py\n?? scripts/kaggle_transfer.py\n?? scripts/package_colab.py\n?? scripts/source_transfer.py\n?? scripts/training_sanity.py\n?? scripts/validate_datasets.py\n?? scripts/verify_models.py\n?? src/tinyfault/datasets/cifar10.py\n?? src/tinyfault/datasets/common.py\n?? src/tinyfault/datasets/har.py\n?? src/tinyfault/datasets/mitbih.py\n?? src/tinyfault/datasets/toycar.py\n?? src/tinyfault/models/reference.py\n?? src/tinyfault/models/verify.py\n?? src/tinyfault/training/reference.py\n?? tests/test_colab_preflight.py\n?? tests/test_datasets.py\n?? tests/test_kaggle.py\n?? tests/test_models.py\n?? tests/test_sanity.py\n",
+  "files": {
+    ".python-version": {
+      "bytes": 8,
+      "sha256": "f01d748a75eb195e6fd73201279bfb23f09036ddd360eb3e9ff40ef042acbc8a"
+    },
+    "README.md": {
+      "bytes": 19402,
+      "sha256": "1acace2e58ca8c9bb0740a967dfe4bd51847eed564dab6432fb2bedd3389d901"
+    },
+    "colab/tinyfault_cuda_preflight.ipynb": {
+      "bytes": 13007,
+      "sha256": "20039144f678cc156d7ecca700d7c3f4f8ff94a5aae89a90db73c09c66d400c1"
+    },
+    "configs/_base.yaml": {
+      "bytes": 1274,
+      "sha256": "10e5a968a3e55843ebee68a73affc9f0ddebf074eb3a42099a64dc6f38f95957"
+    },
+    "configs/m1_resnet8.yaml": {
+      "bytes": 1993,
+      "sha256": "258ad5d005dd1e0e28dbd874d4696b0ca1257982242b3fe3359964203f5b3d9f"
+    },
+    "configs/m2_dscnn.yaml": {
+      "bytes": 2598,
+      "sha256": "e9ac420caabc6dd9084540e64e1a3f082af44c57e76668cb37258796c6282097"
+    },
+    "configs/m3_autoencoder.yaml": {
+      "bytes": 1943,
+      "sha256": "d80363ff55fd4438134c6d7235d0c6610ea7fe646fe19e2ee23e9dff2877e142"
+    },
+    "configs/m4_har_cnn.yaml": {
+      "bytes": 1763,
+      "sha256": "0627b6531e03884b6fc9c82ec6c460d3081e2d09762f059de72dc7f7ab1d3680"
+    },
+    "configs/m5_mitbih_cnn.yaml": {
+      "bytes": 3120,
+      "sha256": "46d259210541ad93312868c4cdc0b5524cbd8c5ad6ce0ab9578ea1e45cb30a1a"
+    },
+    "docs/colab-preflight.md": {
+      "bytes": 11742,
+      "sha256": "70a8e6d361ce7e1ecb4e0154acc8aacc17c6e6e87b17635d4d33554423280b7f"
+    },
+    "docs/kaggle-migration-report.md": {
+      "bytes": 11353,
+      "sha256": "5873a440c9c920f5aeb161d5f4a2279f447f0533114136d0dc8a9da4db78fc4e"
+    },
+    "docs/kaggle-migration.md": {
+      "bytes": 12872,
+      "sha256": "94cda223ce6a144e71772867557f11f11bd4af90dddd28af12bd711b3db37d6d"
+    },
+    "docs/phase0-spec-v1.md": {
+      "bytes": 34885,
+      "sha256": "81786612d3c25486c4ec4a85a3de217e8ad6fe7903d9cd413b55076422190724"
+    },
+    "docs/phase2-report.md": {
+      "bytes": 13378,
+      "sha256": "89420906f289710d2dbe1290dd56aaaaf8ed9d0150c1b79aa7415db0e4830e25"
+    },
+    "docs/phase3-report.md": {
+      "bytes": 8455,
+      "sha256": "7b2223612e7c8b6018c61be7712cd602ae9d639d83d076f0cd4fba53e6ea9d55"
+    },
+    "docs/phase4-report.md": {
+      "bytes": 19219,
+      "sha256": "d2745a2cbb24743b9b47067baf4839e7abbfc6d165f464a8d2bdaa7796d819c9"
+    },
+    "docs/specification-issues.md": {
+      "bytes": 4782,
+      "sha256": "265de2b698cbfd0664ac05c873b838e78d37ec3886f93eb37de7c5b9caadf973"
+    },
+    "docs/week1-plan.md": {
+      "bytes": 8366,
+      "sha256": "ec0ea2b3457a007b2fb3e214b42a187182c5e2c5586652b4355419659c156721"
+    },
+    "environment.yml": {
+      "bytes": 167,
+      "sha256": "e799017218490769e66fbda2a72a12f6ec502cc496227906c4a785edddaae334"
+    },
+    "kaggle/dataset-reference.json": {
+      "bytes": 5212,
+      "sha256": "9a9e01fa202c2414dda2d227a04e66a060b319914ec72fa102a1ece8972f07d7"
+    },
+    "kaggle/tinyfault_kaggle_preflight.ipynb": {
+      "bytes": 14927,
+      "sha256": "9e08f82e9f8718e3b4863c5b2f0a4664742731d6dd5a5adb00e951a179e43acd"
+    },
+    "pyproject.toml": {
+      "bytes": 489,
+      "sha256": "a2970e7312f52c2c74511cd6dac63893724328fba52ffa6ba1a45958f8938483"
+    },
+    "requirements/cloud-cu126.txt": {
+      "bytes": 123,
+      "sha256": "4d924d2a34a4d6fb08d807878e0fdca55ade965797c5f91544a88cca32e6d121"
+    },
+    "requirements/constraints.txt": {
+      "bytes": 257,
+      "sha256": "529c2170427d4d7f3fa543400940b75a1e9a64f6e96d8c2e25100a210a72fcad"
+    },
+    "requirements/core.txt": {
+      "bytes": 165,
+      "sha256": "a02fda9ec9a53a800928272d912865dbf219006956f15199e00d83af2fcda0d5"
+    },
+    "requirements/data-phase2.txt": {
+      "bytes": 146,
+      "sha256": "ffde7566dd7f25f616e13ffed2c37f2eb4d7b83164f90e0be4006c1ea984d9ef"
+    },
+    "requirements/dev.txt": {
+      "bytes": 27,
+      "sha256": "a5477d5567c3bd16ee2d7912181795cc5adaca9d5711816fe491152d80363fee"
+    },
+    "requirements/local.txt": {
+      "bytes": 65,
+      "sha256": "7f32566f9f81848b9e0e14d067970e16a5274321d239b0c66873a58175daf6e0"
+    },
+    "scripts/_bootstrap.py": {
+      "bytes": 188,
+      "sha256": "282645891e5e2e175d5aae94e06944815c0ec8ec98cbf6fb26b3741754c2dda7"
+    },
+    "scripts/aggregate.py": {
+      "bytes": 1053,
+      "sha256": "2aaa5af24e2b1dbe277f84387e590738887113933351677e0c8b4906b0ffdde9"
+    },
+    "scripts/capture_environment.py": {
+      "bytes": 865,
+      "sha256": "752265f7a7184f82d9cf4c764bbccb5e7352c6a36ae0d2b47e3d5841df0831eb"
+    },
+    "scripts/colab_preflight.py": {
+      "bytes": 17436,
+      "sha256": "91e4c44a9af9b1a242c6e8dbe0d5f4c9ce553ee4c8cf5c16cdc753232d4bb60c"
+    },
+    "scripts/docker_phase1b.py": {
+      "bytes": 6274,
+      "sha256": "04cbb2bb1c9301cd0119e1b94726b6241f062a042a5aa2319ae7306aad0d3b67"
+    },
+    "scripts/docker_resume_check.py": {
+      "bytes": 2531,
+      "sha256": "90d869b4d0c41b394d9db06eb02aa5bf1b6d8288810ac51f1b1df21a1c5da6d7"
+    },
+    "scripts/kaggle_diagnostic.py": {
+      "bytes": 6673,
+      "sha256": "965fda2c8c40abfc534d767d8caa1277bb8d6bc17d7e1e4b047b96de7b7ae43a"
+    },
+    "scripts/kaggle_export.py": {
+      "bytes": 4051,
+      "sha256": "03d052bbb088cea0e91d15c80b9bff1ab61589893c08d008641f13ac16e825d2"
+    },
+    "scripts/kaggle_preflight.py": {
+      "bytes": 14934,
+      "sha256": "8d31435fc4acd1b16fcb656a65eaa22aa9ec579a8c15a584ca889fe03a4baac2"
+    },
+    "scripts/kaggle_transfer.py": {
+      "bytes": 5121,
+      "sha256": "af4d551c24f3fa5f0625e8f2ad07d916e100d0cfa256aba41682000caa77057d"
+    },
+    "scripts/package_colab.py": {
+      "bytes": 3774,
+      "sha256": "26cab978e104655f76885abdb482cdbce8e41617f14dfef0bdd0c4d3ffbbeb1b"
+    },
+    "scripts/preflight.py": {
+      "bytes": 2363,
+      "sha256": "a21f410febfdc528dee36d126e2de8c67b28f229fa614fee9b4dcd7f48bc18f8"
+    },
+    "scripts/source_transfer.py": {
+      "bytes": 2660,
+      "sha256": "ce53117f4b55dab3b9681454576b7dcc6938adb72bd25d2af4fa50dfe09800f2"
+    },
+    "scripts/training_sanity.py": {
+      "bytes": 10631,
+      "sha256": "efeaf4e8f5b43a1af5b72ee6556f3c5671fb44380d9e04db9ab875f8b2d35acb"
+    },
+    "scripts/validate_datasets.py": {
+      "bytes": 4407,
+      "sha256": "333c7f33c7d17551eea88c62b6a4454d11f6832eaf928a9fef6fa58127a08f4a"
+    },
+    "scripts/verify_models.py": {
+      "bytes": 2823,
+      "sha256": "6f0be99089166a4740eb479bef6f5c66343493e0a20fca54696c0fc929f482c5"
+    },
+    "scripts/verify_phase1.py": {
+      "bytes": 787,
+      "sha256": "b1d5ba494bb874228eba0e877392361e027c2e02e4f4428e3aa43c2abd8a8c1f"
+    },
+    "src/tinyfault/__init__.py": {
+      "bytes": 108,
+      "sha256": "d1b046e21faa13d80aaecac37858343553148fcb02882b7659cd78ed9b3609b2"
+    },
+    "src/tinyfault/cli.py": {
+      "bytes": 5019,
+      "sha256": "31250b2db44990c0f9c73ef24a1cdd223ab4f9436384a1f5027d815a1a60d0ae"
+    },
+    "src/tinyfault/config.py": {
+      "bytes": 5264,
+      "sha256": "cd8b082a853fd7d3c5ba4fe2caf8cd0374c4040c2f16953e087ed91d0f148545"
+    },
+    "src/tinyfault/datasets/__init__.py": {
+      "bytes": 1473,
+      "sha256": "dbc91626915c433f5bca5c44e5149966b2e6cf008443837a3a0806c5c45f3be1"
+    },
+    "src/tinyfault/datasets/cifar10.py": {
+      "bytes": 3495,
+      "sha256": "5d5e4df8bafd279e8ccd11a7828fd8a6cebfe30a872d6674920c634a64e3e0c8"
+    },
+    "src/tinyfault/datasets/common.py": {
+      "bytes": 4711,
+      "sha256": "f89a8f29e3aa87f1b5781dd0f6cf2b63626b3ba15fd395633503e801140bd035"
+    },
+    "src/tinyfault/datasets/har.py": {
+      "bytes": 3197,
+      "sha256": "98215eacd3e9431e853e6ea65cbfc2b612830d4879f180d4ff373452618f4a9b"
+    },
+    "src/tinyfault/datasets/mitbih.py": {
+      "bytes": 4629,
+      "sha256": "5ba67446ce0954c5199657ed34829de35f4be798fd28c87a9dccf0c33dd7efa0"
+    },
+    "src/tinyfault/datasets/toycar.py": {
+      "bytes": 6883,
+      "sha256": "f6f5079dfb19618de5e37678bec4d8ec87752dfa1c005364b3b5390627b41d15"
+    },
+    "src/tinyfault/evaluation/__init__.py": {
+      "bytes": 86,
+      "sha256": "352afd8107a3d515417465087dcde4f49269e24e1892b923a710d8d5bf10d134"
+    },
+    "src/tinyfault/evaluation/aggregate.py": {
+      "bytes": 2056,
+      "sha256": "13a36b155378b69226bb3591ec45017809fd32f36e9118a5211afe49375b27f0"
+    },
+    "src/tinyfault/evaluation/once.py": {
+      "bytes": 1083,
+      "sha256": "50d0853f0373c0c31d48040852134e35a275ea1d9fa3768fff785b42a40e2707"
+    },
+    "src/tinyfault/models/__init__.py": {
+      "bytes": 526,
+      "sha256": "5396a7108b10cf0cb76bfc71d5b52a623d56d365bbdb4b20565f508533c2209d"
+    },
+    "src/tinyfault/models/reference.py": {
+      "bytes": 3966,
+      "sha256": "725612b1d06fead47b051ca4c67caa8723704ade2de0d2983f80ca2e1040e7b5"
+    },
+    "src/tinyfault/models/verify.py": {
+      "bytes": 1508,
+      "sha256": "00a696b4fec9222de15906622f17482e68a16ebca88bed15393d2cbfd19c3cda"
+    },
+    "src/tinyfault/spec_contract.json": {
+      "bytes": 651,
+      "sha256": "3703b72fdb629c5763771539609979b06b0b43b46976db01ee7de4364a20ea32"
+    },
+    "src/tinyfault/tracking/__init__.py": {
+      "bytes": 58,
+      "sha256": "f98256adc58f4e9b045c73512a4b2d7abe2a2b467d41cb073a305efbd5de0916"
+    },
+    "src/tinyfault/tracking/events.py": {
+      "bytes": 973,
+      "sha256": "6d75fe9f98a0678744496f90bc9f2584fe752aa9d3ba7e2936396144848ade28"
+    },
+    "src/tinyfault/tracking/parquet.py": {
+      "bytes": 4275,
+      "sha256": "9ac5f62013550610e948f11fbdca118d3d2bd9d613d3f1277c095740e339b816"
+    },
+    "src/tinyfault/training/__init__.py": {
+      "bytes": 56,
+      "sha256": "cd676219c71d5feb2ea1277e19b380842c7e55488180a6b5867ae1b01f099b35"
+    },
+    "src/tinyfault/training/checkpoint.py": {
+      "bytes": 1074,
+      "sha256": "e746e0554a461bed9ec25d2da78e139f5881bd61e35274481960980dfc58b0b9"
+    },
+    "src/tinyfault/training/engine.py": {
+      "bytes": 16401,
+      "sha256": "2ad534394384cd429805f06354ba66e0ddaaccf4f3bbeda475d18014602ec78f"
+    },
+    "src/tinyfault/training/optim.py": {
+      "bytes": 2985,
+      "sha256": "3758a35f8df1609e4da1d0ed73e92a5cd807361c1551d5d2bccc79ec713823e9"
+    },
+    "src/tinyfault/training/reference.py": {
+      "bytes": 2763,
+      "sha256": "fcefb602a44f5e2cde3d28160b52408d6edd4eb845e6db4bc419bab09787925f"
+    },
+    "src/tinyfault/training/sampler.py": {
+      "bytes": 2241,
+      "sha256": "486f609f566b6620adf123458d637ad90e6c43a4aebbe14466e9692a4d203f1e"
+    },
+    "src/tinyfault/training/smoke.py": {
+      "bytes": 1194,
+      "sha256": "358b8c73a657d1c7f487fa11066d330f654ae767105c6d3404289b9fbbd412fb"
+    },
+    "src/tinyfault/utils/__init__.py": {
+      "bytes": 71,
+      "sha256": "242fc273a96c9270bc3664128b5fee555db4075a12db7542f46251c256e1ad46"
+    },
+    "src/tinyfault/utils/io.py": {
+      "bytes": 935,
+      "sha256": "8a0438fabb4d0a074081e7a21304457576a6a348bebaf079a181f5ae1badfe65"
+    },
+    "src/tinyfault/utils/precision.py": {
+      "bytes": 1787,
+      "sha256": "94ea767093dcdc2b63b9835863551407a7cd5dc50ad9cc345259174aee7ab1df"
+    },
+    "src/tinyfault/utils/provenance.py": {
+      "bytes": 3846,
+      "sha256": "345040c303351869289595ec028dee9d7d23779ae740d42697d8d614b44e27bd"
+    },
+    "src/tinyfault/utils/seeds.py": {
+      "bytes": 1618,
+      "sha256": "39fc6d0fe4e03d7bfc6358e3ef6fb129de9b023ad89d59b1f221e1dd179b2b58"
+    },
+    "tests/common.py": {
+      "bytes": 2376,
+      "sha256": "9d8d73e5e0117052a0cfc4d8ee934fffa8944fb9745eea852442658948ad6066"
+    },
+    "tests/fixtures/interrupt_worker.py": {
+      "bytes": 994,
+      "sha256": "7d206ee143890d6220ee6cb7fdf1ca0d31c3ef892226ee386d345d39f1cbf038"
+    },
+    "tests/test_checkpoint.py": {
+      "bytes": 8195,
+      "sha256": "e06036403cf240cb91a838a6ce3e6847e1c1a700960b828d61b6b7a2e3be7973"
+    },
+    "tests/test_colab_preflight.py": {
+      "bytes": 5549,
+      "sha256": "d2a8e7e4cba40d03c43f8026fabcd0ae83962423bd080fd9833abb8e548e45b5"
+    },
+    "tests/test_config.py": {
+      "bytes": 6167,
+      "sha256": "9f18225a8dd7a1c5777a84fe6e50b14f61137ae718c47fbe9f615d67f719a9be"
+    },
+    "tests/test_datasets.py": {
+      "bytes": 6271,
+      "sha256": "d7ebbfb2a49494d46dc659a3be84361331f6228e8599dfb1b06399b502a17db9"
+    },
+    "tests/test_kaggle.py": {
+      "bytes": 6250,
+      "sha256": "e8436a00686897568b675b4577e18dd26c4c41ef3e2174d61b5b85ab22b46661"
+    },
+    "tests/test_models.py": {
+      "bytes": 6539,
+      "sha256": "bd231a074179520fede68d3789c264e9ce140019c17aeb34995c9cffb9ae7b75"
+    },
+    "tests/test_reproducibility.py": {
+      "bytes": 5562,
+      "sha256": "c67a126db75a38d76c30b7b6e2395a6bc4461ccfb0c756e4356f6cd769d2498c"
+    },
+    "tests/test_sanity.py": {
+      "bytes": 1552,
+      "sha256": "3cb672b831787a6067037ba358b0457fc2b5a06b0dee95defa73a313e0fa5e61"
+    },
+    "tests/test_tracking.py": {
+      "bytes": 6829,
+      "sha256": "56a41ac32a3445891a13d09c20539333dfb427a866fd5304ef17ef245e4363fe"
+    },
+    "train.py": {
+      "bytes": 331,
+      "sha256": "5b646d698f8a2dacdc06afb93c89d519843a319e168433d7ef737a706176b473"
+    }
+  },
+  "storage_plan": {
+    "file_count": 88,
+    "source_bytes": 419856,
+    "available_bytes": 200294400,
+    "required_bytes": 17623056,
+    "temporary_copy_bytes": 0,
+    "sufficient_space": true,
+    "dataset_bytes": 0
+  },
+  "git_dirty": true
+}

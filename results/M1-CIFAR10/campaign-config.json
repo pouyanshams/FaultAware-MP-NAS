@@ -1,0 +1,26 @@
+{
+  "model": "M1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed_protocol": "five",
+  "config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+  "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+  "source": {
+    "git_sha": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+    "git_dirty": true,
+    "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1"
+  },
+  "source_manifest_sha256": "8aae7df2c3376d972707d81e622325aab4a37d4e0a52bcc30dc0e16042889105",
+  "cifar10_manifest_sha256": "8e1ff340994fc51bea154b50e11179e6b5f145c967931ff053cc4329e2ee0fa4",
+  "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+  "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+  "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+  "checkpoint_interval_seconds": 600,
+  "device": "cuda",
+  "device_index": 0
+}
