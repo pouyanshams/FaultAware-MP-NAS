@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import numpy as np
 import torch
 from tinyfault.config import load_config
 from tinyfault.tracking.parquet import validate_record
@@ -75,6 +76,8 @@ def record(seed=0, protocol="five", synthetic=False):
 def assert_nested_equal(test, a, b):
     if isinstance(a, torch.Tensor):
         test.assertTrue(torch.equal(a, b))
+    elif isinstance(a, np.ndarray):
+        np.testing.assert_array_equal(a, b)
     elif isinstance(a, dict):
         test.assertEqual(a.keys(), b.keys())
         for key in a:

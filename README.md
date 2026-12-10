@@ -17,7 +17,7 @@ Full training is disabled by default. To launch the five-seed campaign, set `RUN
 | Model | Dataset | Validation metric | Frozen config |
 |---|---|---|---|
 | M1 ResNet8 | CIFAR-10 | Top-1 accuracy | [M1](configs/m1_resnet8.yaml) |
-| M2 DS-CNN | Speech Commands V2 (real loader pending) | Top-1 accuracy | [M2](configs/m2_dscnn.yaml) |
+| M2 DS-CNN | Speech Commands V2 (official-data validation pending) | Top-1 accuracy | [M2](configs/m2_dscnn.yaml) |
 | M3 fully connected autoencoder | ToyCar | Mean per-machine ROC-AUC | [M3](configs/m3_autoencoder.yaml) |
 | M4 1D CNN | UCI HAR | Six-class macro-F1 | [M4](configs/m4_har_cnn.yaml) |
 | M5 1D CNN | MIT-BIH Arrhythmia | N/S/V/F macro-F1 | [M5](configs/m5_mitbih_cnn.yaml) |
@@ -58,6 +58,17 @@ python train.py --config configs/m1_resnet8.yaml --dry-run
 
 The dry run verifies the configuration and reports the default seed plan, 0–4. A real CLI run requires a read-only dataset root outside the checkout via `--data-root` or `TINYFAULT_DATA_ROOT`. Compare regenerated dataset manifests with the [canonical split and preprocessing records](manifests/phase2/). The [Phase 1 report](docs/phase1-report.md) preserves the earlier environment setup and Docker verification evidence.
 
+Native CPU and `--device mps` are approved for the remaining model campaigns. Select one validated backend and runtime per model cohort. MPS requires a native process with Metal access and CPU fallback and fast math disabled. ToyCar can reuse versioned per-clip features across processes via `--processed-root <cache-directory>`.
+
+Validate an extracted Speech Commands v0.02 corpus before starting M2. The command accepts either the extraction root or a parent containing a `speech_commands_v0.02` or `Speech_Commands_V2` directory.
+
+```bash
+python scripts/validate_datasets.py --models m2_dscnn \
+  --raw-root /path/to/dataset-root \
+  --manifest-root /path/to/diagnostics/manifests \
+  --output /path/to/diagnostics/speech-commands-validation.json
+```
+
 ### Explicit synthetic smoke test
 
 This tests the checkpoint and Parquet workflow with a small synthetic fixture excluded from benchmark aggregation. Run both commands against the same fresh output directory and substitute the run ID printed by the first command.
@@ -81,6 +92,9 @@ For real runs the engine saves at 600-second safe optimizer boundaries and at ad
 | Dataset validation and split integrity | [Phase 2 report](docs/phase2-report.md) |
 | Reference architecture validation | [Phase 3 report](docs/phase3-report.md) |
 | Bounded reproducibility and checkpoint tests | [Phase 4 report](docs/phase4-report.md) |
+| Remaining campaigns, native benchmarks, and the approved local execution deviation | [Week 1 preparation status](docs/week1-preparation-status.md) |
+| Manual M4 production launcher, resume, and verified backups | [Local production runbook](docs/local-fp32-production.md) |
+| Speech Commands validation and bounded Kaggle T4 timing | [M2 Kaggle workflow](docs/m2-kaggle-workflow.md) |
 | Historical Kaggle migration evidence | [Kaggle migration report](docs/kaggle-migration-report.md) |
 | Published M1 campaign | [M1 results and provenance](results/M1-CIFAR10/README.md) · [Repository integration audit](docs/m1-integration-audit.md) |
 

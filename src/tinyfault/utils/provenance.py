@@ -11,7 +11,7 @@ from pathlib import Path
 from .io import canonical_json
 
 
-def environment_info():
+def environment_info(device=None):
     import torch
 
     packages = {}
@@ -23,6 +23,10 @@ def environment_info():
         "filelock",
         "torchvision",
         "torchaudio",
+        "scipy",
+        "librosa",
+        "soundfile",
+        "wfdb",
     ):
         try:
             packages[name] = importlib.metadata.version(name)
@@ -46,6 +50,8 @@ def environment_info():
         "platform": platform.platform(),
         "machine": platform.machine(),
         "packages": packages,
+        "torch_threads": torch.get_num_threads(),
+        "torch_interop_threads": torch.get_num_interop_threads(),
         "cuda_build": torch.version.cuda,
         "cuda_available": cuda_available,
         "cuda_devices": cuda_devices,
@@ -55,6 +61,22 @@ def environment_info():
         "cudnn_version": torch.backends.cudnn.version() if cuda_available else None,
         "executable": sys.executable,
     }
+    if device is not None and torch.device(device).type == "mps":
+        value["gpu_model"] = torch.backends.mps.get_name()
+        value["mps"] = {
+            "cores": torch.backends.mps.get_core_count(),
+            "macos_version": platform.mac_ver()[0],
+            "kernel_build": platform.version(),
+            "recommended_memory_bytes": torch.mps.recommended_max_memory(),
+            "math_flags": {
+                key: os.environ.get(key)
+                for key in (
+                    "PYTORCH_ENABLE_MPS_FALLBACK",
+                    "PYTORCH_MPS_FAST_MATH",
+                    "PYTORCH_MPS_PREFER_METAL",
+                )
+            },
+        }
     value["environment_id"] = hashlib.sha256(canonical_json(value).encode()).hexdigest()
     return value
 

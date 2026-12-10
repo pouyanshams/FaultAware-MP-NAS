@@ -23,10 +23,11 @@ def parser():
         help="One seed; if omitted, run all seeds in the selected protocol sequentially",
     )
     value.add_argument("--seed-protocol", choices=("five", "three"), default="five")
-    value.add_argument("--device", choices=("cpu", "cuda"))
+    value.add_argument("--device", choices=("cpu", "cuda", "mps"))
     value.add_argument("--output-root", type=Path)
     value.add_argument("--data-root", type=Path, help="External raw dataset root (or TINYFAULT_DATA_ROOT)")
     value.add_argument("--manifest-root", type=Path, help="Generated dataset metadata destination")
+    value.add_argument("--processed-root", type=Path, help="Optional versioned ToyCar feature cache")
     value.add_argument(
         "--resume", type=Path, help="Trusted local checkpoints/<run_id>/last.pt only"
     )
@@ -94,7 +95,10 @@ def main(argv=None):
         if not args.smoke_test:
             from .datasets import build_dataset_bundle
 
-            bundle = build_dataset_bundle(config,raw_root=args.data_root,manifest_root=args.manifest_root)
+            bundle = build_dataset_bundle(
+                config, raw_root=args.data_root, manifest_root=args.manifest_root,
+                processed_root=args.processed_root,
+            )
         from .training.engine import TrainingSession
         from .training.smoke import synthetic_components
         from .training.reference import reference_components

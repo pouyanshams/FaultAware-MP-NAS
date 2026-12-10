@@ -107,8 +107,8 @@ def validate_config(config, check_contract=True):
         raise ConfigurationError(
             "Exact mid-epoch resume currently requires num_workers=0 (no worker prefetch)"
         )
-    if config["runtime"]["device"] not in ("cpu", "cuda"):
-        raise ConfigurationError("Only CPU and CUDA are supported; MPS is not verified")
+    if config["runtime"]["device"] not in ("cpu", "cuda", "mps"):
+        raise ConfigurationError("Device must be cpu, cuda, or mps")
     if config["checkpoint"] != {
         "interval_seconds": 600,
         "save_best": True,

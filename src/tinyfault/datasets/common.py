@@ -113,6 +113,13 @@ class DatasetBundle:
         return self.manifest["class_counts"]["train"]
 
 
+def write_dataset_manifest(value, manifest_root):
+    dest = Path(manifest_root) / value["dataset"]
+    for split, ids in value["splits"].items():
+        write_json(dest / f"{split}.json", ids)
+    write_json(dest / "manifest.json", value)
+
+
 def finish(config, datasets, splits, raw_inventory, details, manifest_root):
     check_disjoint(splits)
     value = {"dataset": config["dataset"]["name"], "version": config["dataset"]["version"],
@@ -125,8 +132,5 @@ def finish(config, datasets, splits, raw_inventory, details, manifest_root):
     value["preprocess_sha256"] = fingerprint({"recipe": config["dataset"]["preprocessing"],
                                              "details": details, "raw_inventory": raw_inventory})
     if manifest_root is not None:
-        dest = Path(manifest_root) / value["dataset"]
-        for split, ids in splits.items():
-            write_json(dest / f"{split}.json", ids)
-        write_json(dest / "manifest.json", value)
+        write_dataset_manifest(value, manifest_root)
     return DatasetBundle(datasets, value)

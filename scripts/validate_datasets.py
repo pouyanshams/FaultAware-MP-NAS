@@ -12,7 +12,10 @@ import numpy as np
 import torch
 from tinyfault.config import load_config, verify_sources
 from tinyfault.datasets import build_dataset_bundle
+from tinyfault.datasets.common import file_hash, write_dataset_manifest
 from tinyfault.utils.io import write_json
+
+MODELS = ('m1_resnet8','m2_dscnn','m3_autoencoder','m4_har_cnn','m5_mitbih_cnn')
 
 
 def main():
@@ -21,18 +24,29 @@ def main():
     p.add_argument('--manifest-root',type=Path,default=ROOT/'manifests/phase2')
     p.add_argument('--output',type=Path,default=ROOT/'results/phase2/validation.json')
     p.add_argument('--all-audio-features',action='store_true')
+    p.add_argument('--models', nargs='+', choices=MODELS, default=[m for m in MODELS if m != 'm2_dscnn'])
     args=p.parse_args()
     verify_sources(ROOT)
+    if args.manifest_root.resolve().is_relative_to(args.raw_root.resolve()):
+        p.error('--manifest-root must remain outside the raw dataset root')
     torch.set_num_threads(1)
-    report={'phase2':'OPEN','speech_commands_v2':'PENDING DOWNLOAD','datasets':{},
+    report={'phase2':'OPEN','speech_commands_v2':'NOT VALIDATED IN THIS INVOCATION','datasets':{},
             'packages':{n:importlib.metadata.version(n) for n in ('torch','numpy','scipy','librosa','soundfile','wfdb')}}
-    for model in ('m1_resnet8','m3_autoencoder','m4_har_cnn','m5_mitbih_cnn'):
+    for model in args.models:
         started=time.monotonic(); cfg=load_config(ROOT/f'configs/{model}.yaml')
         print('Validating',model,flush=True)
-        bundle=build_dataset_bundle(cfg,raw_root=args.raw_root,manifest_root=args.manifest_root)
+        bundle=build_dataset_bundle(cfg,raw_root=args.raw_root)
         name=cfg['dataset']['name']; result={'status':'PASS','sample_counts':{},'tensor_checks':{},
             'split_sha256':bundle.split_sha256,'preprocess_sha256':bundle.preprocess_sha256,
             'class_counts':bundle.manifest['class_counts'],'details':bundle.manifest['details']}
+        if name == 'speech_commands':
+            details = bundle.manifest['details']
+            reference = json.loads((ROOT / 'kaggle/manifests/speech_commands_v2-manifest.json').read_text())
+            word_counts = Counter()
+            for counts in details['official_word_counts'].values():
+                word_counts.update(counts)
+            if word_counts != reference['class_counts']:
+                raise ValueError('Extracted Speech Commands word counts differ from the official v0.02 inventory')
         for split,ds in bundle.datasets.items():
             result['sample_counts'][split]=len(bundle.manifest['splits'][split])
             for index in sorted({0,len(ds)//2,len(ds)-1}):
@@ -46,9 +60,10 @@ def main():
                     assert torch.equal(x,y)
             result['tensor_checks'][split]={'dtype':'float32','input_shape':list(x.shape),'items_checked':3}
         contents = {}
-        if name == 'toycar':
+        if name in ('toycar', 'speech_commands'):
             raw_hashes = {v['path']:v['sha256'] for v in bundle.manifest['raw_inventory']}
-            contents = {s:Counter(raw_hashes[i] for i in ids) for s,ids in bundle.manifest['splits'].items()}
+            contents = {s:Counter(raw_hashes[i] for i in ids if i in raw_hashes)
+                        for s,ids in bundle.manifest['splits'].items()}
         else:
             for split,ds in bundle.datasets.items():
                 assert np.isfinite(ds.x).all()
@@ -74,7 +89,15 @@ def main():
                     if count%500==0:print('ToyCar feature clips checked:',count,flush=True)
             result['all_clip_features_checked']=count
         result['seconds']=time.monotonic()-started
+        write_dataset_manifest(bundle.manifest, args.manifest_root)
+        result['manifest_sha256'] = {
+            path.name: file_hash(path) for path in sorted((args.manifest_root / name).glob('*.json'))
+        }
         report['datasets'][name]=result
+        if name == 'speech_commands':
+            report['speech_commands_v2'] = 'PASS'
+        if len(report['datasets']) == len(MODELS):
+            report['phase2'] = 'PASS'
         write_json(args.output,report)
         print(name,result['sample_counts'],result['class_counts'],flush=True)
     print(args.output)

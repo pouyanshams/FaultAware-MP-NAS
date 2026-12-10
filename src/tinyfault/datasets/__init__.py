@@ -7,8 +7,6 @@ from pathlib import Path
 
 def build_dataset_bundle(config, *, raw_root=None, manifest_root=None, processed_root=None):
     name = config['dataset']['name']
-    if name == 'speech_commands':
-        raise NotImplementedError('Speech Commands V2 pending original download; no substitution')
     raw_root = raw_root or os.environ.get('TINYFAULT_DATA_ROOT')
     if raw_root is None:
         raise NotImplementedError('Dataset loading deferred until an explicit raw_root or TINYFAULT_DATA_ROOT is supplied')
@@ -21,7 +19,8 @@ def build_dataset_bundle(config, *, raw_root=None, manifest_root=None, processed
     for dest in (manifest_root, processed_root):
         if dest and (Path(dest).resolve()==root or root in Path(dest).resolve().parents):
             raise ValueError('Generated artifacts must not be written into raw data')
-    module = {'cifar10':'cifar10','toycar':'toycar','uci_har':'har','mitbih':'mitbih'}.get(name)
+    module = {'cifar10':'cifar10','toycar':'toycar','uci_har':'har','mitbih':'mitbih',
+              'speech_commands':'speech_commands'}.get(name)
     if module is None:
         raise NotImplementedError(f'{name} pending implementation')
     from ..config import validate_config

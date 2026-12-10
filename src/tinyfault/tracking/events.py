@@ -5,10 +5,11 @@ from pathlib import Path
 
 
 class EventLogger:
-    def __init__(self, path, run_id):
+    def __init__(self, path, run_id, progress=None):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.run_id = run_id
+        self.progress = progress
         self.logger = logging.Logger(f"tinyfault.{run_id}")
         self.handler = logging.FileHandler(path, encoding="utf-8")
         self.handler.setFormatter(logging.Formatter("%(message)s"))
@@ -24,6 +25,8 @@ class EventLogger:
         }
         self.logger.info(json.dumps(payload, sort_keys=True, allow_nan=False))
         self.handler.flush()
+        if self.progress is not None:
+            self.progress(payload)
 
     def close(self):
         self.handler.close()

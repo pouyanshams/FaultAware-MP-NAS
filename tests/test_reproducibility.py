@@ -1,5 +1,7 @@
+import os
 import random
 import unittest
+from unittest.mock import patch
 
 from common import config
 import numpy as np
@@ -88,6 +90,29 @@ class ReproducibilityTests(unittest.TestCase):
         else:
             self.assertEqual(resolve_device("cuda").type, "cuda")
 
+    def test_mps_resolution_requires_a_device_and_strict_flags(self):
+        with patch.object(torch.backends.mps, "is_available", return_value=False):
+            with self.assertRaisesRegex(RuntimeError, "MPS requested but unavailable"):
+                resolve_device("mps")
+        with patch.object(torch.backends.mps, "is_available", return_value=True):
+            with patch.dict(os.environ, {"PYTORCH_ENABLE_MPS_FALLBACK": "0", "PYTORCH_MPS_FAST_MATH": "0"}):
+                self.assertEqual(resolve_device("mps").type, "mps")
+                for flag in ("PYTORCH_ENABLE_MPS_FALLBACK", "PYTORCH_MPS_FAST_MATH"):
+                    with patch.dict(os.environ, {flag: "1"}):
+                        with self.assertRaisesRegex(RuntimeError, flag):
+                            resolve_device("mps")
+
+    def test_mps_checkpoint_preserves_device_rng(self):
+        device_state = torch.tensor([1, 2], dtype=torch.uint8)
+        with patch.object(torch.mps, "get_rng_state", return_value=device_state):
+            state = capture_rng("mps")
+        self.assertTrue(torch.equal(state["torch_mps"], device_state))
+        with patch.object(torch.mps, "set_rng_state") as restore:
+            restore_rng(state, "mps")
+            self.assertTrue(torch.equal(restore.call_args.args[0], device_state))
+        with self.assertRaisesRegex(ValueError, "MPS RNG state missing"):
+            restore_rng(capture_rng(), "mps")
+
     def test_singleton_merge_and_exact_batch_resume(self):
         sampler = ResumableBatchSampler(9, 4, 0)
         batches = list(sampler)
@@ -109,6 +134,26 @@ class ReproducibilityTests(unittest.TestCase):
         other = ResumableBatchSampler(10, 4, 0)
         with self.assertRaises(ValueError):
             other.load_state_dict(s.state_dict())
+
+    def test_sampler_builds_permutation_once_per_epoch_and_preserves_returned_batches(self):
+        sampler = ResumableBatchSampler(9, 4, 0)
+        with patch("tinyfault.training.sampler.torch.randperm", wraps=torch.randperm) as permute:
+            self.assertEqual(len(sampler), 2)
+            permute.assert_not_called()
+            first = sampler.batches()
+            next(iter(sampler)).clear()
+            self.assertEqual(sampler.batches(), first)
+            for left, batch in zip((2, 1), first):
+                self.assertEqual(len(sampler), left)
+                self.assertEqual(next(iter(sampler)), batch)
+                sampler.commit()
+            self.assertEqual(permute.call_count, 1)
+            sampler.next_epoch()
+            self.assertNotEqual(sampler.batches(), first)
+            self.assertEqual(permute.call_count, 2)
+            sampler.load_state_dict({**sampler.state_dict(), "epoch": 0, "cursor": 1})
+            self.assertEqual(list(sampler), first[1:])
+            self.assertEqual(permute.call_count, 3)
 
     def test_m2_lr_milestones_match_one_based_epochs(self):
         c = config("m2_dscnn.yaml")

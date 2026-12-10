@@ -27,8 +27,8 @@ def seed_everything(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-def capture_rng():
-    return {
+def capture_rng(device=None):
+    state = {
         "python": random.getstate(),
         "numpy": np.random.get_state(),
         "torch_cpu": torch.get_rng_state(),
@@ -36,9 +36,12 @@ def capture_rng():
         if torch.cuda.is_available()
         else [],
     }
+    if device is not None and torch.device(device).type == "mps":
+        state["torch_mps"] = torch.mps.get_rng_state()
+    return state
 
 
-def restore_rng(state):
+def restore_rng(state, device=None):
     random.setstate(state["python"])
     np.random.set_state(state["numpy"])
     torch.set_rng_state(state["torch_cpu"].cpu())
@@ -49,6 +52,10 @@ def restore_rng(state):
         ):
             raise ValueError("CUDA RNG topology changed; exact resume is unavailable")
         torch.cuda.set_rng_state_all([s.cpu() for s in state["torch_cuda"]])
+    if device is not None and torch.device(device).type == "mps":
+        if "torch_mps" not in state:
+            raise ValueError("MPS RNG state missing from checkpoint")
+        torch.mps.set_rng_state(state["torch_mps"].cpu())
 
 
 def seed_worker(worker_id):

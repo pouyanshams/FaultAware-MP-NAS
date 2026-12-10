@@ -77,7 +77,7 @@ class CheckpointTests(unittest.TestCase):
             result = resumed.run(install_signal_handlers=False)
             final = load_checkpoint(resumed.last_path)
             self.assertEqual(result["status"], "complete")
-            for key in ("model", "optimizer", "scheduler", "sampler"):
+            for key in ("model", "optimizer", "scheduler", "sampler", "rng", "loader_rng"):
                 assert_nested_equal(self, baseline[key], final[key])
             self.assertEqual(
                 baseline["state"]["global_step"], final["state"]["global_step"]

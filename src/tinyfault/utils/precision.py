@@ -43,10 +43,16 @@ def fp32_context(device):
 
 
 def resolve_device(name):
-    if name not in ("cpu", "cuda"):
-        raise ValueError("Device must be cpu or cuda")
+    if name not in ("cpu", "cuda", "mps"):
+        raise ValueError("Device must be cpu, cuda, or mps")
     if name == "cuda" and not torch.cuda.is_available():
         raise RuntimeError(
             "CUDA requested but unavailable; GPU execution has not been verified"
         )
+    if name == "mps":
+        if not torch.backends.mps.is_available():
+            raise RuntimeError("MPS requested but unavailable in this PyTorch process")
+        for flag in ("PYTORCH_ENABLE_MPS_FALLBACK", "PYTORCH_MPS_FAST_MATH"):
+            if os.environ.get(flag, "0") != "0":
+                raise RuntimeError(f"Strict MPS FP32 requires {flag} to be unset or 0")
     return torch.device(name)

@@ -88,6 +88,35 @@ class DatasetTests(unittest.TestCase):
                 path=Path(d)/'bad.wav';sf.write(path,samples,rate)
                 with self.assertRaises(ValueError):features(path)
 
+    def test_toycar_cache_preserves_frames_windows_and_independent_targets(self):
+        import soundfile as sf
+        from unittest.mock import patch
+        from tinyfault.datasets import toycar
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sample_id = "normal_id_01_00000000.wav"
+            path = root / sample_id
+            audio = np.random.default_rng(42).standard_normal(4096, dtype=np.float32)
+            sf.write(path, audio, 16000, subtype="FLOAT")
+            expected = features(path)
+            cache = root / "clip.npz"
+            counts = {sample_id: len(expected)}
+            src = toycar.Clips(root, [sample_id], [0], counts, train=True, cache_paths={sample_id: cache})
+            for i, row in enumerate(expected):
+                x, y = src[i]
+                np.testing.assert_array_equal(x.numpy(), row)
+                self.assertTrue(torch.equal(x, y))
+                x.zero_()
+                np.testing.assert_array_equal(y.numpy(), row)
+            self.assertEqual(src.frames(0).shape, (len(expected) + 4, 128))
+            with patch.object(toycar, "log_mel_frames", side_effect=AssertionError("cache miss")):
+                restored = toycar.load_clip_frames(path, len(expected), cache)
+            np.testing.assert_array_equal(toycar.feature_windows(restored), expected)
+            cache.write_bytes(b"not a cache")
+            repaired = toycar.load_clip_frames(path, len(expected), cache)
+            np.testing.assert_array_equal(restored, repaired)
+
     def test_toycar_clip_scoring_and_per_device_auc(self):
         from tinyfault.datasets.toycar import clip_score, machine_auc
         self.assertEqual(clip_score(np.zeros((3,640)),np.ones((3,640))),1)
@@ -97,11 +126,12 @@ class DatasetTests(unittest.TestCase):
         self.assertEqual(result['mean_machine_auc'],0.875)
         with self.assertRaises(ValueError):machine_auc(ids,np.zeros(16),np.zeros(16))
 
-    def test_raw_paths_and_pending_speech(self):
+    def test_raw_paths_and_missing_speech(self):
         with self.assertRaises(ValueError):
             build_dataset_bundle(config(),raw_root=Path(__file__).resolve().parents[1])
-        with self.assertRaises(NotImplementedError):
-            build_dataset_bundle(config('m2_dscnn.yaml'),raw_root='/tmp')
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(FileNotFoundError, 'validation_list.txt'):
+                build_dataset_bundle(config('m2_dscnn.yaml'), raw_root=d)
 
     def test_real_cli_cannot_fall_through_to_synthetic_training(self):
         from unittest.mock import patch

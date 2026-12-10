@@ -62,6 +62,7 @@ class TrainingSession:
         smoke_epochs=2,
         diagnostic_epochs=None,
         clock=time.monotonic,
+        progress=None,
     ):
         self.config = copy.deepcopy(validate_config(config))
         selected_seeds(seed_protocol, seed)
@@ -87,10 +88,11 @@ class TrainingSession:
         )
         self.repo_root, self.output_root = Path(repo_root), Path(output_root)
         self.clock = clock
+        self.progress = progress
         self.timer = CheckpointTimer(
             self.config["checkpoint"]["interval_seconds"], clock
         )
-        self.environment = environment_info()
+        self.environment = environment_info(self.device)
         self.code = code_info(repo_root)
         self.max_epochs = (
             smoke_epochs if is_synthetic else self.config["training"]["epochs"]
@@ -165,7 +167,7 @@ class TrainingSession:
         self.state = payload["state"]
         if self.state["epoch"] != self.sampler.epoch:
             raise ValueError("Checkpoint epoch and sampler epoch disagree")
-        restore_rng(payload["rng"])
+        restore_rng(payload["rng"], self.device)
 
     def _record(self):
         return {
@@ -178,7 +180,7 @@ class TrainingSession:
             "dataset_version": self.config["dataset"]["version"],
             "metric_name": self.config["evaluation"]["metric"],
             "gpu_model": self.environment["gpu_model"]
-            if self.device.type == "cuda"
+            if self.device.type in ("cuda", "mps")
             else None,
             "config_sha256": self.identity["scientific_sha256"],
             "split_sha256": self.identity["split_sha256"],
@@ -216,7 +218,7 @@ class TrainingSession:
                 "scheduler": self.scheduler.state_dict(),
                 "sampler": self.sampler.state_dict(),
                 "loader_rng": self.loader_generator.get_state(),
-                "rng": capture_rng(),
+                "rng": capture_rng(self.device),
             },
         )
 
@@ -230,6 +232,14 @@ class TrainingSession:
             return value
         finally:
             self.model.train()
+
+    def _pause(self):
+        self.state["status"] = "paused"
+        self._save(self.last_path)
+        record = self._record()
+        self.tracker.upsert(record)
+        self.logger.emit("paused", step=self.state["global_step"])
+        return record
 
     def run(self, *, stop_after_steps=None, install_signal_handlers=True):
         if stop_after_steps is not None and not (self.identity["is_synthetic"] or self.identity.get('diagnostic')):
@@ -247,12 +257,15 @@ class TrainingSession:
 
     def _run_locked(self, stop_after_steps, install_signal_handlers):
         self.logger = EventLogger(
-            self.output_root / "logs" / self.run_id / "events.jsonl", self.run_id
+            self.output_root / "logs" / self.run_id / "events.jsonl", self.run_id, self.progress
         )
         self.elapsed_before = self.state["train_seconds"]
         self.started = self.clock()
         self.state["status"] = "running"
         previous_handlers = {}
+        take_silence_draws = getattr(self.components.train_dataset, "take_silence_provenance", None)
+        if take_silence_draws is not None:
+            take_silence_draws()
         if install_signal_handlers:
             for sig in (signal.SIGINT, signal.SIGTERM):
                 previous_handlers[sig] = signal.getsignal(sig)
@@ -271,9 +284,18 @@ class TrainingSession:
             self._save(
                 self.last_path
             )  # A safe recovery point even before the first update.
+            resuming_epoch = bool(self.resume_payload and self.sampler.cursor)
             while self.state["epoch"] < self.max_epochs:
                 self.model.train()
-                for features, targets in self.loader:
+                if resuming_epoch:
+                    # The original iterator already consumed this epoch's base seed.
+                    loader_rng = self.loader_generator.get_state()
+                    batches = iter(self.loader)
+                    self.loader_generator.set_state(loader_rng)
+                    resuming_epoch = False
+                else:
+                    batches = iter(self.loader)
+                for features, targets in batches:
                     require_fp32_tensor(features, "features")
                     features = features.to(self.device)
                     if self.config["training"]["loss"]["name"] == "mse":
@@ -300,11 +322,17 @@ class TrainingSession:
                     require_fp32_model(self.model)
                     self.sampler.commit()
                     self.state["global_step"] += 1
+                    step_details = {}
+                    if take_silence_draws is not None:
+                        silence = take_silence_draws()
+                        if silence:
+                            step_details["silence_provenance"] = silence
                     self.logger.emit(
                         "step",
                         epoch=self.state["epoch"],
                         step=self.state["global_step"],
                         loss=float(loss.detach()),
+                        **step_details,
                     )
                     if self.timer.due():
                         self._save(self.last_path)
@@ -316,11 +344,7 @@ class TrainingSession:
                         stop_after_steps is not None
                         and self.state["global_step"] >= stop_after_steps
                     ):
-                        self.state["status"] = "paused"
-                        self._save(self.last_path)
-                        self.tracker.upsert(self._record())
-                        self.logger.emit("paused", step=self.state["global_step"])
-                        return self._record()
+                        return self._pause()
                 metric = self._evaluate("validation")
                 improved = (
                     self.state["best_metric"] is None
@@ -344,6 +368,8 @@ class TrainingSession:
                     validation_metric=metric,
                     best_metric=self.state["best_metric"],
                 )
+                if self.stop_requested:
+                    return self._pause()
             current = copy.deepcopy(self.model.state_dict())
             best = load_checkpoint(self.best_path)
             self.model.load_state_dict(best["model"])
