@@ -99,3 +99,21 @@ For real runs the engine saves at 600-second safe optimizer boundaries and at ad
 | Published M1 campaign | [M1 results and provenance](results/M1-CIFAR10/README.md) · [Repository integration audit](docs/m1-integration-audit.md) |
 
 Keep raw data, local checkpoints, and temporary outputs outside version control. Preserve the frozen specifications and configuration contract when reproducing published results.
+
+## Week 1 — Interim FP32 Progress
+
+The initial FP32 reference campaigns have progressed to **20 of 25 completed seed runs** across the five planned models.
+
+| Model | Dataset | Seeds | Validation Result | Test Result | Status |
+|---|---|---:|---:|---:|---|
+| M1 ResNet-8 | CIFAR-10 | 5/5 | 89.456% Accuracy | 88.890% Accuracy | Complete |
+| M2 DS-CNN | Speech Commands V2 | 0/5 | Pending | Pending | Environment blocked |
+| M3 AutoEncoder | ToyCar | 5/5 | 0.83046 ROC-AUC | 0.80948 ROC-AUC | Complete |
+| M4 1D-CNN | UCI HAR | 5/5 | 0.96658 Macro-F1 | 0.93217 Macro-F1 | Complete |
+| M5 1D-CNN | MIT-BIH | 5/5 | 0.36562 Macro-F1 | 0.36974 Macro-F1 | Complete; stability gate failed |
+
+Validation sample standard deviations are below 0.01 for M1, M3 and M4. M5 exceeded this stability threshold. M3 did not reach its initial 0.85 validation AUC target, but its five-seed campaign and stability criterion are complete.
+
+M2 has not entered training because its T4 diagnostic was blocked during dependency installation, before any optimizer updates.
+
+See the [Week 1 interim results report](docs/week1-interim-results.md) for aggregate statistics, execution details and provenance.

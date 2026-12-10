@@ -1,0 +1,25 @@
+[
+  {
+    "config_sha256": "ed65ade7b9988ad01df04b57160ce4b7ad4e2da7a6d7a6f1b5b9fa3167d47bc1",
+    "dataset_version": "dcase2020-task2-development-1.0",
+    "ddof": 1,
+    "device": "cpu",
+    "environment_id": "2f820b39e99a773467115fbc90e9804c2b7bd24d7baef26e4ec79ff84ec0578a",
+    "git_sha": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "metric_name": "mean_machine_id_roc_auc",
+    "model_id": "M3",
+    "n": 5,
+    "preprocess_sha256": "c1abb592256612cca16e2b0dd876a1aa3293ba92f556fa7a37b45e0768ec32f1",
+    "protocol_version": "phase0-v1.0.0",
+    "seed_protocol": "five",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "e42bae8a51f9ddea98234ac5f753a227f25200d408ae03858fa8f5c205912c72",
+    "test_mean": 0.8094761904761905,
+    "test_sample_std": 0.006545421082909939,
+    "test_sample_variance": 4.284253715260192e-05,
+    "validation_mean": 0.8304598021026592,
+    "validation_sample_std": 0.0053436032632822855,
+    "validation_sample_variance": 2.855409583536109e-05,
+    "validation_seed_std_below_0_01": true
+  }
+]

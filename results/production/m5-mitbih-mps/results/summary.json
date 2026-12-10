@@ -1,0 +1,25 @@
+[
+  {
+    "config_sha256": "5d23e7e615b8323ed545a770b7eb5eef0e922f7b39524d243204080155a0c9d5",
+    "dataset_version": "1.0.0",
+    "ddof": 1,
+    "device": "mps",
+    "environment_id": "2d8e2b08b9103e7ab1cf65e9a0938bafef50585f24f5d71ce9cbff4865cb2cb6",
+    "git_sha": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "metric_name": "macro_f1",
+    "model_id": "M5",
+    "n": 5,
+    "preprocess_sha256": "84e15b0ead2c73c6706b17e5eeadefe189da3bc69f9039dfab95c0f5f6dab2f4",
+    "protocol_version": "phase0-v1.0.0",
+    "seed_protocol": "five",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "3d12daf4b41d5297ad3b17bc4b9b046a1e7377aa088e13d3c7542a7d3c28d328",
+    "test_mean": 0.3697368810580592,
+    "test_sample_std": 0.023157988695458546,
+    "test_sample_variance": 0.0005362924404189858,
+    "validation_mean": 0.3656191518409212,
+    "validation_sample_std": 0.02479113163052908,
+    "validation_sample_variance": 0.0006146002075222195,
+    "validation_seed_std_below_0_01": false
+  }
+]
