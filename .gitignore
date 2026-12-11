@@ -38,6 +38,15 @@ extracted/
 !/results/M1-CIFAR10/experiments.parquet
 !/results/M1-CIFAR10/provenance/
 !/results/M1-CIFAR10/provenance/*.json
+!/results/week1/
+!/results/week1/*.json
+!/results/week1/SHA256SUMS.txt
+!/results/week1/summary.parquet
+!/results/week1/m2/
+!/results/week1/m2/*.json
+!/results/week1/m2/resolved-linux-cu126.txt
+!/results/week1/m2/experiments.parquet
+!/results/week1/m2/summary.parquet
 *.lock
 .env
 .env.*

@@ -1,0 +1,720 @@
+{
+  "M1": {
+    "archived_environment": {
+      "cuda_available": true,
+      "cuda_build": "13.0",
+      "cuda_devices": [
+        {
+          "capability": [
+            7,
+            5
+          ],
+          "index": 0,
+          "name": "Tesla T4",
+          "total_memory_bytes": 15636037632
+        },
+        {
+          "capability": [
+            7,
+            5
+          ],
+          "index": 1,
+          "name": "Tesla T4",
+          "total_memory_bytes": 15636037632
+        }
+      ],
+      "cudnn_version": 92700,
+      "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+      "executable": "/usr/bin/python3",
+      "gpu_model": "Tesla T4",
+      "machine": "x86_64",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.21.2",
+        "numpy": "2.3.4",
+        "pyarrow": "22.0.0",
+        "torch": "2.11.0+cu130",
+        "torchaudio": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130"
+      },
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.16"
+    },
+    "device": "cuda",
+    "environment_id": "941496d7ca9826d244ff4fd2c410743c5140f48848aa0ac63235923a6b02885e",
+    "immutable_campaign_archive": {
+      "bytes": 15621583,
+      "indexed_files": 82,
+      "sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+      "uncompressed_indexed_bytes": 68232447
+    },
+    "original_parquet_sha256": "ce871ab151506d49bf34117e58d132517de5b92f58d8d164d346067fccf86f63",
+    "original_summary_json_sha256": "2c0d02e7de10605e9688d267285687d28e73739174b51c9990f3310c1dbf6be8",
+    "per_seed": [
+      {
+        "backup": {
+          "archive_sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+          "scope": "whole M1 archive"
+        },
+        "checkpoint_sha256": {
+          "best.pt": "be8a4bd394dd1290587fdce30ead2c5fc7811bb1f54e360685ed39b1c9dcee5a",
+          "last.pt": "4dd82e5ef660a54b5260701bf2190d8a534f57b9b2f9865999d9119c5ed81c87"
+        },
+        "committed_optimizer_steps": 70400,
+        "epochs": 200,
+        "git_dirty": true,
+        "resolved_config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+        "run_id": "M1-s0-0b010565f967",
+        "seed": 0,
+        "test_ledger_sha256": "38948cbfb165a424778f896f282a71d602710c98f6675df5411ed16302618104"
+      },
+      {
+        "backup": {
+          "archive_sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+          "scope": "whole M1 archive"
+        },
+        "checkpoint_sha256": {
+          "best.pt": "720fbb4a5f0ca4707eb3592ffd136f4e69afabf747f29509a40a2983b005ed9d",
+          "last.pt": "55e66a0e989b6caf19dab3654412be143250372a517e22a90018b5512db96cd1"
+        },
+        "committed_optimizer_steps": 70400,
+        "epochs": 200,
+        "git_dirty": true,
+        "resolved_config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+        "run_id": "M1-s1-3cfd86029f10",
+        "seed": 1,
+        "test_ledger_sha256": "5786e533acad7f0c46938c061d7d22cda7346b370c5159369e8dc2b9fb364f5e"
+      },
+      {
+        "backup": {
+          "archive_sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+          "scope": "whole M1 archive"
+        },
+        "checkpoint_sha256": {
+          "best.pt": "76b37f0da229b9338b925d5a17121821839d682880bc11a1caaf77ba7af09d6b",
+          "last.pt": "cd445657fd13e7c0f6bf87c70d1d6f0f0cf93cb5acdfe417a745dcc5fa220e35"
+        },
+        "committed_optimizer_steps": 70400,
+        "epochs": 200,
+        "git_dirty": true,
+        "resolved_config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+        "run_id": "M1-s2-d02a13c4f5a3",
+        "seed": 2,
+        "test_ledger_sha256": "ba36e16d3a494ae23eb60e767692d74ffc6d169654582765442000d5ce44ab1f"
+      },
+      {
+        "backup": {
+          "archive_sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+          "scope": "whole M1 archive"
+        },
+        "checkpoint_sha256": {
+          "best.pt": "f48620c3e6d6ef0a3efb66c3b6aea716bc67ad5f7107c9dcbccbf2f5b5fc61d9",
+          "last.pt": "90820a2c32b1cdefacc292fef5deb99368d0d70fae599cf48828fdf6f4bba25e"
+        },
+        "committed_optimizer_steps": 70400,
+        "epochs": 200,
+        "git_dirty": true,
+        "resolved_config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+        "run_id": "M1-s3-a666a2c9d872",
+        "seed": 3,
+        "test_ledger_sha256": "1c9d149c7491dab5f58725878b277f6b74ad1e33cf14a6a82aea23ba6d34bc43"
+      },
+      {
+        "backup": {
+          "archive_sha256": "91bcc7a5fd98e329d737638080f862f5eb2f35901022fee8e91418f0164eb8fa",
+          "scope": "whole M1 archive"
+        },
+        "checkpoint_sha256": {
+          "best.pt": "f287307868da6009b177d30e819cc6ff9ba702d4dd9ff47e2f2cfed32d9d47e0",
+          "last.pt": "7675e350a76545bea51f9d46621d06b2a20983c5250c762144003c91faf35313"
+        },
+        "committed_optimizer_steps": 70400,
+        "epochs": 200,
+        "git_dirty": true,
+        "resolved_config_sha256": "4a752192b138bdafcfe96eed2514260624b6f3ad9a9afb3464ccfac40f6f7f82",
+        "run_id": "M1-s4-dd3b5bfc5f0d",
+        "seed": 4,
+        "test_ledger_sha256": "a491e3ef9c1f112e5abfb4a6fb8c160d4fde5a807fd2a0e46bc8d0d50e2228e0"
+      }
+    ],
+    "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+    "scientific_sha256": "297dffed73b7a50f6e321564c71a9da07185b860907a0b2751ada670300a1ad4",
+    "source": "81a25f5ca2a9f07e2e7089a3ea9ba7d1c3abe393",
+    "source_sha256": "0b48efdf65ef959dc0d9a03ada9750b354eaadc377832506d8ddf5d2c989ccc1",
+    "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7",
+    "training_seconds_sum": 14972.547096234997
+  },
+  "M2": {
+    "archived_environment": {
+      "cuda_available": true,
+      "cuda_build": "12.6",
+      "cuda_devices": [
+        {
+          "capability": [
+            7,
+            5
+          ],
+          "index": 0,
+          "name": "Tesla T4",
+          "total_memory_bytes": 15636037632
+        }
+      ],
+      "cudnn_version": 91002,
+      "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+      "executable": "/tmp/m2-venv/bin/python",
+      "gpu_model": "Tesla T4",
+      "machine": "x86_64",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.21.2",
+        "librosa": "0.11.0",
+        "numpy": "2.3.4",
+        "pyarrow": "22.0.0",
+        "scipy": "1.16.3",
+        "soundfile": "0.13.1",
+        "torch": "2.10.0+cu126",
+        "torchaudio": "2.10.0+cu126",
+        "torchvision": "0.25.0+cu126",
+        "wfdb": "4.3.0"
+      },
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.12.12",
+      "torch_interop_threads": 2,
+      "torch_threads": 4
+    },
+    "campaign_tree_file_bytes": 177184955,
+    "device": "cuda",
+    "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+    "immutable_campaign_archive": {
+      "bytes": 45600192,
+      "indexed_files": 64,
+      "sha256": "4fe54f98d20a91be3b204d96d06f8cf6799f310c95c7b1f303a109a96d918d0a",
+      "uncompressed_indexed_bytes": 131562850
+    },
+    "original_parquet_sha256": "abf18b6523a03daee9b144295708f41477825ac9ef8917a440b7264b4cc25cac",
+    "original_summary_json_sha256": "b35cf543429f1ef5ac6650ea30b30f66896ac1f54b7edd2760c357dca2247faa",
+    "original_summary_parquet_sha256": "de099d0cc63078e60a364d2e27bf699b3b9492ee3eb8c36e704d5ceab22ccfa1",
+    "per_seed": [
+      {
+        "backup": {
+          "archive_bytes": 5633531,
+          "archive_sha256": "43ed9b138332d102c9dec325db5ef0b772329b6f6c66c6fc621f606456d16a98",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "763b16bcc8b7b08497eb9f47ec46c1b05245f0920b9c3b21f325c93f654a2587",
+          "last.pt": "d4e5aa0835a0d19c8d8498a5fe46f8038728d33c6573c82d75cb3db85673ff33"
+        },
+        "committed_optimizer_steps": 13320,
+        "epochs": 36,
+        "git_dirty": false,
+        "resolved_config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "run_id": "M2-s0-bdb2ddc8c500",
+        "seed": 0,
+        "test_ledger_sha256": "2ee8fac5dba6579126d3090aed1a7818f681f2bd9a52568347144ef2b0f1ac4d"
+      },
+      {
+        "backup": {
+          "archive_bytes": 5634044,
+          "archive_sha256": "c248fce8d71bd269190004165bdfec7887f567f1a1b721e1cf0a944080a6f065",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "10b7b25f2827e29243cc582914ed07294cac1acc63a7e7cd1007334f6f5fafad",
+          "last.pt": "f83f1c53d7f7ff658a5820b6d57c35319ffa3313f039fef9215e66479097f1cd"
+        },
+        "committed_optimizer_steps": 13320,
+        "epochs": 36,
+        "git_dirty": false,
+        "resolved_config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "run_id": "M2-s1-7a1820ff6e1e",
+        "seed": 1,
+        "test_ledger_sha256": "ff71cd9c5cdb37bf970bb9d6f24bb1613eafc7754b4dc55a56e60a59fbefb45f"
+      },
+      {
+        "backup": {
+          "archive_bytes": 5634075,
+          "archive_sha256": "ecd4cb27afc36f607021655b417623b214bd6a4393c1b7a4b284ee659d7d0078",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "5995ce6ecd9436549bc02c7cafd2b209f1a3f74da35ec601595471a482a0a5ee",
+          "last.pt": "0dd217ad1c95c099566d2579bd6ed7f0b97c21272dd722bb6b1f3ca0132fd27f"
+        },
+        "committed_optimizer_steps": 13320,
+        "epochs": 36,
+        "git_dirty": false,
+        "resolved_config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "run_id": "M2-s2-bad5deea8d24",
+        "seed": 2,
+        "test_ledger_sha256": "26695a372ef84004a5993f5782663e3b22731f0bdef890a28e8215f594f54bf6"
+      },
+      {
+        "backup": {
+          "archive_bytes": 5634178,
+          "archive_sha256": "f8b5f9bc24ed6ce55848692be2799bb9c41ac7b40a9edae4e590661b89724c9e",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "2cf81b15c81ea4db9eeccd479600306d916352bb429670163c7bec9008ef46bb",
+          "last.pt": "b71733eff150647c1495332624596b5c7238abedde9f111397b81c888b9f0178"
+        },
+        "committed_optimizer_steps": 13320,
+        "epochs": 36,
+        "git_dirty": false,
+        "resolved_config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "run_id": "M2-s3-e0967fa7b5af",
+        "seed": 3,
+        "test_ledger_sha256": "e6568dd9fa3f4d5f6e4fc3d4cd367b187fcc76da6373cb094c2bc0c18d153942"
+      },
+      {
+        "backup": {
+          "archive_bytes": 5635348,
+          "archive_sha256": "8fc74986e736693cde5da792c1e6501bb6255a7207961b472fdb600e1eef4712",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "abc438cd3e797c7da6a9ee92b57a74e15fdb60ed6ae58317bb4d5dc7d6dacc3d",
+          "last.pt": "88234b90d45315d5dca9df06350d0f8c0f1fb483193559f6d2d584b881d85951"
+        },
+        "committed_optimizer_steps": 13320,
+        "epochs": 36,
+        "git_dirty": false,
+        "resolved_config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "run_id": "M2-s4-dca92190983b",
+        "seed": 4,
+        "test_ledger_sha256": "5f51034fa30b1a1529a7334055069db82a93a77d2a7ba01773ba5c7213971c8a"
+      }
+    ],
+    "preprocess_sha256": "dc99dc8b7ee01dfaeeb3a225c7235b73ff23529ae84db6d7f5d2941d8c682af4",
+    "scientific_sha256": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+    "source": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "e2d972b3fa42087e42017a7309b2090d94a064775fa0a96fc792c2ea06bbb39d",
+    "training_seconds_sum": 7437.895318249
+  },
+  "M3": {
+    "archived_environment": {
+      "cuda_available": false,
+      "cuda_build": null,
+      "cuda_devices": [],
+      "cudnn_version": null,
+      "environment_id": "2f820b39e99a773467115fbc90e9804c2b7bd24d7baef26e4ec79ff84ec0578a",
+      "executable": "/Users/pouyanshams/miniconda3/envs/mlenv/bin/python",
+      "gpu_model": null,
+      "machine": "arm64",
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.21.2",
+        "librosa": "0.11.0",
+        "numpy": "2.3.4",
+        "pyarrow": "22.0.0",
+        "scipy": "1.16.3",
+        "soundfile": "0.13.1",
+        "torch": "2.10.0",
+        "torchaudio": "2.10.0",
+        "torchvision": "0.25.0",
+        "wfdb": "4.3.0"
+      },
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "python": "3.12.12",
+      "torch_interop_threads": 10,
+      "torch_threads": 4
+    },
+    "campaign_tree_file_bytes": 300053861,
+    "device": "cpu",
+    "environment_id": "2f820b39e99a773467115fbc90e9804c2b7bd24d7baef26e4ec79ff84ec0578a",
+    "immutable_campaign_archive": null,
+    "original_parquet_sha256": "f4f9a15a9cb98dbcf95529fc4dc653aeb4346de25b6f58be9acfe90c6de4cc4a",
+    "original_summary_json_sha256": "10c4c6ed274147a62a67f74a543c3c4953cff2b0b7711b8e377ddc5e1ee9c29e",
+    "original_summary_parquet_sha256": "ea860c7cd09bdf0d79027b9ea3ecbe77b95429ac52530d248586de137d40c85c",
+    "per_seed": [
+      {
+        "backup": {
+          "archive_bytes": 10921576,
+          "archive_sha256": "cd10a4e9e82b18dfd48b755b54fd2e9a927e9590582675059fd8235b88af8be2",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "49085e386c437b7a788e890a62302c1abcbdf1b113731abe247c62e2e876e6ce",
+          "last.pt": "864f64c67f579ca729d0a9b2b210342e81c44353979a90bb79ee323eb33081ca"
+        },
+        "committed_optimizer_steps": 265700,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "0b42a6d0dedb89d7e305e7157c8f1ea964e04a450c740d8ff465001f088960ac",
+        "run_id": "M3-s0-d4aaae3e78c3",
+        "seed": 0,
+        "test_ledger_sha256": "c1731f1e33a146f74c4cbc86d3ecbb7efa019e6d93cc5e0bf566de1bd493e845"
+      },
+      {
+        "backup": {
+          "archive_bytes": 10918094,
+          "archive_sha256": "8819a0f2f7f850fe30f463d3e2982b17f0328902540d916a486dd3af04e861d9",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "dad73dbbe831ad7d0144046668b12c21e3ddec377d2278a4ba53c46fb9a155e8",
+          "last.pt": "7256db3d4ff70cd8413d5c4296a54ec141a4e8e5ef054973e82fa8c7623ee415"
+        },
+        "committed_optimizer_steps": 265700,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "0b42a6d0dedb89d7e305e7157c8f1ea964e04a450c740d8ff465001f088960ac",
+        "run_id": "M3-s1-dc69adc8fa75",
+        "seed": 1,
+        "test_ledger_sha256": "c9c72f8188b94e588a69cc42d6b570985ad224c4a7a42f9790021d903eea6f69"
+      },
+      {
+        "backup": {
+          "archive_bytes": 10937249,
+          "archive_sha256": "de881c54050249f27145e8c6d141377dba5ea498f248fafede318530893b3152",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "0df15b55b6a92fc7aa3bea279f7acf55727dea35d05d893818df69b5cf646203",
+          "last.pt": "0f504bb21c6638dd15401fc6268df0bf009c7e5e2a7ece47f1e2117eeec87be4"
+        },
+        "committed_optimizer_steps": 265700,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "0b42a6d0dedb89d7e305e7157c8f1ea964e04a450c740d8ff465001f088960ac",
+        "run_id": "M3-s2-ef11ac3c0e13",
+        "seed": 2,
+        "test_ledger_sha256": "7518efbedf670ed22493b44c6ac398a7e0744d1402da73448e2e7e691924eb94"
+      },
+      {
+        "backup": {
+          "archive_bytes": 10946610,
+          "archive_sha256": "26a0d205abd40a63a2ae9136f08ba0b04aaff402043a0e6b6ac59bcf5a3f9588",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "0c47c9b44b7fbbd0eb7b03384bd14825f468cf62f8ac6268efa5d8d4d081014e",
+          "last.pt": "21e462cdc6fa987234fc483d05aa3cfda6ca1afd380a17deb88aaac47a12c5f7"
+        },
+        "committed_optimizer_steps": 265700,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "0b42a6d0dedb89d7e305e7157c8f1ea964e04a450c740d8ff465001f088960ac",
+        "run_id": "M3-s3-7514bc7f4182",
+        "seed": 3,
+        "test_ledger_sha256": "bb6b5da9f9af1571c334c7d894b5dcd411e3082999cbcd7866ec1bfa4107d90f"
+      },
+      {
+        "backup": {
+          "archive_bytes": 10910016,
+          "archive_sha256": "0ffb585031077397aa16e213b851795ee9a0a1c10e229aaa20e76bbe22eca028",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "c7767617a6164edf90bd1a39f638320d845731da549304bfca067ebeb3e6bb24",
+          "last.pt": "cf8896f365a4c82cc21ea7457387d5e6c0ec5af4498930468b009bec9492a5a8"
+        },
+        "committed_optimizer_steps": 265700,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "0b42a6d0dedb89d7e305e7157c8f1ea964e04a450c740d8ff465001f088960ac",
+        "run_id": "M3-s4-6300b5eaf7e3",
+        "seed": 4,
+        "test_ledger_sha256": "ef61e62a5cb9edd15e73c39dc162163854ef3fcdf15a8657d431c719f512a5a9"
+      }
+    ],
+    "preprocess_sha256": "c1abb592256612cca16e2b0dd876a1aa3293ba92f556fa7a37b45e0768ec32f1",
+    "scientific_sha256": "ed65ade7b9988ad01df04b57160ce4b7ad4e2da7a6d7a6f1b5b9fa3167d47bc1",
+    "source": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "e42bae8a51f9ddea98234ac5f753a227f25200d408ae03858fa8f5c205912c72",
+    "training_seconds_sum": 17268.519172207
+  },
+  "M4": {
+    "archived_environment": {
+      "cuda_available": false,
+      "cuda_build": null,
+      "cuda_devices": [],
+      "cudnn_version": null,
+      "environment_id": "2d8e2b08b9103e7ab1cf65e9a0938bafef50585f24f5d71ce9cbff4865cb2cb6",
+      "executable": "/Users/pouyanshams/miniconda3/envs/mlenv/bin/python",
+      "gpu_model": "Apple M4",
+      "machine": "arm64",
+      "mps": {
+        "cores": 8,
+        "kernel_build": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+        "macos_version": "27.0.1",
+        "math_flags": {
+          "PYTORCH_ENABLE_MPS_FALLBACK": "0",
+          "PYTORCH_MPS_FAST_MATH": "0",
+          "PYTORCH_MPS_PREFER_METAL": null
+        },
+        "recommended_memory_bytes": 12713115648
+      },
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.21.2",
+        "librosa": "0.11.0",
+        "numpy": "2.3.4",
+        "pyarrow": "22.0.0",
+        "scipy": "1.16.3",
+        "soundfile": "0.13.1",
+        "torch": "2.10.0",
+        "torchaudio": "2.10.0",
+        "torchvision": "0.25.0",
+        "wfdb": "4.3.0"
+      },
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "python": "3.12.12",
+      "torch_interop_threads": 10,
+      "torch_threads": 4
+    },
+    "campaign_tree_file_bytes": 18964090,
+    "device": "mps",
+    "environment_id": "2d8e2b08b9103e7ab1cf65e9a0938bafef50585f24f5d71ce9cbff4865cb2cb6",
+    "immutable_campaign_archive": null,
+    "original_parquet_sha256": "24e2047ca6d680ff055d6353c3a1f693ae6a3cf5d26e348f1ea2028e01c16f0b",
+    "original_summary_json_sha256": "be1845b467bf877fbac1629804a02a203e7877686d9b8c137d9ca1233e089b8c",
+    "original_summary_parquet_sha256": "2dedf9eafec76d254de23a0b70967fe0cf1b53a0d18955acf1f4b4be0057e486",
+    "per_seed": [
+      {
+        "backup": {
+          "archive_bytes": 1149137,
+          "archive_sha256": "7ab607ecd7f0e927554ac46edd86b1d9b8810022209204ac44d3412b8e0a04be",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "f921224f5d31f520bd419f47635bae429a876fac92b4358622e693fc95b3fd24",
+          "last.pt": "51b61c84ea17fd52dee7d8014d144a2d8304cc9a8aa1707df201ea8095d9d153"
+        },
+        "committed_optimizer_steps": 9300,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "e8bcf9ee961e1630e9da669f667fca48bb9a6616d070189c1bce4af438e8108d",
+        "run_id": "M4-s0-d24696ee760c",
+        "seed": 0,
+        "test_ledger_sha256": "bc8689afba8607bc98c7f215e931b5cee4cf356b15b78f8cb9644d1a32e6f573"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1148830,
+          "archive_sha256": "9007719ba5f861cc3fa17db62b00a5a58ff50c8ae04ec6e89358e7a77e162c36",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "ee5c2a8dc2209d030dc67e129ac55786a14e1842e0c98c9ccb630dd4c37873a4",
+          "last.pt": "b7c60856cbb13bcf672d9fbe54b846a76d9d141d1ebe5de2c4abe1afbd6bf539"
+        },
+        "committed_optimizer_steps": 9300,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "e8bcf9ee961e1630e9da669f667fca48bb9a6616d070189c1bce4af438e8108d",
+        "run_id": "M4-s1-c55d988579da",
+        "seed": 1,
+        "test_ledger_sha256": "9501f01d2e5f8ef7315c6685fe118230aa78cee14b6119bf9fe9160173510f5c"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1147645,
+          "archive_sha256": "6934f0f67bb4b96a57fbfd4ac94f64d86fba286e45d3aac512e8483cd6785289",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "f7261de380f507a2f1da4a9e013eb743ef6fb325aa1e6334bacaa1c6a2472444",
+          "last.pt": "e475e006cf673182f861a9fd46c6620467176ae2931a24f61550404725877ed6"
+        },
+        "committed_optimizer_steps": 9300,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "e8bcf9ee961e1630e9da669f667fca48bb9a6616d070189c1bce4af438e8108d",
+        "run_id": "M4-s2-f10aacc3e07b",
+        "seed": 2,
+        "test_ledger_sha256": "9003e20f39389eae7b11803a97dc936e06355948d71625243cfd0a2eb9891497"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1146858,
+          "archive_sha256": "b9f02e5a4ced441aeaf1ab4013cda1aa57bfc56a34474f6cd0207d5afba6e3d6",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "279016dc64761ccfe67014be0ad5d624cd4cef474415ba0c37aa5204e7006b25",
+          "last.pt": "9fa13bfdbc3ca46932e612406c3af1c449219cd4cab51a0df5e261541d425a76"
+        },
+        "committed_optimizer_steps": 9300,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "e8bcf9ee961e1630e9da669f667fca48bb9a6616d070189c1bce4af438e8108d",
+        "run_id": "M4-s3-5937c201e0bd",
+        "seed": 3,
+        "test_ledger_sha256": "e8f1153d67ea92e664cdc8693a792cfda88379a1e0d7e6a87825d1ffc926047e"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1149497,
+          "archive_sha256": "13e4ff300df525b3a3e7607631d227daed781f1dfa2ee252715deaffc6a4958f",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "eabe09dfa7f9c29655f2c15eb412035c7c41b9a7758f1a1de9ab6ec44f1adabe",
+          "last.pt": "1b317755c099cddbf25b7984828247704c8c35aaaf174860b3a51cc625157dd7"
+        },
+        "committed_optimizer_steps": 9300,
+        "epochs": 100,
+        "git_dirty": false,
+        "resolved_config_sha256": "e8bcf9ee961e1630e9da669f667fca48bb9a6616d070189c1bce4af438e8108d",
+        "run_id": "M4-s4-c9026dd16b33",
+        "seed": 4,
+        "test_ledger_sha256": "014fde2fb7ac773f3dfc07ba30b8b36c67e88741177d6ada1460278a0a04228c"
+      }
+    ],
+    "preprocess_sha256": "a5b22f37bd52491a3227bddc825fda8ed27e6c474e5ebf8b78caa0b6612c5811",
+    "scientific_sha256": "8d917d79c287b4caa5363c38c8b7d3b69afabcbb94aead6bbdb03d2340633f01",
+    "source": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "6df7a81e5cafd8a1adbc025e2b46542ef75e35d9ba3c39d60160019eec2edbb9",
+    "training_seconds_sum": 1493.3211728340102
+  },
+  "M5": {
+    "archived_environment": {
+      "cuda_available": false,
+      "cuda_build": null,
+      "cuda_devices": [],
+      "cudnn_version": null,
+      "environment_id": "2d8e2b08b9103e7ab1cf65e9a0938bafef50585f24f5d71ce9cbff4865cb2cb6",
+      "executable": "/Users/pouyanshams/miniconda3/envs/mlenv/bin/python",
+      "gpu_model": "Apple M4",
+      "machine": "arm64",
+      "mps": {
+        "cores": 8,
+        "kernel_build": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132",
+        "macos_version": "27.0.1",
+        "math_flags": {
+          "PYTORCH_ENABLE_MPS_FALLBACK": "0",
+          "PYTORCH_MPS_FAST_MATH": "0",
+          "PYTORCH_MPS_PREFER_METAL": null
+        },
+        "recommended_memory_bytes": 12713115648
+      },
+      "packages": {
+        "PyYAML": "6.0.3",
+        "filelock": "3.21.2",
+        "librosa": "0.11.0",
+        "numpy": "2.3.4",
+        "pyarrow": "22.0.0",
+        "scipy": "1.16.3",
+        "soundfile": "0.13.1",
+        "torch": "2.10.0",
+        "torchaudio": "2.10.0",
+        "torchvision": "0.25.0",
+        "wfdb": "4.3.0"
+      },
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "python": "3.12.12",
+      "torch_interop_threads": 10,
+      "torch_threads": 4
+    },
+    "campaign_tree_file_bytes": 22878395,
+    "device": "mps",
+    "environment_id": "2d8e2b08b9103e7ab1cf65e9a0938bafef50585f24f5d71ce9cbff4865cb2cb6",
+    "immutable_campaign_archive": null,
+    "original_parquet_sha256": "690d2d2d4003884e419dbcbf31de43f20a285c09b61655f116b8f43748a81a41",
+    "original_summary_json_sha256": "09f813f839e6159cc923d2f729619ec0d8ae682ce359a83a1337f8371770c10f",
+    "original_summary_parquet_sha256": "0a947f78c1edbf6d84e501c31849185bb26926b7ed63bf9f452b87c9f80edd09",
+    "per_seed": [
+      {
+        "backup": {
+          "archive_bytes": 1581283,
+          "archive_sha256": "47418179e1b927e7cf46520eb06fea4c6b8f869560ef10a320be7d921df836ae",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "6d4b9dbe56e08ee34f56cf34e8c208635ac0400008a95c438665079a0984ff6e",
+          "last.pt": "b05fd8108aec787b33b2016f684d8ee0cd3d2d16785ce1fe5bdbe4d71db975bb"
+        },
+        "committed_optimizer_steps": 9240,
+        "epochs": 60,
+        "git_dirty": false,
+        "resolved_config_sha256": "04fabf54242fb8337009942f160117a6813337de519c4e9e029d5f1dfa37a276",
+        "run_id": "M5-s0-171792e3da05",
+        "seed": 0,
+        "test_ledger_sha256": "34ced01823cbc42555ce52484db85391eea82a8617907a4e93ff12c0b35d5a47"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1581407,
+          "archive_sha256": "5b8dea3a07f9229d8d79d5ad92a3c02dbb6b7e098f59457b71570a07a9f05876",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "c7941951509c994e075f7ee8abdb4a8ee136956dc36e6eb061157387ac95ec30",
+          "last.pt": "d80aa894e454b79dfdf749b4fe32c4547cac5d57cca34162794419465e9b0c70"
+        },
+        "committed_optimizer_steps": 9240,
+        "epochs": 60,
+        "git_dirty": false,
+        "resolved_config_sha256": "04fabf54242fb8337009942f160117a6813337de519c4e9e029d5f1dfa37a276",
+        "run_id": "M5-s1-771d798076a9",
+        "seed": 1,
+        "test_ledger_sha256": "a32a68b758eb8bd1fb821fcd05bf80bd6a5d0831b8f5135953fd5358e6964e19"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1581892,
+          "archive_sha256": "c219db5c8b27df4fe3851fbe599ab8c28d1650d7f545f68f83f714384759207b",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "ed71ddbda0ded3cd112ab422f1303f6b9e4b87fc3cc372dead97c70eb88fd09a",
+          "last.pt": "4a5a3295f9641f9530dbebda6429965b82b00c087934b219d369ff2801ca2383"
+        },
+        "committed_optimizer_steps": 9240,
+        "epochs": 60,
+        "git_dirty": false,
+        "resolved_config_sha256": "04fabf54242fb8337009942f160117a6813337de519c4e9e029d5f1dfa37a276",
+        "run_id": "M5-s2-1bd6061742d9",
+        "seed": 2,
+        "test_ledger_sha256": "e091dfcb5523f2094bce0fbd93ab654bd2e41925189a4ab74f31732b40359c7f"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1581071,
+          "archive_sha256": "60bd1c40fc80f2dc881dafb6e91e0b38fa042d681d4c0c9587804fa63bcbd71b",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "2c41c73911a81ce2624b2fa80c3a9ed8765d8b5b38ca682695c9271e87c1766f",
+          "last.pt": "ed44eb0e0647c32041d25400d2aa7a6122f2a51e77a7eef47376c8187a407645"
+        },
+        "committed_optimizer_steps": 9240,
+        "epochs": 60,
+        "git_dirty": false,
+        "resolved_config_sha256": "04fabf54242fb8337009942f160117a6813337de519c4e9e029d5f1dfa37a276",
+        "run_id": "M5-s3-464ce42ea69e",
+        "seed": 3,
+        "test_ledger_sha256": "ff0da3f99dfdfec355d6ce83b17005f4bb2071a262847ea74930c43c2938b2d4"
+      },
+      {
+        "backup": {
+          "archive_bytes": 1580970,
+          "archive_sha256": "2419c5d791e1488e08450f636c95cfb1804e605ce29c58cea53a8bc6b4d79cca",
+          "file_count": 13
+        },
+        "checkpoint_sha256": {
+          "best.pt": "ea825b21f2b8ceb96ea2de4ce1b5a677d7d59ddb706b21167378236a52bd7197",
+          "last.pt": "7638df17aa47364c2f3bfa95611065261aa62048bd37e4421483b290096075c6"
+        },
+        "committed_optimizer_steps": 9240,
+        "epochs": 60,
+        "git_dirty": false,
+        "resolved_config_sha256": "04fabf54242fb8337009942f160117a6813337de519c4e9e029d5f1dfa37a276",
+        "run_id": "M5-s4-5457b2a27c5a",
+        "seed": 4,
+        "test_ledger_sha256": "be1e0771738ce902924074c6454e88fce950d39cadaa00b18db657700517405d"
+      }
+    ],
+    "preprocess_sha256": "84e15b0ead2c73c6706b17e5eeadefe189da3bc69f9039dfab95c0f5f6dab2f4",
+    "scientific_sha256": "5d23e7e615b8323ed545a770b7eb5eef0e922f7b39524d243204080155a0c9d5",
+    "source": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "3d12daf4b41d5297ad3b17bc4b9b046a1e7377aa088e13d3c7542a7d3c28d328",
+    "training_seconds_sum": 2121.1728909989906
+  }
+}

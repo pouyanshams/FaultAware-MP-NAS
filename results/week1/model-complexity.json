@@ -1,0 +1,2135 @@
+{
+  "M1": {
+    "folded_parameters": 77706,
+    "forward_dtype": "torch.float32",
+    "input_shape": [
+      2,
+      3,
+      32,
+      32
+    ],
+    "layers": [
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          3,
+          32,
+          32
+        ],
+        "layer": "stem.0",
+        "macs": 442368,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stem.1",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stem.2",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.first.0",
+        "macs": 2359296,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.first.1",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.first.2",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.second.0",
+        "macs": 2359296,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.second.1",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.shortcut",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "Identity"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.0.relu",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.1.first.0",
+        "macs": 1179648,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.1.first.1",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.1.first.2",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.1.second.0",
+        "macs": 2359296,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.1.second.1",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          32,
+          32
+        ],
+        "layer": "stacks.1.shortcut",
+        "macs": 131072,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.1.relu",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.2.first.0",
+        "macs": 1179648,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "stacks.2.first.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "stacks.2.first.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "stacks.2.second.0",
+        "macs": 2359296,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "stacks.2.second.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          16,
+          16
+        ],
+        "layer": "stacks.2.shortcut",
+        "macs": 131072,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "stacks.2.relu",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          8,
+          8
+        ],
+        "layer": "pool",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          1,
+          1
+        ],
+        "type": "AdaptiveAvgPool2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64
+        ],
+        "layer": "output",
+        "macs": 640,
+        "output": [
+          2,
+          10
+        ],
+        "type": "Linear"
+      }
+    ],
+    "macs": 12501632,
+    "measurement_input": "synthetic FP32 inputs",
+    "output_shape": [
+      2,
+      10
+    ],
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "probe_loss": 2.611574172973633,
+    "trainable_parameters": 77946
+  },
+  "M2": {
+    "folded_parameters": 22604,
+    "forward_dtype": "torch.float32",
+    "input_shape": [
+      2,
+      1,
+      49,
+      10
+    ],
+    "layers": [
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          1,
+          49,
+          10
+        ],
+        "layer": "0.0",
+        "macs": 320000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "0.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "0.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "Dropout"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "2.0",
+        "macs": 72000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "2.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "2.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "3.0",
+        "macs": 512000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "3.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "3.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "4.0",
+        "macs": 72000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "4.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "4.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "5.0",
+        "macs": 512000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "5.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "5.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "6.0",
+        "macs": 72000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "6.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "6.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "7.0",
+        "macs": 512000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "7.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "7.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "8.0",
+        "macs": 72000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "8.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "8.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "9.0",
+        "macs": 512000,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "SameConv2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "9.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "BatchNorm2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "9.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "10",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "type": "Dropout"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          25,
+          5
+        ],
+        "layer": "11",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          1,
+          1
+        ],
+        "type": "AdaptiveAvgPool2d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          1,
+          1
+        ],
+        "layer": "12",
+        "macs": 0,
+        "output": [
+          2,
+          64
+        ],
+        "type": "Flatten"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64
+        ],
+        "layer": "13",
+        "macs": 768,
+        "output": [
+          2,
+          12
+        ],
+        "type": "Linear"
+      }
+    ],
+    "macs": 2656768,
+    "measurement_input": "synthetic FP32 inputs",
+    "output_shape": [
+      2,
+      12
+    ],
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "probe_loss": 2.320134162902832,
+    "trainable_parameters": 23180
+  },
+  "M3": {
+    "folded_parameters": 265864,
+    "forward_dtype": "torch.float32",
+    "input_shape": [
+      2,
+      640
+    ],
+    "layers": [
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          640
+        ],
+        "layer": "0",
+        "macs": 81920,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "1",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "2",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "3",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "4",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "5",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "6",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "7",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "8",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "9",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "10",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "11",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "12",
+        "macs": 1024,
+        "output": [
+          2,
+          8
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          8
+        ],
+        "layer": "13",
+        "macs": 0,
+        "output": [
+          2,
+          8
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          8
+        ],
+        "layer": "14",
+        "macs": 0,
+        "output": [
+          2,
+          8
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          8
+        ],
+        "layer": "15",
+        "macs": 1024,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "16",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "17",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "18",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "19",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "20",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "21",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "22",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "23",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "24",
+        "macs": 16384,
+        "output": [
+          2,
+          128
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "25",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "26",
+        "macs": 0,
+        "output": [
+          2,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          128
+        ],
+        "layer": "27",
+        "macs": 81920,
+        "output": [
+          2,
+          640
+        ],
+        "type": "Linear"
+      }
+    ],
+    "macs": 264192,
+    "measurement_input": "synthetic FP32 inputs",
+    "output_shape": [
+      2,
+      640
+    ],
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "probe_loss": 2.04068660736084,
+    "trainable_parameters": 266896
+  },
+  "M4": {
+    "folded_parameters": 37862,
+    "forward_dtype": "torch.float32",
+    "input_shape": [
+      2,
+      9,
+      128
+    ],
+    "layers": [
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          9,
+          128
+        ],
+        "layer": "0.0",
+        "macs": 184320,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "0.1",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "0.2",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "1.0",
+        "macs": 655360,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "1.1",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "1.2",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "2",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          64
+        ],
+        "type": "MaxPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          64
+        ],
+        "layer": "3.0",
+        "macs": 655360,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "3.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "3.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "4.0",
+        "macs": 1310720,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "4.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "4.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "5",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          32
+        ],
+        "type": "MaxPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          32
+        ],
+        "layer": "6",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          1
+        ],
+        "type": "AdaptiveAvgPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          1
+        ],
+        "layer": "7",
+        "macs": 0,
+        "output": [
+          2,
+          64
+        ],
+        "type": "Flatten"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64
+        ],
+        "layer": "8",
+        "macs": 384,
+        "output": [
+          2,
+          6
+        ],
+        "type": "Linear"
+      }
+    ],
+    "macs": 2806144,
+    "measurement_input": "synthetic FP32 inputs",
+    "output_shape": [
+      2,
+      6
+    ],
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "probe_loss": 1.727665662765503,
+    "trainable_parameters": 38054
+  },
+  "M5": {
+    "folded_parameters": 27621,
+    "forward_dtype": "torch.float32",
+    "input_shape": [
+      2,
+      1,
+      256
+    ],
+    "layers": [
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          1,
+          256
+        ],
+        "layer": "0.0",
+        "macs": 28672,
+        "output": [
+          2,
+          16,
+          256
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          256
+        ],
+        "layer": "0.1",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          256
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          256
+        ],
+        "layer": "0.2",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          256
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          256
+        ],
+        "layer": "1",
+        "macs": 0,
+        "output": [
+          2,
+          16,
+          128
+        ],
+        "type": "MaxPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          16,
+          128
+        ],
+        "layer": "2.0",
+        "macs": 327680,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "2.1",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "2.2",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          128
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          128
+        ],
+        "layer": "3",
+        "macs": 0,
+        "output": [
+          2,
+          32,
+          64
+        ],
+        "type": "MaxPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32,
+          64
+        ],
+        "layer": "4.0",
+        "macs": 655360,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "4.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "4.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          64
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          64
+        ],
+        "layer": "5",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          32
+        ],
+        "type": "MaxPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          32
+        ],
+        "layer": "6.0",
+        "macs": 393216,
+        "output": [
+          2,
+          64,
+          32
+        ],
+        "type": "Conv1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          32
+        ],
+        "layer": "6.1",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          32
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          32
+        ],
+        "layer": "6.2",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          32
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          32
+        ],
+        "layer": "7",
+        "macs": 0,
+        "output": [
+          2,
+          64,
+          1
+        ],
+        "type": "AdaptiveAvgPool1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64,
+          1
+        ],
+        "layer": "8",
+        "macs": 0,
+        "output": [
+          2,
+          64
+        ],
+        "type": "Flatten"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          64
+        ],
+        "layer": "9",
+        "macs": 2048,
+        "output": [
+          2,
+          32
+        ],
+        "type": "Linear"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32
+        ],
+        "layer": "10",
+        "macs": 0,
+        "output": [
+          2,
+          32
+        ],
+        "type": "BatchNorm1d"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32
+        ],
+        "layer": "11",
+        "macs": 0,
+        "output": [
+          2,
+          32
+        ],
+        "type": "ReLU"
+      },
+      {
+        "dtype": "torch.float32",
+        "input": [
+          2,
+          32
+        ],
+        "layer": "12",
+        "macs": 160,
+        "output": [
+          2,
+          5
+        ],
+        "type": "Linear"
+      }
+    ],
+    "macs": 1407136,
+    "measurement_input": "synthetic FP32 inputs",
+    "output_shape": [
+      2,
+      5
+    ],
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "probe_loss": 2.0043907165527344,
+    "trainable_parameters": 27829
+  }
+}

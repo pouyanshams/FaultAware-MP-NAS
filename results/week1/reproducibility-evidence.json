@@ -1,0 +1,328 @@
+{
+  "M1": {
+    "archive_restore_member_sha256": "ae5586cd9f11141cfc1a8949ce7e94bae8b473824c83e90974f7c14df773eeee",
+    "archive_sanity_member": "evidence/sanity/e74b78bb08004495b1cb6f17ab1e0893/summary.json",
+    "archive_sanity_sha256": "794615113d13171585773915774a7ada935027506eab9c6eb2df6463b9fe93da",
+    "bounded_kaggle_checks": {
+      "checkpoint_interval_seconds": 600,
+      "checks": {
+        "checkpoint_provenance_matches": true,
+        "repeat_matches": true,
+        "resume_matches": true
+      },
+      "device": "cuda:0",
+      "diagnostic_seed": 0,
+      "known_one_extra_private_iterator_draw": true,
+      "private_loader_rng_resume_equal": false,
+      "repeat_fields_equal": {
+        "config": true,
+        "epoch_step_and_metrics": true,
+        "identity": true,
+        "model": true,
+        "optimizer": true,
+        "private_loader_rng": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true
+      },
+      "resume_fields_equal": {
+        "config": true,
+        "epoch_step_and_metrics": true,
+        "identity": true,
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true
+      },
+      "scope": "bounded, real-data diagnostic, excluded from scientific aggregation",
+      "test_evaluated": false,
+      "validation_accuracy": {
+        "repeat": 0.1258,
+        "resumed": 0.1258,
+        "uninterrupted": 0.1258
+      }
+    },
+    "production_seed_0_has_pause_and_resume_events": true
+  },
+  "M2": {
+    "diagnostic": {
+      "record": {
+        "backend": "Tesla T4",
+        "identity": {
+          "config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+          "device": "cuda",
+          "diagnostic": true,
+          "effective_epochs": 1,
+          "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+          "git_dirty": false,
+          "git_sha": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+          "is_synthetic": false,
+          "preprocess_sha256": "6ece8f37c71e5a3a709100ce3aba83bf383b954331a7abf9c992142e08497d9a",
+          "scientific_sha256": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+          "seed": 0,
+          "seed_protocol": "five",
+          "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+          "split_sha256": "e2d972b3fa42087e42017a7309b2090d94a064775fa0a96fc792c2ea06bbb39d"
+        },
+        "input_validation_mode": "bounded-official-m2-v1",
+        "losses": [
+          2.570561170578003,
+          2.5879476070404053,
+          2.5860788822174072,
+          2.552816867828369,
+          2.514320135116577,
+          2.4475274085998535,
+          2.6106395721435547,
+          2.5478289127349854,
+          2.5354373455047607,
+          2.4501147270202637,
+          2.537323236465454,
+          2.4758479595184326,
+          2.498342514038086,
+          2.454620838165283,
+          2.4668335914611816,
+          2.4220011234283447,
+          2.4197046756744385,
+          2.391798973083496,
+          2.4567360877990723,
+          2.400275707244873,
+          2.3867993354797363,
+          2.424645185470581,
+          2.428635835647583,
+          2.397857904434204,
+          2.381619930267334,
+          2.382185220718384,
+          2.3786826133728027,
+          2.415954828262329,
+          2.381155014038086,
+          2.396322250366211
+        ],
+        "median_warm_batch_seconds_second_segment": 7.024784338500012,
+        "optimizer_updates": 30,
+        "peak_cuda_allocated_bytes": 167248896,
+        "resume_checkpoint_step": 15,
+        "resumed_pid": 170,
+        "separate_process_resume": true,
+        "test_evaluations": 0,
+        "validation_accuracy": 0.09133858267716535,
+        "validation_samples": 4445,
+        "validation_seconds": 308.6859925639999
+      },
+      "sha256": "fe7485b07c933e344f977f28989fb9e06f183f196c2ea1de5786000d73085b72"
+    },
+    "fresh_process_restore": {
+      "record": {
+        "checkpoint_sha256": "2a4f92f44e4eb8092fb3ed1b71a516c27731604dc51a80c538b49b6da46e0390",
+        "initial_pid": 150,
+        "restored_update": 15,
+        "resumed_pid": 170,
+        "verified_components": [
+          "model",
+          "optimizer",
+          "scheduler",
+          "sampler",
+          "loader_rng",
+          "rng",
+          "state"
+        ]
+      },
+      "sha256": "9f95f194aeb6f04531093035fc50203c4775fb4cf8446e9150ecc347e4f11f3c"
+    },
+    "smoke": {
+      "record": {
+        "config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+        "cuda": "12.6",
+        "environment": {
+          "cuda_available": true,
+          "cuda_build": "12.6",
+          "cuda_devices": [
+            {
+              "capability": [
+                7,
+                5
+              ],
+              "index": 0,
+              "name": "Tesla T4",
+              "total_memory_bytes": 15636037632
+            }
+          ],
+          "cudnn_version": 91002,
+          "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+          "executable": "/tmp/m2-venv/bin/python",
+          "gpu_model": "Tesla T4",
+          "machine": "x86_64",
+          "packages": {
+            "PyYAML": "6.0.3",
+            "filelock": "3.21.2",
+            "librosa": "0.11.0",
+            "numpy": "2.3.4",
+            "pyarrow": "22.0.0",
+            "scipy": "1.16.3",
+            "soundfile": "0.13.1",
+            "torch": "2.10.0+cu126",
+            "torchaudio": "2.10.0+cu126",
+            "torchvision": "0.25.0+cu126",
+            "wfdb": "4.3.0"
+          },
+          "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+          "python": "3.12.12",
+          "torch_interop_threads": 2,
+          "torch_threads": 4
+        },
+        "finite_gradient_tensors": 29,
+        "forward_dtype": "torch.float32",
+        "hardware": "Tesla T4",
+        "loss": 2.4526500701904297,
+        "optimizer_updates": 0,
+        "scientific_sha256": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+        "smoke_checkpoint_sha256": "843e33f2873d2be2f51883e1bef8fba95f81bb1a2fc5097f9e104cc2a359d4ad",
+        "torch": "2.10.0+cu126"
+      },
+      "sha256": "b2fb8592c80657ef19014c14ca08795f4876ff7fa4eea5b1c9cc7c76f2c92ab2"
+    }
+  },
+  "M3": {
+    "equivalence": {
+      "record": {
+        "batch_orders": [
+          0,
+          1,
+          99
+        ],
+        "cursor": 47,
+        "disk_cache_reloaded_all_train_clips_s": 3.017031749986927,
+        "matched_canonical_manifest": true,
+        "peak_rss_bytes": 2054995968,
+        "second_build_s": 23.61084516700066,
+        "seconds": 109.97396491699328,
+        "splits": {
+          "test": {
+            "bitwise_equal_clips": 1228
+          },
+          "train": {
+            "bitwise_equal_clips": 4000
+          },
+          "validation": {
+            "auc_probe": {
+              "mean_machine_auc": 0.4710420531849103,
+              "per_machine_auc": {
+                "01": 0.46865800865800866,
+                "02": 0.3997422126745435,
+                "03": 0.47677765843179376,
+                "04": 0.5389903329752954
+              }
+            },
+            "bitwise_equal_clips": 1231,
+            "identical_clip_scores": 1231
+          }
+        },
+        "train_sample_targets": 64
+      },
+      "sha256": "22837d14a8e1bad565d28477f992b1ad6ddf424480c646d22bc7b2535c28a856"
+    },
+    "resume": {
+      "record": {
+        "matched_fields": [
+          "model",
+          "optimizer",
+          "scheduler",
+          "sampler",
+          "rng",
+          "loader_rng",
+          "identity"
+        ],
+        "matched_loss_traces": true,
+        "paused_at": 3,
+        "steps": 6
+      },
+      "sha256": "2827f64007ea0e399ced589e9401bd5b355684aa0a043e34eb5dc50c487e44f8"
+    }
+  },
+  "M4": {
+    "record": {
+      "repeat": {
+        "identity": true,
+        "loader_known_extra_draw": false,
+        "loader_rng": true,
+        "loss_and_metric_trace": true,
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "state_excluding_time": true
+      },
+      "resume": {
+        "identity": true,
+        "loader_known_extra_draw": false,
+        "loader_rng": true,
+        "loss_and_metric_trace": true,
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "state_excluding_time": true
+      }
+    },
+    "sha256": "25d5c85ada524dfbb246538fd69936001a07df74030572df7890c5fa72d3d89b"
+  },
+  "M5": {
+    "record": {
+      "repeat": {
+        "identity": true,
+        "loader_known_extra_draw": false,
+        "loader_rng": true,
+        "loss_and_metric_trace": true,
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "state_excluding_time": true
+      },
+      "resume": {
+        "identity": true,
+        "loader_known_extra_draw": false,
+        "loader_rng": true,
+        "loss_and_metric_trace": true,
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "state_excluding_time": true
+      }
+    },
+    "sha256": "25d5c85ada524dfbb246538fd69936001a07df74030572df7890c5fa72d3d89b"
+  },
+  "m2_quota": {
+    "after_initial_setup": {
+      "has_ever_run": true,
+      "minimum_time_allowed": "108000s",
+      "time_reserved": "0s",
+      "time_used": "78007.320s",
+      "total_time_allowed": "108000s"
+    },
+    "after_production": {
+      "has_ever_run": true,
+      "minimum_time_allowed": "108000s",
+      "time_reserved": "0s",
+      "time_used": "86478.144s",
+      "total_time_allowed": "108000s"
+    },
+    "before_initial_setup": {
+      "time_reserved": "0s",
+      "time_used": "77971.392s",
+      "total_time_allowed": "108000s"
+    },
+    "before_production": {
+      "has_ever_run": true,
+      "minimum_time_allowed": "108000s",
+      "time_reserved": "0s",
+      "time_used": "78803.669s",
+      "total_time_allowed": "108000s"
+    }
+  }
+}

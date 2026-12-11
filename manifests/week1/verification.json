@@ -1,0 +1,764 @@
+{
+  "cifar10": {
+    "class_counts": {
+      "test": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "train": [
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500,
+        4500
+      ],
+      "validation": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    "class_order": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ],
+    "content_duplicates": {
+      "cross_split_distinct_contents": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "policy": "Report only; no official sample removed or reassigned",
+      "within_split_excess": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      }
+    },
+    "input_shape": [
+      3,
+      32,
+      32
+    ],
+    "inventory_bytes_with_sizes": 186214026,
+    "inventory_paths": 7,
+    "preprocess_sha256": "5cb160276ab97ada8c1edf9547bbb434e192ed413bf5dcb82a00c251b84150e2",
+    "sha256_uncompressed": {
+      "manifest.json": "13515901370f0009edb33b4799c0ce165ef5d3ac2e2cb70bd39d5ddd1b9cf18b",
+      "test.json": "f39c53b70f435c02418c44d9d3d7275b715ce680ac937e2e305108473eaa4f85",
+      "train.json": "b1eb47488aa29047b35d3a01e1b5fae386b13dcbf100ed801e3f01de1571ab9d",
+      "validation.json": "36edb48c8d8fc7cf644cac627c286f494d700a8b9a0c53291a28c701d0d08e7c"
+    },
+    "shape_probes": {
+      "test": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          3,
+          32,
+          32
+        ]
+      },
+      "train": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          3,
+          32,
+          32
+        ]
+      },
+      "validation": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          3,
+          32,
+          32
+        ]
+      }
+    },
+    "source": "Rebuilt from the archived local raw corpus during the publication audit",
+    "split_counts": {
+      "test": 10000,
+      "train": 45000,
+      "validation": 5000
+    },
+    "split_sha256": "64c96807f91ee6941ed643718b834a549641f00fe2c6a1e07dc4df00703a2bd7"
+  },
+  "mitbih": {
+    "class_counts": {
+      "test": [
+        44240,
+        1837,
+        3220,
+        388,
+        7
+      ],
+      "train": [
+        34717,
+        810,
+        3388,
+        409,
+        6
+      ],
+      "validation": [
+        9496,
+        6,
+        202,
+        3,
+        2
+      ]
+    },
+    "class_order": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ],
+    "content_duplicates": {
+      "cross_split_distinct_contents": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "policy": "Report only; no official sample removed or reassigned",
+      "within_split_excess": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      }
+    },
+    "excluded_records": [
+      102,
+      104,
+      107,
+      201,
+      217
+    ],
+    "input_shape": [
+      1,
+      256
+    ],
+    "inventory_bytes_with_sizes": 93917915,
+    "inventory_paths": 145,
+    "patients": {
+      "test": [
+        100,
+        103,
+        105,
+        111,
+        113,
+        117,
+        121,
+        123,
+        200,
+        201,
+        210,
+        212,
+        213,
+        214,
+        219,
+        221,
+        222,
+        228,
+        231,
+        232,
+        233,
+        234
+      ],
+      "train": [
+        106,
+        108,
+        112,
+        114,
+        116,
+        118,
+        119,
+        122,
+        124,
+        203,
+        205,
+        207,
+        208,
+        209,
+        220,
+        223,
+        230
+      ],
+      "validation": [
+        101,
+        109,
+        115,
+        215
+      ]
+    },
+    "preprocess_sha256": "84e15b0ead2c73c6706b17e5eeadefe189da3bc69f9039dfab95c0f5f6dab2f4",
+    "records": {
+      "test": [
+        100,
+        103,
+        105,
+        111,
+        113,
+        117,
+        121,
+        123,
+        200,
+        202,
+        210,
+        212,
+        213,
+        214,
+        219,
+        221,
+        222,
+        228,
+        231,
+        232,
+        233,
+        234
+      ],
+      "train": [
+        106,
+        108,
+        112,
+        114,
+        116,
+        118,
+        119,
+        122,
+        124,
+        203,
+        205,
+        207,
+        208,
+        209,
+        220,
+        223,
+        230
+      ],
+      "validation": [
+        101,
+        109,
+        115,
+        215
+      ]
+    },
+    "sha256_uncompressed": {
+      "manifest.json": "944fab27923934227369fef4652ce4ecf2a6378c0615c58a377a1b73ed49c484",
+      "test.json": "2163a756be3cc186fc0dcb4fe00410c9e2f2402c80c809fee33bc60f29248310",
+      "train.json": "23d57b6fcecd599b0f0a8ebf1b82474e907b843946a0e52fba5b1a09e30f8cfe",
+      "validation.json": "3ac7dc8b4b58dd6c57c8cd0394b106feea1e1e82c5ad700d639e36345aeb8367"
+    },
+    "shape_probes": {
+      "test": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          1,
+          256
+        ]
+      },
+      "train": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          1,
+          256
+        ]
+      },
+      "validation": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          1,
+          256
+        ]
+      }
+    },
+    "source": "Rebuilt from the archived local raw corpus during the publication audit",
+    "split_counts": {
+      "test": 49692,
+      "train": 39330,
+      "validation": 9709
+    },
+    "split_sha256": "3d12daf4b41d5297ad3b17bc4b9b046a1e7377aa088e13d3c7542a7d3c28d328"
+  },
+  "speech_commands": {
+    "background_files": {
+      "test": [
+        "_background_noise_/dude_miaowing.wav"
+      ],
+      "train": [
+        "_background_noise_/doing_the_dishes.wav",
+        "_background_noise_/running_tap.wav",
+        "_background_noise_/white_noise.wav",
+        "_background_noise_/pink_noise.wav"
+      ],
+      "validation": [
+        "_background_noise_/exercise_bike.wav"
+      ]
+    },
+    "class_counts": {
+      "test": [
+        419,
+        405,
+        425,
+        406,
+        412,
+        396,
+        396,
+        402,
+        411,
+        402,
+        408,
+        408
+      ],
+      "train": [
+        3228,
+        3130,
+        2948,
+        3134,
+        3037,
+        3019,
+        3086,
+        2970,
+        3111,
+        3106,
+        3077,
+        3077
+      ],
+      "validation": [
+        397,
+        406,
+        350,
+        377,
+        352,
+        363,
+        363,
+        373,
+        350,
+        372,
+        371,
+        371
+      ]
+    },
+    "class_order": [
+      "yes",
+      "no",
+      "up",
+      "down",
+      "left",
+      "right",
+      "on",
+      "off",
+      "stop",
+      "go",
+      "unknown",
+      "silence"
+    ],
+    "independently_tested_speech_representatives": 58,
+    "input_shape": [
+      1,
+      49,
+      10
+    ],
+    "inventory_bytes_with_sizes": 1334250274,
+    "inventory_paths": 105837,
+    "official_list_sha256": {
+      "testing_list.txt": "2d17c6b3faf63be43eda93cfeb0c747cfd79b7b236282039dbac65a2cb5f1df5",
+      "validation_list.txt": "5747407275538b4056e823982f0db1fc993776ab532048196a19be701bdc87d2"
+    },
+    "official_speech_counts": {
+      "test": 11005,
+      "train": 84843,
+      "validation": 9981
+    },
+    "overlap_counts": {
+      "noise_files": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "sample_ids": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "speakers": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      }
+    },
+    "preprocess_sha256": "dc99dc8b7ee01dfaeeb3a225c7235b73ff23529ae84db6d7f5d2941d8c682af4",
+    "probe_report_sha256": "b6441b4ffdce053f0378591c37444109ad384cda0c397717fba7ce3df1174caf",
+    "selected_audio_sha256": "dcf2fd1962e331e65db24c5c4d1b128281ce4513b8fc0ed0b59b13d432b70774",
+    "selected_speech_cross_split_distinct_byte_duplicates": {
+      "train/test": 0,
+      "train/validation": 0,
+      "validation/test": 0
+    },
+    "sha256_uncompressed": {
+      "manifest.json": "5630f7e43a15220b00ab8c9997e30c2dd06a1844aff260e60464b18192c1ff3f",
+      "test.json": "4f83033a358147e09aa9f7d50260ae40732adf2ed893dd776dd3b620919edf5e",
+      "train.json": "0b06217168e444fa2a5057f2eee5f3122bffd22f96a11ee08ed900d3ed5c9bae",
+      "validation.json": "65fd8bd2678fd396635af512d9368f7f100f4134d01ba9d2acc160aeed7ef553"
+    },
+    "shape_probes": {
+      "test": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 100,
+        "shape": [
+          100,
+          1,
+          49,
+          10
+        ]
+      },
+      "train": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 100,
+        "shape": [
+          100,
+          1,
+          49,
+          10
+        ]
+      },
+      "validation": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 100,
+        "shape": [
+          100,
+          1,
+          49,
+          10
+        ]
+      }
+    },
+    "source": "Kaggle CPU version 5 real-data probes",
+    "split_counts": {
+      "test": 4890,
+      "train": 36923,
+      "validation": 4445
+    },
+    "split_sha256": "e2d972b3fa42087e42017a7309b2090d94a064775fa0a96fc792c2ea06bbb39d"
+  },
+  "toycar": {
+    "class_counts": {
+      "test": [
+        700,
+        528
+      ],
+      "train": [
+        4000,
+        0
+      ],
+      "validation": [
+        700,
+        531
+      ]
+    },
+    "class_order": [
+      "normal",
+      "anomaly"
+    ],
+    "content_duplicates": {
+      "cross_split_distinct_contents": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "policy": "Report only; no official sample removed or reassigned",
+      "within_split_excess": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      }
+    },
+    "input_shape": [
+      640
+    ],
+    "inventory_bytes_with_sizes": 2273852196,
+    "inventory_paths": 6459,
+    "per_device_normal_anomaly": {
+      "test": {
+        "01": [
+          175,
+          132
+        ],
+        "02": [
+          175,
+          132
+        ],
+        "03": [
+          175,
+          132
+        ],
+        "04": [
+          175,
+          132
+        ]
+      },
+      "train": {
+        "01": [
+          1000,
+          0
+        ],
+        "02": [
+          1000,
+          0
+        ],
+        "03": [
+          1000,
+          0
+        ],
+        "04": [
+          1000,
+          0
+        ]
+      },
+      "validation": {
+        "01": [
+          175,
+          132
+        ],
+        "02": [
+          175,
+          133
+        ],
+        "03": [
+          175,
+          133
+        ],
+        "04": [
+          175,
+          133
+        ]
+      }
+    },
+    "preprocess_sha256": "c1abb592256612cca16e2b0dd876a1aa3293ba92f556fa7a37b45e0768ec32f1",
+    "sha256_uncompressed": {
+      "manifest.json": "e00cbfcd934ca8057ed3df9a65635fc1df0ebbe121995f554d23365b4b2aec88",
+      "test.json": "9d93e065b09800623c6095e736e53062fe351da2ae908c6400b8bb0df73e2902",
+      "train.json": "f9408eb5eaa5ec2e8b9a830ebf5707ef2afc1e6c7423edc984d5ad45c573010f",
+      "validation.json": "e065eb58c7128c65509a241f84f0c63070a57e49739b02d1749c5acc4a0d8c4e"
+    },
+    "shape_probes": {
+      "test": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          340,
+          640
+        ]
+      },
+      "train": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          640
+        ]
+      },
+      "validation": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          340,
+          640
+        ]
+      }
+    },
+    "source": "Rebuilt from the archived local raw corpus during the publication audit",
+    "split_counts": {
+      "test": 1228,
+      "train": 4000,
+      "validation": 1231
+    },
+    "split_sha256": "e42bae8a51f9ddea98234ac5f753a227f25200d408ae03858fa8f5c205912c72",
+    "window_counts": {
+      "test": 417520,
+      "train": 1360000,
+      "validation": 418540
+    }
+  },
+  "uci_har": {
+    "class_counts": {
+      "test": [
+        496,
+        471,
+        420,
+        491,
+        532,
+        537
+      ],
+      "train": [
+        966,
+        868,
+        800,
+        1029,
+        1106,
+        1130
+      ],
+      "validation": [
+        260,
+        205,
+        186,
+        257,
+        268,
+        277
+      ]
+    },
+    "class_order": [
+      "WALKING",
+      "WALKING_UPSTAIRS",
+      "WALKING_DOWNSTAIRS",
+      "SITTING",
+      "STANDING",
+      "LAYING"
+    ],
+    "content_duplicates": {
+      "cross_split_distinct_contents": {
+        "train/test": 0,
+        "train/validation": 0,
+        "validation/test": 0
+      },
+      "policy": "Report only; no official sample removed or reassigned",
+      "within_split_excess": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      }
+    },
+    "input_shape": [
+      9,
+      128
+    ],
+    "inventory_bytes_with_sizes": 190065234,
+    "inventory_paths": 22,
+    "preprocess_sha256": "a5b22f37bd52491a3227bddc825fda8ed27e6c474e5ebf8b78caa0b6612c5811",
+    "sha256_uncompressed": {
+      "manifest.json": "fcec3175e83cbc1a6d2bb09c303926c2454b862af55db58e8059a4c1a8cf77a6",
+      "test.json": "cbd8bbcf6c96bb8d94c6bc2e2ee4fe6bff0962bf311dad400ffe39129afb74fe",
+      "train.json": "540163035b5965fc516eeed56f9d3b1fe33702777e902adc24556b5541ad97fb",
+      "validation.json": "195eca66354754623032b0a77bc47ac60a36c7cb9da9033f8d9c82e74157b012"
+    },
+    "shape_probes": {
+      "test": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "train": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          9,
+          128
+        ]
+      },
+      "validation": {
+        "dtype": "float32",
+        "finite": true,
+        "items_checked": 3,
+        "shape": [
+          9,
+          128
+        ]
+      }
+    },
+    "source": "Rebuilt from the archived local raw corpus during the publication audit",
+    "split_counts": {
+      "test": 2947,
+      "train": 5899,
+      "validation": 1453
+    },
+    "split_sha256": "6df7a81e5cafd8a1adbc025e2b46542ef75e35d9ba3c39d60160019eec2edbb9",
+    "subjects": {
+      "test": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        13,
+        18,
+        20,
+        24
+      ],
+      "train": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        14,
+        15,
+        16,
+        17,
+        19,
+        22,
+        23,
+        25,
+        26,
+        27,
+        29,
+        30
+      ],
+      "validation": [
+        1,
+        11,
+        21,
+        28
+      ]
+    }
+  }
+}

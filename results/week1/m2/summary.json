@@ -1,0 +1,24 @@
+[
+  {
+    "config_sha256": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+    "dataset_version": "v0.02",
+    "ddof": 1,
+    "device": "cuda",
+    "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+    "git_sha": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "metric_name": "accuracy",
+    "model_id": "M2",
+    "n": 5,
+    "preprocess_sha256": "dc99dc8b7ee01dfaeeb3a225c7235b73ff23529ae84db6d7f5d2941d8c682af4",
+    "protocol_version": "phase0-v1.0.0",
+    "seed_protocol": "five",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "e2d972b3fa42087e42017a7309b2090d94a064775fa0a96fc792c2ea06bbb39d",
+    "test_mean": 0.927280163599182,
+    "test_sample_std": 0.009445329384425825,
+    "test_sample_variance": 8.921424718029792e-05,
+    "validation_mean": 0.9339482564679414,
+    "validation_sample_std": 0.0010859409121392442,
+    "validation_sample_variance": 1.1792676646578135e-06
+  }
+]

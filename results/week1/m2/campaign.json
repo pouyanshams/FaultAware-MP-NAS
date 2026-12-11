@@ -1,0 +1,313 @@
+{
+  "config": {
+    "checkpoint": {
+      "interval_seconds": 600,
+      "safe_boundary": "after_optimizer_step",
+      "save_best": true,
+      "save_last": true
+    },
+    "dataset": {
+      "classes": [
+        "yes",
+        "no",
+        "up",
+        "down",
+        "left",
+        "right",
+        "on",
+        "off",
+        "stop",
+        "go",
+        "unknown",
+        "silence"
+      ],
+      "input_shape": [
+        1,
+        49,
+        10
+      ],
+      "name": "speech_commands",
+      "preprocessing": {
+        "augmentation": {
+          "clamp": [
+            -1.0,
+            1.0
+          ],
+          "noise_gain": [
+            0.0,
+            0.1
+          ],
+          "noise_probability": 0.8,
+          "time_shift_fill": "zero",
+          "time_shift_samples": [
+            -1600,
+            1600
+          ],
+          "train_only": true
+        },
+        "channels": 1,
+        "clip_samples": 16000,
+        "long_clip": "first_16000",
+        "mfcc": {
+          "center": false,
+          "dct_norm": "ortho",
+          "dct_type": 2,
+          "f_max": 4000.0,
+          "f_min": 20.0,
+          "frame_before_fft_padding": true,
+          "frame_length": 640,
+          "hop_length": 320,
+          "include_c0": true,
+          "log": "natural",
+          "log_clamp_min": 1e-10,
+          "mel_norm": null,
+          "mel_scale": "htk",
+          "n_fft": 1024,
+          "n_mels": 40,
+          "n_mfcc": 10,
+          "power": 2.0,
+          "window": "periodic_hann"
+        },
+        "normalization": null,
+        "resample": false,
+        "sample_rate": 16000,
+        "short_clip": "right_zero_pad",
+        "silence": {
+          "disjoint_background_files": true,
+          "evaluation_gain": 0.05,
+          "evaluation_offset": "sha256_derived",
+          "train_gain": [
+            0.0,
+            0.1
+          ]
+        }
+      },
+      "split": {
+        "background_namespace": "speech-background-files",
+        "background_partition": "first_validation_second_test_rest_train",
+        "method": "official_lists",
+        "silence_count": "ceil(target_word_count/10)",
+        "speaker_disjoint": true,
+        "test_list": "testing_list.txt",
+        "unknown_count": "ceil(target_word_count/10)",
+        "unknown_namespace": "speech-unknown-<split>",
+        "validation_list": "validation_list.txt"
+      },
+      "version": "v0.02"
+    },
+    "evaluation": {
+      "augmentation": false,
+      "checkpoint_tie_break": "earliest",
+      "ddof": 1,
+      "direction": "max",
+      "every_n_epochs": 1,
+      "metric": "accuracy",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "seed_std_limit_exclusive": 0.01,
+      "test_policy": "once_after_best_validation_selection",
+      "validation_mean_target": 0.9
+    },
+    "model": {
+      "batch_norm": {
+        "affine": true,
+        "eps": 0.001,
+        "momentum": 0.01,
+        "track_running_stats": true
+      },
+      "bias_before_bn": false,
+      "blocks": 4,
+      "depthwise": {
+        "depth_multiplier": 1,
+        "groups": 64,
+        "kernel": [
+          3,
+          3
+        ]
+      },
+      "dilation": 1,
+      "expected_folded_params": 22604,
+      "expected_macs": 2656768,
+      "expected_trainable_params": 23180,
+      "id": "M2",
+      "initialization": {
+        "bias": 0.0,
+        "bn_beta": 0.0,
+        "bn_gamma": 1.0,
+        "mode": "fan_in",
+        "name": "kaiming_normal",
+        "nonlinearity": "relu"
+      },
+      "name": "dscnn",
+      "output_activation": "linear",
+      "output_bias": true,
+      "output_features": 12,
+      "padding": "SAME_UPPER",
+      "pointwise": {
+        "channels": 64,
+        "kernel": [
+          1,
+          1
+        ]
+      },
+      "pool": "global_average_25x5",
+      "pre_pool_dropout": 0.4,
+      "stem": {
+        "channels": 64,
+        "kernel": [
+          10,
+          4
+        ],
+        "padding_height": [
+          4,
+          5
+        ],
+        "padding_width": [
+          1,
+          1
+        ],
+        "stride": [
+          2,
+          2
+        ]
+      },
+      "stem_dropout": 0.2
+    },
+    "precision": {
+      "amp": false,
+      "autocast": false,
+      "dtype": "float32",
+      "tf32": false
+    },
+    "protocol_version": "phase0-v1.0.0",
+    "reproducibility": {
+      "deterministic": true,
+      "reduced_training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "split_seed": 20261121,
+      "training_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "runtime": {
+      "data_root": "data/raw",
+      "device": "cuda",
+      "num_workers": 0,
+      "output_root": "."
+    },
+    "tracking": {
+      "ddof": 1,
+      "format": "parquet"
+    },
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 36,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "gamma": 0.1,
+        "milestones": [
+          20,
+          30
+        ],
+        "name": "multistep"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    }
+  },
+  "environment": {
+    "cuda_available": true,
+    "cuda_build": "12.6",
+    "cuda_devices": [
+      {
+        "capability": [
+          7,
+          5
+        ],
+        "index": 0,
+        "name": "Tesla T4",
+        "total_memory_bytes": 15636037632
+      }
+    ],
+    "cudnn_version": 91002,
+    "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+    "executable": "/tmp/m2-venv/bin/python",
+    "gpu_model": "Tesla T4",
+    "machine": "x86_64",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "filelock": "3.21.2",
+      "librosa": "0.11.0",
+      "numpy": "2.3.4",
+      "pyarrow": "22.0.0",
+      "scipy": "1.16.3",
+      "soundfile": "0.13.1",
+      "torch": "2.10.0+cu126",
+      "torchaudio": "2.10.0+cu126",
+      "torchvision": "0.25.0+cu126",
+      "wfdb": "4.3.0"
+    },
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.12.12",
+    "torch_interop_threads": 2,
+    "torch_threads": 4
+  },
+  "format": 1,
+  "identity": {
+    "config_sha256": "6c8768015cc45a571b208b09db7c534522d5d0008a4fdd599e6573072b5ad938",
+    "device": "cuda",
+    "effective_epochs": 36,
+    "environment_id": "503c4facf5bccbb8722fbb142e2ec93d726047fb8867ba4882b0fa168ebea3a8",
+    "git_dirty": false,
+    "git_sha": "1ce9d08f90b585ea02f7d15c77027cb423ce48f6",
+    "is_synthetic": false,
+    "preprocess_sha256": "dc99dc8b7ee01dfaeeb3a225c7235b73ff23529ae84db6d7f5d2941d8c682af4",
+    "scientific_sha256": "2762ba33fdde0225fce7eb4ddcd5cd14d9597edab03b305c4e2da6bd6e443bb9",
+    "seed_protocol": "five",
+    "source_sha256": "023ae5ff83485c18a428e627a5230a79279c058389f6d543d069fa99e7bb8efd",
+    "split_sha256": "e2d972b3fa42087e42017a7309b2090d94a064775fa0a96fc792c2ea06bbb39d"
+  },
+  "launch_evidence": {
+    "diagnostic_report_sha256": "fe7485b07c933e344f977f28989fb9e06f183f196c2ea1de5786000d73085b72",
+    "production_launcher_sha256": "98a2ebecc99d4d66d838a6bc05848cc8e1b25f9af3025b8c20ef5f3848dafebd",
+    "runtime_smoke_sha256": "b2fb8592c80657ef19014c14ca08795f4876ff7fa4eea5b1c9cc7c76f2c92ab2"
+  },
+  "model_id": "M2",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps_per_seed": 13320
+}
