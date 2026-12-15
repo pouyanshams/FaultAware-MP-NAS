@@ -126,6 +126,20 @@ class Clips(Dataset):
         return torch.from_numpy(self.clip(index)), torch.tensor(self.labels[index], dtype=torch.long)
 
 
+def frame_cache_paths(config, processed_root, raw_inventory):
+    if processed_root is None:
+        return None
+    cache_version = fingerprint({
+        "format": "toycar-log-mel-f32-frames-v1",
+        "preprocessing": config["dataset"]["preprocessing"],
+        "platform": platform.platform(),
+        "libsndfile": sf.__libsndfile_version__,
+        "packages": {name: version(name) for name in ("numpy", "scipy", "librosa", "soundfile", "numba")},
+    })
+    cache_dir = Path(processed_root) / "toycar" / cache_version
+    return {item["path"]: cache_dir / (item["sha256"] + ".npz") for item in raw_inventory}
+
+
 def build(config, root, manifest_root, processed_root):
     archive = root / "dev_data_ToyCar.zip"
     root = root / "ToyCar"
@@ -173,17 +187,7 @@ def build(config, root, manifest_root, processed_root):
             splits['validation'].extend(ids[:n]); splits['test'].extend(ids[n:])
     splits = {s: sorted(ids) for s,ids in splits.items()}
     raw_inventory = inventory(root, paths)
-    cache_paths = None
-    if processed_root is not None:
-        cache_version = fingerprint({
-            "format": "toycar-log-mel-f32-frames-v1",
-            "preprocessing": config["dataset"]["preprocessing"],
-            "platform": platform.platform(),
-            "libsndfile": sf.__libsndfile_version__,
-            "packages": {name: version(name) for name in ("numpy", "scipy", "librosa", "soundfile", "numba")},
-        })
-        cache_dir = Path(processed_root) / "toycar" / cache_version
-        cache_paths = {item["path"]: cache_dir / (item["sha256"] + ".npz") for item in raw_inventory}
+    cache_paths = frame_cache_paths(config, processed_root, raw_inventory)
     ds = {s: Clips(root, ids, [labels[i] for i in ids], counts, train=s=='train', cache_paths=cache_paths)
           for s,ids in splits.items()}
     per_device = {s: {m: [sum(machines[i]==m and labels[i]==c for i in ids) for c in (0,1)]

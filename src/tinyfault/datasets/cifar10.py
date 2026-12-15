@@ -32,21 +32,23 @@ def cifar_split(y):
     return sorted(train), sorted(validation)
 
 
+def read_batch(path):
+    # Callers verify the published file digest before decoding the pickle.
+    with path.open("rb") as stream:
+        obj = pickle.load(stream, encoding="bytes")
+    x = obj[b"data"]
+    y = np.asarray(obj[b"labels"], dtype=np.int64)
+    if x.dtype != np.uint8 or x.shape != (10000, 3072) or y.shape != (10000,):
+        raise ValueError(f"Invalid CIFAR batch: {path.name}")
+    return x.reshape(-1, 3, 32, 32), y
+
+
 def build(config, root, manifest_root, processed_root):
     root = root / "cifar-10-batches-py"
     for name, expected in MD5.items():
         if file_hash(root / name, "md5") != expected:
             raise ValueError(f"Official CIFAR checksum mismatch: {name}")
-    def batch(name):
-        # Decode only after official digest validation (pickle is not safe for arbitrary input).
-        with (root / name).open("rb") as stream:
-            obj = pickle.load(stream, encoding="bytes")
-        x = obj[b"data"]
-        y = np.asarray(obj[b"labels"], dtype=np.int64)
-        if x.dtype != np.uint8 or x.shape != (10000, 3072) or y.shape != (10000,):
-            raise ValueError(f"Invalid CIFAR batch: {name}")
-        return x.reshape(-1, 3, 32, 32), y
-    batches = [batch(f"data_batch_{i}") for i in range(1, 6)] + [batch("test_batch")]
+    batches = [read_batch(root / f"data_batch_{i}") for i in range(1, 6)] + [read_batch(root / "test_batch")]
     x = np.concatenate([a for a, _ in batches])
     y = np.concatenate([b for _, b in batches])
     train, val = cifar_split(y[:50000])

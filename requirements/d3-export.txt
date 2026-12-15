@@ -1,0 +1,3 @@
+# FlatBuffer serialization only. The comparison runs on pinned TFLite Micro.
+flatbuffers==25.12.19
+tensorflow==2.20.0

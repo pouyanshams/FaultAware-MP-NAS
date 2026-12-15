@@ -10,20 +10,31 @@ from .common import ArrayDataset, channel_statistics, check_disjoint, finish, in
 CHANNELS = [f"{group}_{axis}" for group in ("body_acc", "body_gyro", "total_acc") for axis in "xyz"]
 
 
+def part_files(root, part):
+    return [root / part / "Inertial Signals" / f"{c}_{part}.txt" for c in CHANNELS] + [
+        root / part / f"y_{part}.txt", root / part / f"subject_{part}.txt",
+    ]
+
+
+def read_part(root, part):
+    count = {"train": 7352, "test": 2947}[part]
+    *paths, yp, sp = part_files(root, part)
+    x = np.stack([np.loadtxt(path, dtype=np.float64) for path in paths], axis=1)
+    labels = np.loadtxt(yp, dtype=np.int64) - 1
+    subjects = np.loadtxt(sp, dtype=np.int64)
+    if (x.shape != (count, 9, 128) or labels.shape != (count,)
+            or subjects.shape != (count,) or not np.isfinite(x).all()
+            or set(labels) != set(range(6))):
+        raise ValueError(f"Incomplete/invalid official HAR {part}")
+    return x, labels, subjects
+
+
 def build(config, root, manifest_root, processed_root):
     root = root / "human+activity+recognition+using+smartphones" / "UCI HAR Dataset"
     arrays, labels, subjects, files = {}, {}, {}, []
-    for part, count in (("train", 7352), ("test", 2947)):
-        paths = [root / part / "Inertial Signals" / f"{c}_{part}.txt" for c in CHANNELS]
-        arrays[part] = np.stack([np.loadtxt(p, dtype=np.float64) for p in paths], axis=1)
-        yp, sp = root / part / f"y_{part}.txt", root / part / f"subject_{part}.txt"
-        labels[part] = np.loadtxt(yp, dtype=np.int64) - 1
-        subjects[part] = np.loadtxt(sp, dtype=np.int64)
-        files += paths + [yp, sp]
-        if (arrays[part].shape != (count, 9, 128) or labels[part].shape != (count,)
-                or subjects[part].shape != (count,) or not np.isfinite(arrays[part]).all()
-                or set(labels[part]) != set(range(6))):
-            raise ValueError(f"Incomplete/invalid official HAR {part}")
+    for part in ("train", "test"):
+        arrays[part], labels[part], subjects[part] = read_part(root, part)
+        files.extend(part_files(root, part))
     official = {s: sorted(set(v.tolist())) for s,v in subjects.items()}
     archive = root.parent / 'UCI HAR Dataset.zip'
     archive_verified = False

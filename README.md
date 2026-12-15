@@ -15,6 +15,10 @@ python scripts/week1_datasets.py
 shasum -a 256 -c results/week1/SHA256SUMS.txt
 ```
 
+## Week 2 quantization and fault-injection progress
+
+See the QAT cohort results, deployment parity evidence, and verified M2 fault pilot. [Week 2 progress report](docs/week2-progress-report.md)
+
 ## Run M1 on Kaggle
 
 Open the [executed M1 notebook](kaggle/tinyfault_training.ipynb), attach `pouyanshaams/tinyfault-datasets` and `pouyanshaams/tinyfault-kaggle-source`, and select **GPU T4 ×2**. Run Sections 01–12 to verify the mounted inputs, runtime, and bounded diagnostics. Each training process uses one T4.

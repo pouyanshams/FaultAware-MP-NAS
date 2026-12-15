@@ -1,6 +1,8 @@
 """A locked, atomic single-file Parquet experiment table; no JSON fallback."""
 
+import json
 import math
+import re
 from pathlib import Path
 
 from filelock import FileLock
@@ -33,7 +35,7 @@ FIELDS = STRING_FIELDS + (
     "test_metric",
     "train_seconds",
 )
-STATUSES = {"running", "paused", "failed", "complete"}
+STATUSES = {"running", "paused", "failed", "complete", "diagnostic_complete"}
 
 
 def arrow_modules():
@@ -68,6 +70,28 @@ def validate_record(record):
         record["validation_metric"] is None or record["test_metric"] is None
     ):
         raise ValueError("Completed runs need both validation and test metrics")
+    if record["status"] == "diagnostic_complete" and (
+        record["validation_metric"] is None or record["test_metric"] is not None
+    ):
+        raise ValueError("Completed QAT diagnostics require a validation metric and no test metric")
+    metadata = json.loads(record["metadata_json"])
+    if metadata.get("identity", {}).get("evaluation_backend") == "d2_integer":
+        checksum = metadata.get("best_checkpoint_sha256")
+        if record["best_epoch"] is not None and (
+            not isinstance(checksum, str) or re.fullmatch(r"[0-9a-f]{64}", checksum) is None
+        ):
+            raise ValueError("Integer-selected checkpoints require a SHA-256 receipt")
+
+
+def _same_metadata(before, after):
+    if before == after:
+        return True
+    old, new = json.loads(before), json.loads(after)
+    if new.get("identity", {}).get("evaluation_backend") != "d2_integer":
+        return False
+    old.pop("best_checkpoint_sha256", None)
+    new.pop("best_checkpoint_sha256", None)
+    return old == new
 
 
 class ParquetTracker:
@@ -96,10 +120,12 @@ class ParquetTracker:
                     "validation_metric",
                     "test_metric",
                     "train_seconds",
+                    "metadata_json",
                 }
-                if any(existing[k] != record[k] for k in set(FIELDS) - mutable):
+                if (any(existing[k] != record[k] for k in set(FIELDS) - mutable)
+                        or not _same_metadata(existing["metadata_json"], record["metadata_json"])):
                     raise ValueError("Run identity changed during an upsert")
-                if existing["status"] == "complete" and existing != record:
+                if existing["status"] in ("complete", "diagnostic_complete") and existing != record:
                     raise ValueError("A completed result is immutable")
             rows = [r for r in rows if r["run_id"] != record["run_id"]] + [dict(record)]
             schema = self.pa.schema(

@@ -28,6 +28,39 @@ def choose_validation(record_counts):
     raise ValueError('No valid four-record MIT-BIH validation combination')
 
 
+def label_map(recipe):
+    return {symbol:i for i,c in enumerate(recipe['classes']) for symbol in recipe['preprocessing']['label_map'][c]}
+
+
+def filter_coefficients():
+    return butter(4,[0.5,40],btype='bandpass',fs=360,output='sos')
+
+
+def read_record(root, rec, mapping, sos):
+    base = root/str(rec)
+    header = wfdb.rdheader(str(base))
+    if header.fs != 360 or header.sig_name.count('MLII') != 1:
+        raise ValueError(f'Missing MLII / wrong sample rate: {rec}')
+    channel = header.sig_name.index('MLII')
+    record = wfdb.rdrecord(str(base),channels=[channel],physical=True)
+    signal = record.p_signal[:,0]
+    if len(signal) != header.sig_len or not np.isfinite(signal).all():
+        raise ValueError(f'Invalid MIT-BIH signal {rec}')
+    filtered = sosfiltfilt(sos,signal)
+    ann = wfdb.rdann(str(base),'atr')
+    selected = [(int(r),mapping[s]) for r,s in zip(ann.sample,ann.symbol) if s in mapping]
+    valid = [(r,y) for r,y in selected if r>=90 and r+166<=len(signal)]
+    x = normalize_beats(filtered,[r for r,_ in valid])
+    labels = np.array([y for _,y in valid],dtype=np.int64)
+    ids = [f'{rec}/{r}' for r,_ in valid]
+    details = {'lead_index':channel,'samples':len(signal),
+        'mapped_raw_counts':np.bincount([y for _,y in selected],minlength=5).tolist(),
+        'kept_counts':np.bincount(labels,minlength=5).tolist(),
+        'boundary_dropped':len(selected)-len(valid),
+        'unmapped_symbols':dict(Counter(s for s in ann.symbol if s not in mapping))}
+    return x, labels, ids, details
+
+
 def build(config, root, manifest_root, processed_root):
     root = root / 'mit-bih-arrhythmia-database-1.0.0'
     recipe = config['dataset']; split = recipe['split']
@@ -37,32 +70,12 @@ def build(config, root, manifest_root, processed_root):
     for path in files:
         if expected.get(path.name) != file_hash(path):
             raise ValueError(f'MIT-BIH checksum mismatch: {path.name}')
-    mapping = {symbol:i for i,c in enumerate(recipe['classes']) for symbol in recipe['preprocessing']['label_map'][c]}
+    mapping = label_map(recipe)
     arrays, targets, ids, details = {}, {}, {}, {}
     records = split['development_records'] + split['test_records']
-    sos = butter(4,[0.5,40],btype='bandpass',fs=360,output='sos')
+    sos = filter_coefficients()
     for rec in records:
-        base = root/str(rec)
-        header = wfdb.rdheader(str(base))
-        if header.fs != 360 or header.sig_name.count('MLII') != 1:
-            raise ValueError(f'Missing MLII / wrong sample rate: {rec}')
-        channel = header.sig_name.index('MLII')
-        record = wfdb.rdrecord(str(base),channels=[channel],physical=True)
-        signal = record.p_signal[:,0]
-        if len(signal) != header.sig_len or not np.isfinite(signal).all():
-            raise ValueError(f'Invalid MIT-BIH signal {rec}')
-        filtered = sosfiltfilt(sos,signal)
-        ann = wfdb.rdann(str(base),'atr')
-        selected = [(int(r),mapping[s]) for r,s in zip(ann.sample,ann.symbol) if s in mapping]
-        valid = [(r,y) for r,y in selected if r>=90 and r+166<=len(signal)]
-        arrays[rec] = normalize_beats(filtered,[r for r,_ in valid])
-        targets[rec] = np.array([y for _,y in valid],dtype=np.int64)
-        ids[rec] = [f'{rec}/{r}' for r,_ in valid]
-        details[str(rec)] = {'lead_index':channel,'samples':len(signal),
-            'mapped_raw_counts':np.bincount([y for _,y in selected],minlength=5).tolist(),
-            'kept_counts':np.bincount(targets[rec],minlength=5).tolist(),
-            'boundary_dropped':len(selected)-len(valid),
-            'unmapped_symbols':dict(Counter(s for s in ann.symbol if s not in mapping))}
+        arrays[rec], targets[rec], ids[rec], details[str(rec)] = read_record(root, rec, mapping, sos)
     val = choose_validation({r:np.bincount(targets[r],minlength=5) for r in split['development_records']})
     groups = {'train':sorted(set(split['development_records'])-set(val)), 'validation':val,
               'test':split['test_records']}

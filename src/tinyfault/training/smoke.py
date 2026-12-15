@@ -36,3 +36,37 @@ def synthetic_components(seed):
     return Components(
         model, TensorDataset(x[:240], y[:240]), evaluate, checksum, checksum
     )
+
+
+def integer_smoke_components(config, seed):
+    """Exercise the production lifecycle on small synthetic image and label slices."""
+    from ..datasets.common import DatasetBundle, fingerprint
+    from ..qat.model import QATModel
+    from .qat_evaluation import attach_integer_evaluation
+
+    seed_everything(seed)
+    batch_size = config["training"]["batch_size"]
+    classes = config["model"]["output_features"]
+    generator = torch.Generator().manual_seed(972)
+    n = batch_size + 1
+    x = torch.randn(n + 8, *config["dataset"]["input_shape"], generator=generator)
+    y = (x[:, 0].mean(dim=(1, 2)) > 0).long()
+    network = torch.nn.Sequential(
+        torch.nn.Conv2d(3, 4, kernel_size=1), torch.nn.ReLU(), torch.nn.Dropout(0.25),
+        torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(),
+        torch.nn.Linear(4, classes),
+    )
+    model = QATModel(network, **config["qat"])
+    datasets = {"train": TensorDataset(x[:n], y[:n]), "validation": TensorDataset(x[n:n + 4], y[n:n + 4]),
+                "test": TensorDataset(x[n + 4:], y[n + 4:])}
+    splits = {name: [f"synthetic/{name}/{i}" for i in range(len(ds))] for name, ds in datasets.items()}
+    split_sha256 = fingerprint(splits)
+    preprocess_sha256 = hashlib.sha256(b"synthetic-d2-qat-fixture-v1").hexdigest()
+    bundle = DatasetBundle(datasets, {"splits": splits, "split_sha256": split_sha256,
+                                     "preprocess_sha256": preprocess_sha256})
+
+    def fake_quant_forbidden(*args):
+        raise AssertionError("Production lifecycle must use D2")
+
+    components = Components(model, datasets["train"], fake_quant_forbidden, split_sha256, preprocess_sha256)
+    return attach_integer_evaluation(components, config, bundle)

@@ -16,6 +16,15 @@ def canonical_json(value):
     )
 
 
+def fsync_directory(path):
+    if os.name == "posix":
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 def atomic_write(path, writer):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

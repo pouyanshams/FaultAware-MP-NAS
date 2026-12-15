@@ -65,6 +65,8 @@ def read_yaml(path, seen=None):
 def scientific_hash(config):
     value = {key: config[key] for key in SCIENTIFIC_KEYS}
     value["split_seed"] = config["reproducibility"]["split_seed"]
+    if "qat" in config:
+        value["qat"] = config["qat"]
     return hashlib.sha256(canonical_json(value).encode()).hexdigest()
 
 
@@ -73,6 +75,10 @@ def config_hash(config):
 
 
 def validate_config(config, check_contract=True):
+    if config.get("protocol_version") == "week2-qat-v1":
+        from .qat.config import validate_qat_config
+
+        return validate_qat_config(config)
     required = set(SCIENTIFIC_KEYS) | {
         "reproducibility",
         "precision",
@@ -135,7 +141,12 @@ def validate_config(config, check_contract=True):
 
 
 def load_config(path):
-    return validate_config(read_yaml(path))
+    config = read_yaml(path)
+    if "qat" in config and "fp32_training" not in config:
+        from .qat.config import resolve_qat_config
+
+        return resolve_qat_config(config)
+    return validate_config(config)
 
 
 def verify_sources(repo_root):

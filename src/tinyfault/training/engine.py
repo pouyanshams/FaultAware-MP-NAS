@@ -4,7 +4,9 @@ No reference architecture or real dataset is defined in this module.
 """
 
 import copy
+import hashlib
 import math
+import os
 import signal
 import time
 import uuid
@@ -17,10 +19,10 @@ from filelock import FileLock
 from torch.utils.data import DataLoader, Dataset
 
 from ..config import config_hash, scientific_hash, selected_seeds, validate_config
-from ..evaluation.once import evaluate_test_once
+from ..evaluation.once import evaluate_test_once, read_test_ledger
 from ..tracking.events import EventLogger
 from ..tracking.parquet import ParquetTracker
-from ..utils.io import canonical_json, write_json
+from ..utils.io import canonical_json, fsync_directory, write_json
 from ..utils.precision import (
     configure_fp32,
     fp32_context,
@@ -43,6 +45,9 @@ class Components:
     split_sha256: str
     preprocess_sha256: str
     class_counts: list | None = None
+    initial_fp32_sha256: str | None = None
+    integer_evaluate: Callable | None = None
+    test_split_sha256: str | None = None
 
 
 class TrainingSession:
@@ -65,6 +70,27 @@ class TrainingSession:
         progress=None,
     ):
         self.config = copy.deepcopy(validate_config(config))
+        self.is_qat = "qat" in self.config
+        self.integer_qat = self.is_qat and diagnostic_epochs is None and components.integer_evaluate is not None
+        if self.is_qat:
+            from ..qat.model import QATModel
+
+            if not isinstance(components.model, QATModel):
+                raise ValueError("The QAT recipe requires a folded QAT model")
+            if not is_synthetic:
+                if components.initial_fp32_sha256 is None:
+                    raise ValueError("QAT requires a verified FP32 initializer")
+                if diagnostic_epochs is None and not self.integer_qat:
+                    raise ValueError("Production QAT requires the D2 integer evaluator")
+            if self.integer_qat:
+                widths = self.config["qat"]
+                if (widths["weight_bits"] not in (4, 8) or widths["activation_bits"] != 8
+                        or widths["weight_overrides"] or widths["activation_overrides"]):
+                    raise ValueError("Production QAT allows only uniform Q1 or Q2")
+                if not components.test_split_sha256:
+                    raise ValueError("Production QAT requires the frozen test split fingerprint")
+                if seed_protocol != "five":
+                    raise ValueError("Production QAT requires the five-seed protocol")
         selected_seeds(seed_protocol, seed)
         configure_fp32()
         self.device = resolve_device(device)
@@ -120,6 +146,17 @@ class TrainingSession:
             raise ValueError("Components must provide split/preprocessing fingerprints")
         if diagnostic_epochs is not None:
             self.identity['diagnostic'] = True
+        if self.is_qat:
+            if self.model.deployment_forward is not None:
+                self.identity["qat_deployment_forward"] = self.model.deployment_forward.identity
+            if self.integer_qat:
+                self.identity["evaluation_backend"] = "d2_integer"
+                self.identity["test_split_sha256"] = components.test_split_sha256
+            else:
+                self.identity["diagnostic"] = True
+                self.identity["evaluation_backend"] = "fake_quant"
+            if components.initial_fp32_sha256 is not None:
+                self.identity["initial_fp32_sha256"] = components.initial_fp32_sha256
         self.state = {
             "epoch": 0,
             "global_step": 0,
@@ -140,6 +177,8 @@ class TrainingSession:
             self.run_dir / "last.pt",
             self.run_dir / "best.pt",
         )
+        self.pending_best_path = self.run_dir / "best.pending.pt"
+        self.test_ledger_path = self.run_dir / "test_evaluation.json"
         if resume:
             if self.resume_payload["identity"] != self.identity:
                 raise ValueError(
@@ -167,9 +206,18 @@ class TrainingSession:
         self.state = payload["state"]
         if self.state["epoch"] != self.sampler.epoch:
             raise ValueError("Checkpoint epoch and sampler epoch disagree")
+        if self.is_qat and int(self.model.clipping_epoch) != self.state["epoch"]:
+            raise ValueError("Checkpoint epoch and weight clipping epoch disagree")
+        if self.is_qat and self.state["global_step"] > 0:
+            # The restored optimizer has already stepped, even when resume
+            # lands after the final batch and goes straight to the scheduler.
+            self.optimizer._opt_called = True
         restore_rng(payload["rng"], self.device)
 
     def _record(self):
+        metadata = {"config": self.config, "identity": self.identity, "environment": self.environment}
+        if self.integer_qat:
+            metadata["best_checkpoint_sha256"] = self.state.get("best_checkpoint_sha256")
         return {
             "run_id": self.run_id,
             "status": self.state["status"],
@@ -194,13 +242,7 @@ class TrainingSession:
             "validation_metric": self.state["best_metric"],
             "test_metric": self.state["test_metric"],
             "train_seconds": self.state["train_seconds"],
-            "metadata_json": canonical_json(
-                {
-                    "config": self.config,
-                    "identity": self.identity,
-                    "environment": self.environment,
-                }
-            ),
+            "metadata_json": canonical_json(metadata),
         }
 
     def _save(self, path):
@@ -221,8 +263,80 @@ class TrainingSession:
                 "rng": capture_rng(self.device),
             },
         )
+        if self.integer_qat:
+            fsync_directory(path.parent)
+
+    @staticmethod
+    def _checkpoint_digest(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    def _publish_integer_best(self):
+        """Reconcile the public best path with the atomically committed last checkpoint."""
+        expected = self.state.get("best_checkpoint_sha256")
+        if expected is None:
+            if self.state["best_epoch"] is not None:
+                raise ValueError("Selected epoch is missing its checkpoint SHA-256")
+            return
+        if self.best_path.is_file() and self._checkpoint_digest(self.best_path) == expected:
+            return
+        if not self.pending_best_path.is_file() or self._checkpoint_digest(self.pending_best_path) != expected:
+            raise ValueError("Best checkpoint SHA-256 does not match the committed selection")
+        os.replace(self.pending_best_path, self.best_path)
+        fsync_directory(self.run_dir)
+
+    def _integer_test_identity(self):
+        digest = self.state.get("best_checkpoint_sha256")
+        if digest is None or self.state["best_epoch"] is None or self.state["epoch"] != self.max_epochs:
+            raise ValueError("Integer test evaluation requires the finalized QAT selection")
+        if self._checkpoint_digest(self.best_path) != digest:
+            raise ValueError("Best checkpoint SHA-256 does not match the committed selection")
+        return {
+            "run_id": self.run_id, "best_epoch": self.state["best_epoch"],
+            "config_sha256": self.identity["config_sha256"], "checkpoint_sha256": digest,
+            "metric_name": self.config["evaluation"]["metric"], "evaluation_backend": "d2_integer",
+            "split_sha256": self.identity["split_sha256"],
+            "test_split_sha256": self.identity["test_split_sha256"],
+            "preprocess_sha256": self.identity["preprocess_sha256"],
+        }
+
+    def _evaluate_integer_snapshot(self, split, selected=None):
+        rng = capture_rng(self.device)
+        try:
+            snapshot = copy.deepcopy(self.model).cpu().eval()
+            if selected is not None:
+                snapshot.load_state_dict(selected, strict=True)
+            with torch.no_grad(), fp32_context("cpu"):
+                value = float(self.components.integer_evaluate(snapshot, split))
+            if not math.isfinite(value) or not 0 <= value <= 1:
+                raise ValueError("Integer evaluation metric must be finite and in [0,1]")
+            return value
+        finally:
+            restore_rng(rng, self.device)
+
+    def _evaluate_integer_test(self):
+        identity = self._integer_test_identity()
+
+        def evaluate():
+            with self.best_path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != identity["checkpoint_sha256"]:
+                    raise ValueError("Selected checkpoint changed before integer evaluation")
+                stream.seek(0)
+                best = load_checkpoint(stream)
+            if (best["run_id"] != self.run_id or best["identity"] != self.identity
+                    or best["state"]["epoch"] != identity["best_epoch"]
+                    or best["state"]["best_epoch"] != identity["best_epoch"]
+                    or best["state"]["best_metric"] != self.state["best_metric"]):
+                raise ValueError("Best checkpoint provenance differs from the finalized selection")
+            return self._evaluate_integer_snapshot("test", best["model"])
+
+        return evaluate_test_once(self.test_ledger_path, identity, evaluate)
 
     def _evaluate(self, split):
+        if self.integer_qat:
+            if split != "validation":
+                raise ValueError("Production QAT test evaluation must use the once-only ledger")
+            return self._evaluate_integer_snapshot(split)
         self.model.eval()
         try:
             with torch.no_grad(), fp32_context(self.device):
@@ -242,15 +356,22 @@ class TrainingSession:
         return record
 
     def run(self, *, stop_after_steps=None, install_signal_handlers=True):
-        if stop_after_steps is not None and not (self.identity["is_synthetic"] or self.identity.get('diagnostic')):
+        if stop_after_steps is not None and not (
+            self.identity["is_synthetic"] or self.identity.get("diagnostic") or self.integer_qat
+        ):
             raise ValueError(
-                "Artificial step limits are restricted to explicitly synthetic infrastructure tests"
+                "An explicit step pause requires QAT or a synthetic infrastructure test"
             )
-        if self.state["status"] == "complete":
+        if self.state["status"] in ("complete", "diagnostic_complete"):
+            if self.integer_qat:
+                with FileLock(str(self.run_dir / "session.lock"), timeout=0):
+                    metric = read_test_ledger(self.test_ledger_path, self._integer_test_identity())
+                    if metric != self.state["test_metric"]:
+                        raise ValueError("Completed checkpoint disagrees with its integer test ledger")
             self.tracker.upsert(
                 self._record()
             )  # Reconcile a crash after final checkpoint but before tracking.
-            return self._record()  # A completed run never evaluates test again.
+            return self._record()
         self.run_dir.mkdir(parents=True, exist_ok=self.resume_payload is not None)
         with FileLock(str(self.run_dir / "session.lock"), timeout=0):
             return self._run_locked(stop_after_steps, install_signal_handlers)
@@ -273,6 +394,8 @@ class TrainingSession:
                     sig, lambda signum, frame: setattr(self, "stop_requested", True)
                 )
         try:
+            if self.integer_qat:
+                self._publish_integer_best()
             write_json(self.run_dir / "config.json", self.config)
             write_json(self.run_dir / "environment.json", self.environment)
             write_json(self.run_dir / "identity.json", self.identity)
@@ -345,6 +468,8 @@ class TrainingSession:
                         and self.state["global_step"] >= stop_after_steps
                     ):
                         return self._pause()
+                if self.is_qat:
+                    self.model.refresh_weight_clipping(self.state["epoch"] + 1)
                 metric = self._evaluate("validation")
                 improved = (
                     self.state["best_metric"] is None
@@ -359,8 +484,15 @@ class TrainingSession:
                 self.sampler.next_epoch()
                 self.state["epoch"] += 1
                 if improved:
-                    self._save(self.best_path)
+                    if self.integer_qat:
+                        self.state.pop("best_checkpoint_sha256", None)
+                        self._save(self.pending_best_path)
+                        self.state["best_checkpoint_sha256"] = self._checkpoint_digest(self.pending_best_path)
+                    else:
+                        self._save(self.best_path)
                 self._save(self.last_path)
+                if improved and self.integer_qat:
+                    self._publish_integer_best()
                 self.tracker.upsert(self._record())
                 self.logger.emit(
                     "epoch",
@@ -370,22 +502,31 @@ class TrainingSession:
                 )
                 if self.stop_requested:
                     return self._pause()
-            current = copy.deepcopy(self.model.state_dict())
-            best = load_checkpoint(self.best_path)
-            self.model.load_state_dict(best["model"])
-            try:
-                test_identity = {
-                    "run_id": self.run_id,
-                    "best_epoch": self.state["best_epoch"],
-                    "config_sha256": self.identity["config_sha256"],
-                }
-                self.state["test_metric"] = evaluate_test_once(
-                    self.run_dir / "test_evaluation.json",
-                    test_identity,
-                    lambda: self._evaluate("test"),
-                )
-            finally:
-                self.model.load_state_dict(current)
+            if self.is_qat and not self.integer_qat:
+                self.state["status"] = "diagnostic_complete"
+                self._save(self.last_path)
+                self.tracker.upsert(self._record())
+                self.logger.emit("diagnostic_complete", evaluation_backend="fake_quant")
+                return self._record()
+            if self.integer_qat:
+                self.state["test_metric"] = self._evaluate_integer_test()
+            else:
+                current = copy.deepcopy(self.model.state_dict())
+                best = load_checkpoint(self.best_path)
+                self.model.load_state_dict(best["model"])
+                try:
+                    test_identity = {
+                        "run_id": self.run_id,
+                        "best_epoch": self.state["best_epoch"],
+                        "config_sha256": self.identity["config_sha256"],
+                    }
+                    self.state["test_metric"] = evaluate_test_once(
+                        self.test_ledger_path,
+                        test_identity,
+                        lambda: self._evaluate("test"),
+                    )
+                finally:
+                    self.model.load_state_dict(current)
             self.state["status"] = "complete"
             self._save(self.last_path)
             self.tracker.upsert(self._record())
