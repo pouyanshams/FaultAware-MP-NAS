@@ -15,9 +15,11 @@ python scripts/week1_datasets.py
 shasum -a 256 -c results/week1/SHA256SUMS.txt
 ```
 
-## Week 2 quantization and fault-injection progress
+## Week 2 quantization and fault injection
 
-See the QAT cohort results, deployment parity evidence, and verified M2 fault pilot. [Week 2 progress report](docs/week2-progress-report.md)
+The M2 Speech Commands V2 fault pilot now covers four training seeds and 2,880 trials. The 2,160 new trials used 96 fixed validation utterances and contributed 207,360 sample-trial observations. This remains a provisional four-seed study. [Pilot results and reproducibility](results/week2-m2-four-seed-fault-pilot/executive-summary.md)
+
+The M2/M4 technical validation covers 144 QAT checkpoints and documents the logical-bit software reference, numerical comparisons and native export limits. At BER 10⁻³, M2 Joint16 activation faults reduced mean Macro-F1 from 91.68% to 7.02% on the fixed subset. The corresponding four-seed M4 loss was 4.65 percentage points on its own validation fixture. These are descriptive software results. [Scientific report](docs/week2-m2-m4-validation-and-faults.md) · [Historical Week 2 report](docs/week2-progress-report.md)
 
 ## Run M1 on Kaggle
 

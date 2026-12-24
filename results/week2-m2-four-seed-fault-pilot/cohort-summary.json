@@ -1,0 +1,19 @@
+{
+  "coverage": {
+    "checkpoints_new": 48,
+    "m2_trial_count": 2880,
+    "new_planned_sample_trials": 207360,
+    "m2_planned_sample_trials": 276480,
+    "m4_full_trial_count": 3600,
+    "m4_matched_trial_count": 2880
+  },
+  "clean_reference": {
+    "checkpoints": 48,
+    "validation_examples_per_checkpoint": 96,
+    "archived_prediction_matches": 4608,
+    "archived_max_absolute_logit_difference": 0.0,
+    "zero_mask_profile_role_gates": 72
+  },
+  "new_checked_errors": 0,
+  "new_unavailable": 0
+}

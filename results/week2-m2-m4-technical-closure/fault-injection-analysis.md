@@ -1,0 +1,7 @@
+# Fault evidence at technical closure and after the extension
+
+The original technical closure used 720 M2 seed-42 and 3,600 M4 five-seed logical-code software trials. Each setting used ten deterministic masks on 96 fixed validation examples at each of three BERs (10⁻⁵, 10⁻⁴ and 10⁻³). At BER 10⁻³, the largest mean activation-fault Macro-F1 losses were 86.48 pp for M2 Joint16 and 4.61 pp for M4 Joint4. The M2 pilot extension supersedes the earlier one-seed scope for the provisional four-seed analysis while preserving these historical tables. [New pilot](../week2-m2-four-seed-fault-pilot/executive-summary.md) · [Original aggregate](fault-aggregate.csv) · [Original per-seed data](fault-per-seed.csv)
+
+The separate legacy D6 study used M2 Q1 seed 1, all 4,445 validation examples and 60 integer FM2/FM3 trials. Of 266,700 scheduled sample-trials, 182,245 produced predictions and 84,455 were unavailable, including 855 checked arithmetic rejections and 83,600 other unavailable outcomes. FM3 at BER 10⁻³ produced no predictions, so conditional accuracy is undefined there. The operational denominator includes all scheduled sample-trials. Those outcomes are not pooled with the extended software-reference pilot. [Legacy D6 accounting](historical-d6-accounting.csv)
+
+The layer and bit table in the new pilot records exposure and realized flips. The design perturbs multiple sites within a trial, so it cannot identify the causal contribution of an individual layer or bit. Neither study establishes physical hardware fault equivalence.
