@@ -1,0 +1,13 @@
+{
+  "trials": 720,
+  "planned": 69120,
+  "available": 69120,
+  "checked_errors": 0,
+  "unavailable": 0,
+  "flips": 6206000,
+  "eligible_bits": 16773456000,
+  "python": "3.12.12 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 20:07:49) [Clang 20.1.8 ]",
+  "numpy": "2.3.4",
+  "torch": "2.10.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit"
+}

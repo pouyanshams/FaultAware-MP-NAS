@@ -15,6 +15,11 @@ from .rng import PERSISTENT
 ROLES = ("A", "W", "B", "Q_MULT", "Q_SHIFT")
 WIDTHS = {"A": (4, 8, 16), "W": (2, 4, 8), "B": (32,), "Q_MULT": (32,), "Q_SHIFT": (32,)}
 _CHUNK_WORDS = 8192
+_WORD_WIDTHS = (2, 4, 8, 12, 16, 32)
+
+
+def _integer(value):
+    return isinstance(value, (int, np.integer)) and not isinstance(value, bool)
 
 
 @dataclass(frozen=True)
@@ -26,7 +31,8 @@ class TensorSpec:
     width: int
 
     def __post_init__(self):
-        if (self.role not in WIDTHS or self.width not in WIDTHS[self.role] or not self.layer
+        if (self.role not in WIDTHS or not _integer(self.width)
+                or self.width not in WIDTHS[self.role] or not self.layer
                 or type(self.slot) is not int or self.slot < 0 or not self.shape
                 or any(type(n) is not int or n < 1 for n in self.shape)):
             raise ValueError("Invalid stored integer tensor specification")
@@ -94,20 +100,47 @@ class Mask:
         return sum(word.affected.bit_count() for word in self.words)
 
     def apply(self, codes, width):
+        """Apply one sparse update per signed logical word in row-major order."""
+        if not _integer(width) or width not in _WORD_WIDTHS:
+            raise ValueError("Unsupported signed word width")
+        width = int(width)
+        if (not isinstance(codes, torch.Tensor) or codes.layout != torch.strided
+                or codes.dtype not in (torch.int8, torch.int16, torch.int32, torch.int64)
+                or codes.element_size() * 8 < width or codes.device.type == "meta"):
+            raise ValueError("Expected a dense signed integer carrier of sufficient width")
+        if not isinstance(self.words, tuple) or type(self.stuck) is not bool:
+            raise ValueError("Invalid sparse mask")
+        sign = 1 << (width - 1)
+        # Use host integer arithmetic for MPS devices without full INT64 support.
+        data = codes.cpu() if codes.device.type == "mps" else codes
+        if data.numel() and data.element_size() * 8 > width:
+            low, high = torch.aminmax(data)
+            if int(low) < -sign or int(high) >= sign:
+                raise ValueError("Input code outside signed logical range")
         if not self.words:
             return codes
-        flat = codes.contiguous().clone().view(-1)
+        seen = set()
+        for word in self.words:
+            if not isinstance(word, WordMask) or not all(map(_integer, word)):
+                raise ValueError("Expected integer WordMask fields")
+            entry, bits, value = map(int, word)
+            if entry in seen or not 0 <= entry < data.numel():
+                raise ValueError("Duplicate or invalid word index")
+            seen.add(entry)
+            if (not 0 <= bits < 2 * sign or value < 0 or value & ~bits
+                    or (not self.stuck and value)):
+                raise ValueError("Invalid affected bits or stuck value")
+        flat = data.contiguous().clone().view(-1)
         entries, affected, ones = zip(*self.words, strict=True)
-        index = torch.tensor(entries, dtype=torch.int64)
+        index = torch.tensor(entries, dtype=torch.int64, device=data.device)
         unsigned = flat[index].to(torch.int64) & ((1 << width) - 1)
-        affected = torch.tensor(affected, dtype=torch.int64)
+        affected = torch.tensor(affected, dtype=torch.int64, device=data.device)
         if self.stuck:
-            altered = (unsigned & ~affected) | torch.tensor(ones, dtype=torch.int64)
+            altered = (unsigned & ~affected) | torch.tensor(ones, dtype=torch.int64, device=data.device)
         else:
             altered = unsigned ^ affected
-        sign = 1 << (width - 1)
         flat[index] = ((altered ^ sign) - sign).to(codes.dtype)
-        return flat.view(codes.shape)
+        return flat.view(codes.shape).to(codes.device)
 
 
 def single_flip(trial, sample, scope, specs):
@@ -171,7 +204,9 @@ def burst_mask(trial, sample, spec, on_burst=None):
 
 
 def independent_mask(trial, sample, spec, bit=None):
-    if bit is not None and not 0 <= bit < spec.width:
+    if not _integer(spec.width) or spec.width not in _WORD_WIDTHS:
+        raise ValueError("Unsupported signed word width")
+    if bit is not None and (not _integer(bit) or not 0 <= bit < spec.width):
         raise ValueError("Bit filter outside tensor width")
     if trial.mode not in ("FM2", "FM3", "FM4", "FM5"):
         raise ValueError("Independent generation requires FM2, FM3, FM4, or FM5")

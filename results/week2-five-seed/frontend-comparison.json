@@ -1,0 +1,11 @@
+{
+  "full_validation_samples": 4445,
+  "fp32_initializers": 5,
+  "prediction_matches": 22225,
+  "prediction_count": 22225,
+  "strict_status": "FAIL",
+  "strict_passing_samples": 3188,
+  "max_feature_error": 0.0005903244018554688,
+  "practical_status": "ACCEPTED_PRACTICAL_DEVIATION",
+  "scope": "Unchanged frontend on complete validation; no bit equivalence or exact stochastic training trajectory claim"
+}

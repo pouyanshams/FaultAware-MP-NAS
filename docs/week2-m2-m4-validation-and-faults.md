@@ -1,5 +1,7 @@
 # Week 2 M2/M4 technical validation and fault injection
 
+> This report preserves the original four-seed M2 scope. The final five-seed M2/M4 results are in the [Week 2 release](../results/week2-five-seed/REPORT_EVIDENCE_EN.md).
+
 This release covers M2 DS-CNN on Speech Commands V2 and M4 CNN on UCI HAR. The technical cohort contains 64 M2 and 80 M4 epoch-50 checkpoints across 16 static QAT profiles. M2 evidence is provisional across four training seeds (42, 256, 512 and 1024). M4 includes those four labels and 2027. QAT seeds pair with existing FP32 initializer seeds in the order 42→0, 256→1, 512→2, 1024→3 and 2027→4. The M2 fault pilot includes only the first four pairs. Each profile uses 4, 8, 12 or 16 bits for W, A, B or all three. Other tensor roles retain FP32 pass-through. [QAT cohort metrics](../results/week2-m2-m4-technical-closure/scientific-analysis.md)
 
 ## Technical validation

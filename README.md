@@ -15,11 +15,17 @@ python scripts/week1_datasets.py
 shasum -a 256 -c results/week1/SHA256SUMS.txt
 ```
 
-## Week 2 quantization and fault injection
+## Week 2 five-seed quantization and fault sensitivity
 
-The M2 Speech Commands V2 fault pilot now covers four training seeds and 2,880 trials. The 2,160 new trials used 96 fixed validation utterances and contributed 207,360 sample-trial observations. This remains a provisional four-seed study. [Pilot results and reproducibility](results/week2-m2-four-seed-fault-pilot/executive-summary.md)
+The final M2 Speech Commands V2 and M4 UCI HAR study verifies **160 QAT runs and 160 independent numerical comparisons**, covering 16 quantization profiles and five paired seeds per model. The logical-bit software campaign records **7,200 fault trials and 691,200 sample-trial predictions**. At BER 10⁻³, the largest five-seed mean activation-associated Macro-F1 losses were **84.98 pp for M2 A16** and **4.61 pp for M4 Joint4**. M2 A4 and Joint4 also had substantial losses under clean evaluation. Deployment compatibility remains unverified for the 16 extended profiles.
 
-The M2/M4 technical validation covers 144 QAT checkpoints and documents the logical-bit software reference, numerical comparisons and native export limits. At BER 10⁻³, M2 Joint16 activation faults reduced mean Macro-F1 from 91.68% to 7.02% on the fixed subset. The corresponding four-seed M4 loss was 4.65 percentage points on its own validation fixture. These are descriptive software results. [Scientific report](docs/week2-m2-m4-validation-and-faults.md) · [Historical Week 2 report](docs/week2-progress-report.md)
+[Final report and per-seed tables](results/week2-five-seed/REPORT_EVIDENCE_EN.md) · [Fault figures](results/week2-five-seed/figures/) · [Matched comparison](results/week2-five-seed/cross-model-comparison.md) · [Reproduction](results/week2-five-seed/reproduction.md)
+
+| Research phase | Where to start |
+| --- | --- |
+| Week 1 · FP32 references | [Documentation and metrics](docs/week1-results.md) |
+| Week 2 · QAT and logical faults | [Five-seed release](results/week2-five-seed/REPORT_EVIDENCE_EN.md) · [Historical four-seed pilot](results/week2-m2-four-seed-fault-pilot/executive-summary.md) |
+| Week 3 · Layer and bit sensitivity | Planned inference-only work. Week 3 results are outside this release. |
 
 ## Run M1 on Kaggle
 

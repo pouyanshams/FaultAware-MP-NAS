@@ -1,0 +1,9 @@
+{
+  "qat": 160,
+  "d2_pass": 160,
+  "trials": 7200,
+  "planned": 691200,
+  "available": 691200,
+  "unavailable": 0,
+  "checked_errors": 0
+}

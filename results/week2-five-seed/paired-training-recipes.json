@@ -1,0 +1,372 @@
+[
+  {
+    "fp32_initializer_seed": 0,
+    "initializer_sha256": "763b16bcc8b7b08497eb9f47ec46c1b05245f0920b9c3b21f325c93f654a2587",
+    "model": "M2",
+    "qat_seed": 42,
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "52cf6d05a5a9d148cecf5d560f44560964aeee032d22b652e8e05dc9aa9debd7"
+  },
+  {
+    "fp32_initializer_seed": 1,
+    "initializer_sha256": "10b7b25f2827e29243cc582914ed07294cac1acc63a7e7cd1007334f6f5fafad",
+    "model": "M2",
+    "qat_seed": 256,
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "52cf6d05a5a9d148cecf5d560f44560964aeee032d22b652e8e05dc9aa9debd7"
+  },
+  {
+    "fp32_initializer_seed": 2,
+    "initializer_sha256": "5995ce6ecd9436549bc02c7cafd2b209f1a3f74da35ec601595471a482a0a5ee",
+    "model": "M2",
+    "qat_seed": 512,
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "52cf6d05a5a9d148cecf5d560f44560964aeee032d22b652e8e05dc9aa9debd7"
+  },
+  {
+    "fp32_initializer_seed": 3,
+    "initializer_sha256": "2cf81b15c81ea4db9eeccd479600306d916352bb429670163c7bec9008ef46bb",
+    "model": "M2",
+    "qat_seed": 1024,
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "52cf6d05a5a9d148cecf5d560f44560964aeee032d22b652e8e05dc9aa9debd7"
+  },
+  {
+    "fp32_initializer_seed": 4,
+    "initializer_sha256": "abc438cd3e797c7da6a9ee92b57a74e15fdb60ed6ae58317bb4d5dc7d6dacc3d",
+    "model": "M2",
+    "qat_seed": 2027,
+    "training": {
+      "batch_size": 100,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "52cf6d05a5a9d148cecf5d560f44560964aeee032d22b652e8e05dc9aa9debd7"
+  },
+  {
+    "fp32_initializer_seed": 0,
+    "initializer_sha256": "f921224f5d31f520bd419f47635bae429a876fac92b4358622e693fc95b3fd24",
+    "model": "M4",
+    "qat_seed": 42,
+    "training": {
+      "batch_size": 64,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "d0e504db738f2edd727f23379786d40f8e5e15306f7b52a1186ae31a3012020f"
+  },
+  {
+    "fp32_initializer_seed": 1,
+    "initializer_sha256": "ee5c2a8dc2209d030dc67e129ac55786a14e1842e0c98c9ccb630dd4c37873a4",
+    "model": "M4",
+    "qat_seed": 256,
+    "training": {
+      "batch_size": 64,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "d0e504db738f2edd727f23379786d40f8e5e15306f7b52a1186ae31a3012020f"
+  },
+  {
+    "fp32_initializer_seed": 2,
+    "initializer_sha256": "f7261de380f507a2f1da4a9e013eb743ef6fb325aa1e6334bacaa1c6a2472444",
+    "model": "M4",
+    "qat_seed": 512,
+    "training": {
+      "batch_size": 64,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "d0e504db738f2edd727f23379786d40f8e5e15306f7b52a1186ae31a3012020f"
+  },
+  {
+    "fp32_initializer_seed": 3,
+    "initializer_sha256": "279016dc64761ccfe67014be0ad5d624cd4cef474415ba0c37aa5204e7006b25",
+    "model": "M4",
+    "qat_seed": 1024,
+    "training": {
+      "batch_size": 64,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "d0e504db738f2edd727f23379786d40f8e5e15306f7b52a1186ae31a3012020f"
+  },
+  {
+    "fp32_initializer_seed": 4,
+    "initializer_sha256": "eabe09dfa7f9c29655f2c15eb412035c7c41b9a7758f1a1de9ab6ec44f1adabe",
+    "model": "M4",
+    "qat_seed": 2027,
+    "training": {
+      "batch_size": 64,
+      "drop_last": false,
+      "early_stopping": false,
+      "epochs": 50,
+      "gradient_clipping": null,
+      "loss": {
+        "label_smoothing": 0.0,
+        "name": "cross_entropy",
+        "reduction": "mean"
+      },
+      "merge_last_singleton": true,
+      "optimizer": {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "lr": 0.0001,
+        "name": "adam",
+        "weight_decay": 0.0
+      },
+      "oversampling": false,
+      "scheduler": {
+        "name": "constant"
+      },
+      "scheduler_step": "after_epoch",
+      "shuffle": true
+    },
+    "training_sha256": "d0e504db738f2edd727f23379786d40f8e5e15306f7b52a1186ae31a3012020f"
+  }
+]
